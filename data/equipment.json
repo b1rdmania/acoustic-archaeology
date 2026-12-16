@@ -5,17 +5,119 @@
       "name": "Levan sub-bass horn",
       "glyph": "L",
       "role": "sub-bass",
-      "description": "Large W-type hyperbolic folded horn with two custom 500 W 18-inch drivers, plus a bolt-on extension at the mouth. Named after the DJ.",
-      "refs": [{"source": "aes1980", "loc": "p2"}, {"source": "aes1980", "loc": "fig3"}],
+      "description": "Large W-type hyperbolic folded horn with two custom 500 W 18-inch drivers, plus a bolt-on extension at the mouth. Named after the DJ. Described as an upsized, retuned RCA W bin (Olson) with 18-inch woofers (Fitlin 2006).",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig3"
+        },
+        {
+          "source": "fitlin-levan-2006"
+        }
+      ],
       "params": {
-        "drivers": {"value": "2 x 18 in, 500 W, custom built", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "horn_type": {"value": "W-type hyperbolic folded horn, main cabinet + mouth extension", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "mouth_width": {"value": 8, "unit": "ft", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}], "note": "Mouth of the extension."},
-        "mouth_height": {"value": 3.5, "unit": "ft", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}], "note": "Mouth of the extension."},
-        "mouth_area": {"value": 28, "unit": "ft2", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "low_limit": {"value": 30, "unit": "Hz", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}], "note": "'down to 30 Hz' at very high SPL. Claim of the authors, not a measurement in the paper."},
-        "depth": {"value": null, "state": "unknown", "placeholder": {"value": 1.2, "unit": "m"}, "note": "No depth or fold geometry in any reviewed source. Internal path not modelled."},
-        "body_height": {"value": null, "state": "unknown", "placeholder": {"value": 1.1, "unit": "m"}, "note": "Fig. 3 photo shows the main cabinet face with a width:height of about 1.3, which does not match the 8 x 3.5 ft extension mouth (2.3). Photo may show the cabinet without the extension."}
+        "drivers": {
+          "value": "2 x 18 in, 500 W, custom built",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "horn_type": {
+          "value": "W-type hyperbolic folded horn, main cabinet + mouth extension",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "mouth_width": {
+          "value": 8,
+          "unit": "ft",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ],
+          "note": "Mouth of the extension."
+        },
+        "mouth_height": {
+          "value": 3.5,
+          "unit": "ft",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ],
+          "note": "Mouth of the extension."
+        },
+        "mouth_area": {
+          "value": 28,
+          "unit": "ft2",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "low_limit": {
+          "value": 30,
+          "unit": "Hz",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ],
+          "note": "'down to 30 Hz' at very high SPL. Claim of the authors, not a measurement in the paper."
+        },
+        "depth": {
+          "value": 46,
+          "unit": "in",
+          "state": "inferred",
+          "refs": [
+            {
+              "source": "fitlin-levan-2006"
+            }
+          ],
+          "note": "Base W bin, 'about 46 in'. Fig. 4's L glyph measures 1.13 m against 1.17 m here. Internal fold path is still not modelled."
+        },
+        "body_height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.1,
+            "unit": "m"
+          },
+          "note": "Fig. 3 photo shows the main cabinet face with a width:height of about 1.3, which does not match the 8 x 3.5 ft extension mouth (2.3). Photo may show the cabinet without the extension."
+        },
+        "width": {
+          "value": 54,
+          "unit": "in",
+          "state": "inferred",
+          "refs": [
+            {
+              "source": "fitlin-levan-2006"
+            }
+          ],
+          "note": "Base W bin without the extension, 'about 54 in'. One first-person forum statement (2006). Fig. 4's L glyph measures 1.30 m against 1.37 m here."
+        }
       }
     },
     {
@@ -24,13 +126,63 @@
       "glyph": "U",
       "role": "full-range",
       "description": "Modular full-range system in three stackable sections, tri-amplified. Bass section like the Waldorf but in a W-type horn configuration. Fig. 3 shows it standing on a Levan horn.",
-      "refs": [{"source": "aes1980", "loc": "p2"}, {"source": "aes1980", "loc": "fig3"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig3"
+        }
+      ],
       "params": {
-        "sections": {"value": 3, "unit": "count", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "amplification": {"value": "tri-amplified", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "width": {"value": null, "state": "unknown", "placeholder": {"value": 1.2, "unit": "m"}},
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 1.9, "unit": "m"}, "note": "Fig. 3 shows a tall stack (4 circular elements visible) but gives no scale."},
-        "depth": {"value": null, "state": "unknown", "placeholder": {"value": 0.9, "unit": "m"}}
+        "sections": {
+          "value": 3,
+          "unit": "count",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "amplification": {
+          "value": "tri-amplified",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "width": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.2,
+            "unit": "m"
+          }
+        },
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.9,
+            "unit": "m"
+          },
+          "note": "Fig. 3 shows a tall stack (4 circular elements visible) but gives no scale."
+        },
+        "depth": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.9,
+            "unit": "m"
+          }
+        }
       }
     },
     {
@@ -38,15 +190,91 @@
       "name": "Waldorf bass speaker",
       "glyph": "W",
       "role": "bass",
-      "description": "First used in a rental at the Waldorf Astoria. Like the JBL double-15-inch scoop but based on the Jensen Imperial; enlarged for a longer rear-loaded horn with a hyperbolic flare. High end is the largest JBL horn lens, electronically crossed over at 800 Hz.",
-      "refs": [{"source": "aes1980", "loc": "p1"}, {"source": "aes1980", "loc": "p2"}, {"source": "aes1980", "loc": "fig1"}],
+      "description": "First used in a rental at the Waldorf Astoria. Like the JBL double-15-inch scoop but based on the Jensen Imperial; enlarged for a longer rear-loaded horn with a hyperbolic flare. High end is the largest JBL horn lens, electronically crossed over at 800 Hz. One 90-degree bend at the upper back, like the Jensen Imperial (Audio Heritage thread, 2011).",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        },
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig1"
+        },
+        {
+          "source": "waldorf-thread-2011"
+        }
+      ],
       "params": {
-        "crossover": {"value": 800, "unit": "Hz", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "horn_type": {"value": "rear-loaded horn, hyperbolic flare", "state": "documented", "refs": [{"source": "aes1980", "loc": "p1"}]},
-        "high_end": {"value": "largest JBL horn lens", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}], "note": "Model number not given."},
-        "width": {"value": null, "state": "unknown", "placeholder": {"value": 1.1, "unit": "m"}},
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 1.5, "unit": "m"}},
-        "depth": {"value": null, "state": "unknown", "placeholder": {"value": 0.9, "unit": "m"}}
+        "crossover": {
+          "value": 800,
+          "unit": "Hz",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "horn_type": {
+          "value": "rear-loaded horn, hyperbolic flare",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p1"
+            }
+          ]
+        },
+        "high_end": {
+          "value": "largest JBL horn lens",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ],
+          "note": "Model number not given."
+        },
+        "width": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.1,
+            "unit": "m"
+          }
+        },
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.5,
+            "unit": "m"
+          }
+        },
+        "depth": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.9,
+            "unit": "m"
+          }
+        },
+        "drivers": {
+          "value": "15 in",
+          "state": "inferred",
+          "refs": [
+            {
+              "source": "waldorf-thread-2011"
+            }
+          ],
+          "note": "'RLA did use 15\" drivers in his Waldorf.' Forum statement; the 1980 paper does not give the driver size."
+        }
       }
     },
     {
@@ -55,12 +283,51 @@
       "glyph": "K",
       "role": "sub-bass (legacy)",
       "description": "Scaled-up pseudo-Klipsch corner horn with an 18-inch driver, from the club's earlier system. The paper found it incapable of clean deep bass at the required SPL (exponential flare, small mouth).",
-      "refs": [{"source": "aes1980", "loc": "p1"}, {"source": "aes1980", "loc": "p2"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        },
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        }
+      ],
       "params": {
-        "driver": {"value": "18 in", "state": "documented", "refs": [{"source": "aes1980", "loc": "p1"}]},
-        "width": {"value": null, "state": "unknown", "placeholder": {"value": 0.6, "unit": "m"}},
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 1.2, "unit": "m"}},
-        "depth": {"value": null, "state": "unknown", "placeholder": {"value": 0.9, "unit": "m"}}
+        "driver": {
+          "value": "18 in",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p1"
+            }
+          ]
+        },
+        "width": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.6,
+            "unit": "m"
+          }
+        },
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.2,
+            "unit": "m"
+          }
+        },
+        "depth": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.9,
+            "unit": "m"
+          }
+        }
       }
     },
     {
@@ -69,11 +336,41 @@
       "glyph": "SB",
       "role": "sub-bass",
       "description": "Smaller sub-bass woofer on the long walls.",
-      "refs": [{"source": "aes1980", "loc": "p2"}, {"source": "aes1980", "loc": "fig4"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
       "params": {
-        "width": {"value": null, "state": "unknown", "placeholder": {"value": 0.8, "unit": "m"}},
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 0.9, "unit": "m"}},
-        "depth": {"value": null, "state": "unknown", "placeholder": {"value": 0.6, "unit": "m"}}
+        "width": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.8,
+            "unit": "m"
+          }
+        },
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.9,
+            "unit": "m"
+          }
+        },
+        "depth": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.6,
+            "unit": "m"
+          }
+        }
       }
     },
     {
@@ -82,11 +379,48 @@
       "glyph": "T",
       "role": "tweeter / effects",
       "description": "Four JBL tweeters mounted close on a plate at 90-degree angles to each other, hung over the dance floor. Kept from the original system. Driven by a crossover band the DJ can boost.",
-      "refs": [{"source": "aes1980", "loc": "p2"}, {"source": "aes1980", "loc": "fig2"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig2"
+        }
+      ],
       "params": {
-        "tweeters": {"value": 4, "unit": "count", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}]},
-        "hang_height": {"value": 9, "unit": "ft", "state": "documented", "refs": [{"source": "aes1980", "loc": "p2"}], "note": "'approximately 9 ft. over the dance floor' for a typical array."},
-        "size": {"value": null, "state": "unknown", "placeholder": {"value": 0.5, "unit": "m"}}
+        "tweeters": {
+          "value": 4,
+          "unit": "count",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ]
+        },
+        "hang_height": {
+          "value": 9,
+          "unit": "ft",
+          "state": "documented",
+          "refs": [
+            {
+              "source": "aes1980",
+              "loc": "p2"
+            }
+          ],
+          "note": "'approximately 9 ft. over the dance floor' for a typical array."
+        },
+        "size": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 0.5,
+            "unit": "m"
+          }
+        }
       }
     },
     {
@@ -95,9 +429,21 @@
       "glyph": "?",
       "role": "unknown",
       "description": "A blank cell drawn as part of each long-wall stack in Fig. 4. Not identified in the legend or text.",
-      "refs": [{"source": "aes1980", "loc": "fig4"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
       "params": {
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 1.2, "unit": "m"}}
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 1.2,
+            "unit": "m"
+          }
+        }
       }
     },
     {
@@ -106,9 +452,22 @@
       "glyph": "X",
       "role": "unknown",
       "description": "Square with a cross, drawn twice near the room centre line in Fig. 4. Not in the legend. A structural column in a former parking garage is plausible but unconfirmed.",
-      "refs": [{"source": "aes1980", "loc": "fig4"}],
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
       "params": {
-        "height": {"value": null, "state": "unknown", "placeholder": {"value": 5.0, "unit": "m"}, "note": "Drawn to just under the ceiling only as a placeholder."}
+        "height": {
+          "value": null,
+          "state": "unknown",
+          "placeholder": {
+            "value": 5.0,
+            "unit": "m"
+          },
+          "note": "Drawn to just under the ceiling only as a placeholder."
+        }
       }
     }
   ]

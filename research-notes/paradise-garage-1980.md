@@ -69,9 +69,26 @@ With one horn per corner, the horns are too far apart (18 to 25 m; 8.6 m wavelen
 
 Model checks: lowest axial mode equals c/2L, mode count within 10% of Weyl's formula, source/receiver reciprocity to 1e-9. Limits: rigid walls, equal source strengths, source height a placeholder (0.55 m), small horns and other cabinets left out, valid below about 72 Hz.
 
+## Further research, 16 December
+
+15 more sources are now in `sources/manifest.json`, each marked "read" or "search result only". The ones that change the model:
+
+- **Plan scale has an outside check.** Scott Fitlin (Audio Heritage, 2006) gives the Levan's base W bin as "about 54'' w x 46'' d", rising to 8 ft wide with the extension. Fig. 4's L glyph, scaled to the Fig. 7 room, is 1.30 × 1.13 m against 1.37 × 1.17 m. Fig. 4 draws the cabinets near scale and the Levans without the extension. A test now holds this to 10%.
+- **Waldorf drivers:** "RLA did use 15" drivers in his Waldorf" (Audio Heritage, 2011). Forum statement; inferred.
+- **Dates:** construction parties from 1977, official opening 28 January 1978, closed 26 September 1987, demolished 2018 (NYC LGBTQ Historic Sites; Lawrence 2003). Richard Long died in 1986 (9 December per Disco-Disco).
+- **Early phase:** the small room was the disco and the future main room the lounge (Krivit 1998). The opening night in the main room failed, and the parties moved back to the small room until "more speakers were built and the room got treated" (DePino, in Lawrence 2003).
+- **Booth:** "right above the dancefloor" (Krivit). Elevation still unknown.
+- **Layout was not fixed.** Staff recall moving speakers "an inch" on the night (Time Out 2018).
+- **Contradictions kept:** total floor 20,000 sq ft (paper) against 10,000 sq ft (NYC LGBTQ Sites). "V-shaped panels" (paper) against "upside-down fiberglass pyramids" (Fierstein, in Lawrence 2016).
+- **Levan pairing:** no source either way. Next evidence is dated photographs: Bill Bernstein 1979, an unattributed dance-floor view from 1981, Paul McKee 1986, and the Fales MSS.483 booth negatives (by appointment).
+- **Second lead for drawings:** Kenny Powers took over RLA and reportedly holds Long's drawings and schematics (Disco-Disco; unverified).
+- **System fate:** moved to the Paradise Ballroom, W. 43rd St., then auctioned (Disco-Disco; one source).
+
+Not used as evidence: In Sheep's Clothing's equipment list (no sources), the claim that the subs were designed for the film *Earthquake* (NPR, folklore), and forum talk of "double Berthas".
+
 ## Next steps (proposed, not started)
 
-1. Acoustilog says it holds the full RLA crossover schematics. Ask Fierstein for those and for any cabinet drawings or dimensions. This one request could change the most `unknown` rows.
+1. Acoustilog says it holds the full RLA crossover schematics, and Kenny Powers reportedly holds Long's drawings. Ask Fierstein for those and for any cabinet drawings or dimensions. This one request could change the most `unknown` rows.
 2. Find dated photographs (NYU collection) to test Fig. 4 against the built room: corner stacking, the X marks, the blank cells.
 3. Fix the room in the building: King Street side, entrance ramp, booth.
 4. Model one Levan exterior from a drawing or a surviving cabinet. Model the internals only with a source.

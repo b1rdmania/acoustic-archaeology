@@ -2,12 +2,16 @@
 
 Evidence-led models of lost dance floors and their sound systems. First snapshot: Paradise Garage, main dance floor, as published by Fierstein and Long at the AES 67th Convention, October 1980 (preprint 1694).
 
+Live viewer: https://b1rdmania.github.io/acoustic-archaeology/
+
+Handover for the listening model: `HANDOVER.md`. White paper: `docs/white-paper.md`.
+
 ## Run
 
 ```sh
 python3 tools/build.py                      # validate data, write viewer/model.json
 uv run --with numpy python3 tools/acoustics.py   # acoustic checks, writes viewer/acoustics.json
-uv run --with numpy python3 -m unittest discover -s tests -v   # 33 tests (6 need numpy)
+uv run --with numpy python3 -m unittest discover -s tests -v   # 35 tests (6 need numpy)
 cd viewer && python3 -m http.server 8731    # open http://127.0.0.1:8731
 ```
 

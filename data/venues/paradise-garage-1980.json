@@ -33,9 +33,12 @@
         {
           "source": "aes1980",
           "loc": "p1"
+        },
+        {
+          "source": "nyclgbt-garage"
         }
       ],
-      "note": "Approximate. Whole second floor before subdivision."
+      "note": "Approximate. Whole second floor before subdivision. The NYC LGBTQ Historic Sites page gives 10,000 sq ft; contradiction kept."
     },
     "dance_floor_area": {
       "value": 5000,
@@ -345,9 +348,12 @@
         {
           "source": "aes1980",
           "loc": "p2"
+        },
+        {
+          "source": "krivit-djhistory-1998"
         }
       ],
-      "reason": "Position and elevation are not given."
+      "reason": "Position and elevation are not given. Krivit: 'right above the dancefloor'. Bernstein's 1979 booth photographs and the Fales booth negatives are the leads."
     },
     {
       "item": "Amplifier racks (double rack)",
@@ -373,9 +379,12 @@
         {
           "source": "aes1980",
           "loc": "fig8"
+        },
+        {
+          "source": "lawrence-lad-2016"
         }
       ],
-      "reason": "Extent and positions not given."
+      "reason": "Extent and positions not given. Lawrence quotes Fierstein on 'upside-down fiberglass pyramids'; the paper says V-shaped panels."
     },
     {
       "item": "Lounge, entrance ramp, other rooms",
@@ -383,9 +392,15 @@
         {
           "source": "aes1980",
           "loc": "p1"
+        },
+        {
+          "source": "timeout-oral-2018"
+        },
+        {
+          "source": "pg-rooms-fan"
         }
       ],
-      "reason": "Out of scope for this release; no dimensions reviewed."
+      "reason": "Out of scope for this release; no dimensions reviewed. Rooms named in later accounts: ramp, coat check, lounge, movie room, roof garden, Crystal Room, offices."
     },
     {
       "item": "Horn flares drawn as triangles beside the corner U cells",
@@ -789,7 +804,7 @@
       "about": [
         "levan"
       ],
-      "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it.",
+      "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it. Research on 16 Dec found no source either way. Dated photographs to check: Bill Bernstein (1979), an unattributed dance-floor view (1981), Paul McKee (1986).",
       "refs": [
         {
           "source": "aes1980",
@@ -802,6 +817,12 @@
         {
           "source": "aes1980",
           "loc": "block"
+        },
+        {
+          "source": "bernstein-1979"
+        },
+        {
+          "source": "nyclgbt-garage"
         }
       ]
     },
@@ -870,7 +891,7 @@
     },
     {
       "id": "q-levan-size",
-      "text": "The Levan extension mouth is 8 x 3.5 ft. The Fig. 4 L glyph is about 4 ft across on the calibrated plan and the Fig. 3 cabinet face is nearly square. Which is the as-installed exterior, with or without extension?",
+      "text": "Resolved in part. Fig. 4's L glyph (1.30 x 1.13 m on the calibrated plan) matches the base W bin given by Fitlin (54 x 46 in = 1.37 x 1.17 m), so Fig. 4 draws the Levan without its 8 ft extension. Open: was the extension fitted in 1980, and where did it sit?",
       "refs": [
         {
           "source": "aes1980",
@@ -883,6 +904,9 @@
         {
           "source": "aes1980",
           "loc": "fig4"
+        },
+        {
+          "source": "fitlin-levan-2006"
         }
       ],
       "about": [
@@ -935,7 +959,7 @@
     },
     {
       "id": "q-designed-vs-built",
-      "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions.",
+      "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions. Oral histories say speakers were moved 'an inch' on the night, so no single layout was fixed.",
       "refs": [
         {
           "source": "aes1980",
@@ -943,6 +967,9 @@
         },
         {
           "source": "nyu-disco-archive"
+        },
+        {
+          "source": "timeout-oral-2018"
         }
       ]
     },
@@ -953,6 +980,12 @@
         {
           "source": "aes1980",
           "loc": "p2"
+        },
+        {
+          "source": "krivit-djhistory-1998"
+        },
+        {
+          "source": "fales-mss483"
         }
       ]
     },
@@ -982,10 +1015,13 @@
     },
     {
       "id": "q-schematics",
-      "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima.",
+      "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima. Second lead: Kenny Powers took over RLA and reportedly holds 'the complete archive of Richard's drawings, design's and schematics' (Disco-Disco).",
       "refs": [
         {
           "source": "acoustilog-garage"
+        },
+        {
+          "source": "disco-disco-pg"
         }
       ],
       "about": [
@@ -993,6 +1029,90 @@
         "waldorf",
         "ultima"
       ]
+    },
+    {
+      "id": "q-floor",
+      "text": "The dance floor is described as sprung or cushioned. Its build and height affect the stage and booth heights and the bass people felt through their feet.",
+      "refs": [
+        {
+          "source": "timeout-oral-2018"
+        }
+      ]
     }
-  ]
+  ],
+  "history": {
+    "construction_parties": {
+      "value": "1977 to 1978, first in the smaller room while the main room was fitted out",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        },
+        {
+          "source": "nyclgbt-garage"
+        },
+        {
+          "source": "lawrence-lsd-2003"
+        },
+        {
+          "source": "krivit-djhistory-1998"
+        }
+      ]
+    },
+    "opened": {
+      "value": "1978-01-28",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-garage"
+        },
+        {
+          "source": "lawrence-lsd-2003"
+        }
+      ],
+      "note": "Official opening. Lawrence: snowstorm, sound equipment delayed, the main room went back to construction parties."
+    },
+    "closed": {
+      "value": "1987-09-26",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-garage"
+        }
+      ]
+    },
+    "long_died": {
+      "value": "1986-12-09",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "disco-disco-pg"
+        },
+        {
+          "source": "rbma-long-2016"
+        }
+      ],
+      "note": "RBMA gives 1986; the day is from Disco-Disco only."
+    },
+    "demolished": {
+      "value": "2018",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-garage"
+        }
+      ]
+    },
+    "system_fate": {
+      "value": "Moved to the Paradise Ballroom, W. 43rd St., then auctioned",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "disco-disco-pg"
+        }
+      ],
+      "note": "One fan source; it rejects the story that the system went to Ministry of Sound."
+    }
+  }
 }

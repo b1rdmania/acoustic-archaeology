@@ -70,11 +70,13 @@ class Provenance(unittest.TestCase):
         self.assertTrue(any("unknown source" in x for x in e), e)
 
     def test_no_internal_horn_geometry_invented(self):
-        # The paper gives no fold geometry: nothing in the data may claim it.
+        # No source gives a fold geometry: nothing in the data may claim one.
+        # Exterior sizes may be sourced; internal paths may not, until a drawing turns up.
         for e in DATA["equipment"]:
             for k, p in e["params"].items():
-                if k in ("depth", "fold_path", "path_length"):
+                if k in ("fold_path", "path_length") or k.startswith("internal"):
                     self.assertEqual(p["state"], "unknown", f"{e['id']}.{k}")
+            self.assertFalse(any(k.startswith("internal") and e["params"][k].get("value") for k in e["params"]))
 
 
 class Room(unittest.TestCase):
@@ -141,6 +143,16 @@ class Model(unittest.TestCase):
             if i["states"]["height"] == "unknown":
                 self.assertEqual(i["state"], "unknown")
 
+    def test_fig4_glyph_scale_matches_independent_levan_size(self):
+        # Judge from outside the paper: Fitlin (2006) gives the base W bin as about 54 x 46 in.
+        # If Fig. 4 is drawn near scale, the calibrated L glyph should land within 10 %.
+        lv = next(e for e in DATA["equipment"] if e["id"] == "levan")["params"]
+        w_in, d_in = lv["width"]["value"] * 0.0254, lv["depth"]["value"] * 0.0254
+        for i in self.model["instances"]:
+            if i["equipment"] == "levan":
+                self.assertLess(abs(i["size"][0] - w_in) / w_in, 0.10, i["id"])
+                self.assertLess(abs(i["size"][2] - d_in) / d_in, 0.10, i["id"])
+
     def test_fig4_glyph_counts(self):
         # Pins the transcription of Fig. 4. If a count changes, update the questions too.
         c = Counter(i["equipment"] for i in self.model["instances"])
@@ -150,6 +162,24 @@ class Model(unittest.TestCase):
     def test_count_mismatches_have_questions(self):
         qs = {q["id"] for q in self.model["questions"]}
         self.assertTrue({"q-ultima-count", "q-small-sub-count", "q-klipsch-count"} <= qs)
+
+    def test_every_source_cited_or_listed_for_reading(self):
+        cited = set()
+        def walk(n):
+            if isinstance(n, dict):
+                if "source" in n and isinstance(n["source"], str):
+                    cited.add(n["source"])
+                for v in n.values():
+                    walk(v)
+            elif isinstance(n, list):
+                for v in n:
+                    walk(v)
+        walk({k: v for k, v in self.model.items() if k != "sources"})
+        uncited = {s["id"] for s in self.model["sources"]} - cited
+        # Sources not yet tied to a value must at least be read or flagged as a lead.
+        for s in self.model["sources"]:
+            if s["id"] in uncited:
+                self.assertTrue(s.get("review_note"), s["id"])
 
 
 class Signal(unittest.TestCase):

@@ -116,11 +116,14 @@
    "value": 5000
   },
   "floor_area_total": {
-   "note": "Approximate. Whole second floor before subdivision.",
+   "note": "Approximate. Whole second floor before subdivision. The NYC LGBTQ Historic Sites page gives 10,000 sq ft; contradiction kept.",
    "refs": [
     {
      "loc": "p1",
      "source": "aes1980"
+    },
+    {
+     "source": "nyclgbt-garage"
     }
    ],
    "si": {
@@ -247,7 +250,7 @@
    "role": "sub-bass (legacy)"
   },
   {
-   "description": "Large W-type hyperbolic folded horn with two custom 500 W 18-inch drivers, plus a bolt-on extension at the mouth. Named after the DJ.",
+   "description": "Large W-type hyperbolic folded horn with two custom 500 W 18-inch drivers, plus a bolt-on extension at the mouth. Named after the DJ. Described as an upsized, retuned RCA W bin (Olson) with 18-inch woofers (Fitlin 2006).",
    "glyph": "L",
    "id": "levan",
    "name": "Levan sub-bass horn",
@@ -267,18 +270,19 @@
      "value": null
     },
     "depth": {
-     "note": "No depth or fold geometry in any reviewed source. Internal path not modelled.",
-     "placeholder": {
-      "unit": "m",
-      "value": 1.2
-     },
+     "note": "Base W bin, 'about 46 in'. Fig. 4's L glyph measures 1.13 m against 1.17 m here. Internal fold path is still not modelled.",
+     "refs": [
+      {
+       "source": "fitlin-levan-2006"
+      }
+     ],
      "si": {
-      "placeholder": true,
       "unit": "m",
-      "value": 1.2
+      "value": 1.1684
      },
-     "state": "unknown",
-     "value": null
+     "state": "inferred",
+     "unit": "in",
+     "value": 46
     },
     "drivers": {
      "refs": [
@@ -362,6 +366,21 @@
      "state": "documented",
      "unit": "ft",
      "value": 8
+    },
+    "width": {
+     "note": "Base W bin without the extension, 'about 54 in'. One first-person forum statement (2006). Fig. 4's L glyph measures 1.30 m against 1.37 m here.",
+     "refs": [
+      {
+       "source": "fitlin-levan-2006"
+      }
+     ],
+     "si": {
+      "unit": "m",
+      "value": 1.3716
+     },
+     "state": "inferred",
+     "unit": "in",
+     "value": 54
     }
    },
    "refs": [
@@ -372,6 +391,9 @@
     {
      "loc": "fig3",
      "source": "aes1980"
+    },
+    {
+     "source": "fitlin-levan-2006"
     }
    ],
    "role": "sub-bass"
@@ -610,7 +632,7 @@
    "role": "unknown"
   },
   {
-   "description": "First used in a rental at the Waldorf Astoria. Like the JBL double-15-inch scoop but based on the Jensen Imperial; enlarged for a longer rear-loaded horn with a hyperbolic flare. High end is the largest JBL horn lens, electronically crossed over at 800 Hz.",
+   "description": "First used in a rental at the Waldorf Astoria. Like the JBL double-15-inch scoop but based on the Jensen Imperial; enlarged for a longer rear-loaded horn with a hyperbolic flare. High end is the largest JBL horn lens, electronically crossed over at 800 Hz. One 90-degree bend at the upper back, like the Jensen Imperial (Audio Heritage thread, 2011).",
    "glyph": "W",
    "id": "waldorf",
    "name": "Waldorf bass speaker",
@@ -642,6 +664,16 @@
      },
      "state": "unknown",
      "value": null
+    },
+    "drivers": {
+     "note": "'RLA did use 15\" drivers in his Waldorf.' Forum statement; the 1980 paper does not give the driver size.",
+     "refs": [
+      {
+       "source": "waldorf-thread-2011"
+      }
+     ],
+     "state": "inferred",
+     "value": "15 in"
     },
     "height": {
      "placeholder": {
@@ -703,6 +735,9 @@
     {
      "loc": "fig1",
      "source": "aes1980"
+    },
+    {
+     "source": "waldorf-thread-2011"
     }
    ],
    "role": "bass"
@@ -833,6 +868,81 @@
   }
  ],
  "generated_by": "tools/build.py",
+ "history": {
+  "closed": {
+   "refs": [
+    {
+     "source": "nyclgbt-garage"
+    }
+   ],
+   "state": "corroborated",
+   "value": "1987-09-26"
+  },
+  "construction_parties": {
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    },
+    {
+     "source": "nyclgbt-garage"
+    },
+    {
+     "source": "lawrence-lsd-2003"
+    },
+    {
+     "source": "krivit-djhistory-1998"
+    }
+   ],
+   "state": "corroborated",
+   "value": "1977 to 1978, first in the smaller room while the main room was fitted out"
+  },
+  "demolished": {
+   "refs": [
+    {
+     "source": "nyclgbt-garage"
+    }
+   ],
+   "state": "corroborated",
+   "value": "2018"
+  },
+  "long_died": {
+   "note": "RBMA gives 1986; the day is from Disco-Disco only.",
+   "refs": [
+    {
+     "source": "disco-disco-pg"
+    },
+    {
+     "source": "rbma-long-2016"
+    }
+   ],
+   "state": "inferred",
+   "value": "1986-12-09"
+  },
+  "opened": {
+   "note": "Official opening. Lawrence: snowstorm, sound equipment delayed, the main room went back to construction parties.",
+   "refs": [
+    {
+     "source": "nyclgbt-garage"
+    },
+    {
+     "source": "lawrence-lsd-2003"
+    }
+   ],
+   "state": "corroborated",
+   "value": "1978-01-28"
+  },
+  "system_fate": {
+   "note": "One fan source; it rejects the story that the system went to Ministry of Sound.",
+   "refs": [
+    {
+     "source": "disco-disco-pg"
+    }
+   ],
+   "state": "inferred",
+   "value": "Moved to the Paradise Ballroom, W. 43rd St., then auctioned"
+  }
+ },
  "instances": [
   {
    "equipment": "levan",
@@ -1709,11 +1819,14 @@
  "not_modelled": [
   {
    "item": "Balcony DJ booth overlooking the dance floor",
-   "reason": "Position and elevation are not given.",
+   "reason": "Position and elevation are not given. Krivit: 'right above the dancefloor'. Bernstein's 1979 booth photographs and the Fales booth negatives are the leads.",
    "refs": [
     {
      "loc": "p2",
      "source": "aes1980"
+    },
+    {
+     "source": "krivit-djhistory-1998"
     }
    ]
   },
@@ -1733,7 +1846,7 @@
   },
   {
    "item": "Fibreglass V panels and side-wall treatment",
-   "reason": "Extent and positions not given.",
+   "reason": "Extent and positions not given. Lawrence quotes Fierstein on 'upside-down fiberglass pyramids'; the paper says V-shaped panels.",
    "refs": [
     {
      "loc": "p3",
@@ -1742,16 +1855,25 @@
     {
      "loc": "fig8",
      "source": "aes1980"
+    },
+    {
+     "source": "lawrence-lad-2016"
     }
    ]
   },
   {
    "item": "Lounge, entrance ramp, other rooms",
-   "reason": "Out of scope for this release; no dimensions reviewed.",
+   "reason": "Out of scope for this release; no dimensions reviewed. Rooms named in later accounts: ramp, coat check, lounge, movie room, roof garden, Crystal Room, offices.",
    "refs": [
     {
      "loc": "p1",
      "source": "aes1980"
+    },
+    {
+     "source": "timeout-oral-2018"
+    },
+    {
+     "source": "pg-rooms-fan"
     }
    ]
   },
@@ -1801,9 +1923,15 @@
     {
      "loc": "block",
      "source": "aes1980"
+    },
+    {
+     "source": "bernstein-1979"
+    },
+    {
+     "source": "nyclgbt-garage"
     }
    ],
-   "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it."
+   "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it. Research on 16 Dec found no source either way. Dated photographs to check: Bill Bernstein (1979), an unattributed dance-floor view (1981), Paul McKee (1986)."
   },
   {
    "about": [
@@ -1885,9 +2013,12 @@
     {
      "loc": "fig4",
      "source": "aes1980"
+    },
+    {
+     "source": "fitlin-levan-2006"
     }
    ],
-   "text": "The Levan extension mouth is 8 x 3.5 ft. The Fig. 4 L glyph is about 4 ft across on the calibrated plan and the Fig. 3 cabinet face is nearly square. Which is the as-installed exterior, with or without extension?"
+   "text": "Resolved in part. Fig. 4's L glyph (1.30 x 1.13 m on the calibrated plan) matches the base W bin given by Fitlin (54 x 46 in = 1.37 x 1.17 m), so Fig. 4 draws the Levan without its 8 ft extension. Open: was the extension fitted in 1980, and where did it sit?"
   },
   {
    "about": [
@@ -1942,9 +2073,12 @@
     },
     {
      "source": "nyu-disco-archive"
+    },
+    {
+     "source": "timeout-oral-2018"
     }
    ],
-   "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions."
+   "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions. Oral histories say speakers were moved 'an inch' on the night, so no single layout was fixed."
   },
   {
    "id": "q-booth",
@@ -1952,6 +2086,12 @@
     {
      "loc": "p2",
      "source": "aes1980"
+    },
+    {
+     "source": "krivit-djhistory-1998"
+    },
+    {
+     "source": "fales-mss483"
     }
    ],
    "text": "Where was the balcony DJ booth and at what height?"
@@ -1990,9 +2130,21 @@
    "refs": [
     {
      "source": "acoustilog-garage"
+    },
+    {
+     "source": "disco-disco-pg"
     }
    ],
-   "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima."
+   "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima. Second lead: Kenny Powers took over RLA and reportedly holds 'the complete archive of Richard's drawings, design's and schematics' (Disco-Disco)."
+  },
+  {
+   "id": "q-floor",
+   "refs": [
+    {
+     "source": "timeout-oral-2018"
+    }
+   ],
+   "text": "The dance floor is described as sprung or cushioned. Its build and height affect the stage and booth heights and the bass people felt through their feet."
   }
  ],
  "room": {
@@ -2778,8 +2930,8 @@
   {
    "id": "nyclgbt-garage",
    "kind": "tertiary",
-   "review_note": "Not read in this pass. Source for opening/closing/demolition dates in the white paper.",
-   "reviewed": null,
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Construction parties from 1977; officially opened 28 January 1978; closed 26 September 1987; demolished 2018. Ramp from a first-floor garage door to the second floor. Gives the space as 10,000 sq ft (the 1980 paper says about 20,000). Dated photographs: Bill Bernstein 1979, Paul McKee 1986-07-18, an unattributed 1981 dance-floor view.",
+   "reviewed": "2026-12-16",
    "rights": "Cite only.",
    "short": "NYC LGBTQ Historic Sites",
    "title": "NYC LGBTQ Historic Sites Project: Paradise Garage",
@@ -2788,8 +2940,8 @@
   {
    "id": "nyu-disco-archive",
    "kind": "archive",
-   "review_note": "Not read in this pass. Candidate for dated photographs to test the Fig. 4 layout against the as-built room.",
-   "reviewed": null,
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Donated by the NYC LGBT Historic Sites project. Lists photographs, flyers and 'Sound System layout, design, and documentation' (probably the Acoustilog figures; not seen).",
+   "reviewed": "2026-12-16",
    "rights": "Unknown. Permission needed before any reproduction.",
    "short": "NYU Disco Archive",
    "title": "NYU NYC Disco Archive: Paradise Garage Collection",
@@ -2798,12 +2950,218 @@
   {
    "id": "isc-hifi",
    "kind": "secondary",
-   "review_note": "Not read in this pass. Secondary; verify any specification independently.",
-   "reviewed": null,
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Mostly a paraphrase of the 1980 paper, with errors. Gear claims without sources: Thorens TD-125 decks, Urei 1620 or Bozak mixer, McIntosh amps for mids and highs, Crown and BGW for bass. Do not use these as evidence.",
+   "reviewed": "2026-12-16",
    "rights": "Cite only.",
    "short": "In Sheep's Clothing",
    "title": "In Sheep's Clothing: A Look Inside the Hi-Fi Equipment behind Paradise Garage",
    "url": "https://insheepsclothinghifi.com/a-look-inside-the-hi-fi-equipment-behind-paradise-garage/"
+  },
+  {
+   "authors": [
+    "Scott Fitlin (owner of the Eldorado system) et al., Audio Heritage"
+   ],
+   "date": "2006-08",
+   "id": "fitlin-levan-2006",
+   "kind": "first-person",
+   "review_note": "Read in full and quotes checked on 2026-12-16. 'The basic W bin is about 54'' w x 46'' d, but when you put the extension on the mouth becomes 8' wide!' An upsized, retuned RCA W bin (Olson) with 18 in woofers. 'You wont find any plans.' EAW later made Levans and Berthas for Long.",
+   "reviewed": "2026-12-16",
+   "rights": "Forum post. Cite and link only.",
+   "short": "Scott Fitlin, Audio Heritage forum",
+   "title": "Levan Horn (forum thread)",
+   "url": "https://www.audioheritage.org/vbulletin/printthread.php?page=1&t=11658"
+  },
+  {
+   "authors": [
+    "Lee in Montreal et al., Audio Heritage"
+   ],
+   "date": "2011-07",
+   "id": "waldorf-thread-2011",
+   "kind": "first-person",
+   "review_note": "Read in full and quotes checked on 2026-12-16. 'RLA did use 15\" drivers in his Waldorf.' One 90-degree bend at the upper back, like the Jensen Imperial. Horn path about 6.5 ft. The throat 3 x 34.5 in and mouth 42.5 x 34.5 in figures are Lee's own draft, not original plans.",
+   "reviewed": "2026-12-16",
+   "rights": "Forum post. Cite and link only.",
+   "short": "Audio Heritage Waldorf thread",
+   "title": "Richard Long's Waldorf restoration (forum thread)",
+   "url": "https://www.audioheritage.org/vbulletin/printthread.php?t=31407"
+  },
+  {
+   "authors": [
+    "Andy Beta, Red Bull Music Academy Daily"
+   ],
+   "date": "2016-05-20",
+   "id": "rbma-long-2016",
+   "kind": "secondary",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Long died of AIDS in 1986. He worked under Alex Rosner and split in 1974; Rosner claims the original design. 'a half-million dollar soundsystem in the early '80s'. Long used the Garage as his 'testing ground'. Bob Casey: 'master carpenter... best of birch plywood'.",
+   "reviewed": "2026-12-16",
+   "rights": "Cite and link only.",
+   "short": "RBMA 2016",
+   "title": "Magic Touch: Richard Long's Life-Changing Soundsystems",
+   "url": "https://daily.redbullmusicacademy.com/2016/05/richard-long-feature/"
+  },
+  {
+   "authors": [
+    "Tim Lawrence, Duke University Press"
+   ],
+   "date": "2003",
+   "id": "lawrence-lsd-2003",
+   "kind": "secondary",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Excerpt only. Formal opening January 1978 in a snowstorm; sound equipment from Kentucky delayed. The main room needed more sound and acoustic work, so the parties moved back to the small room until 'more speakers were built and the room got treated' (DePino). Long 'displaced Alex Rosner just as work was about to begin on the main room'.",
+   "reviewed": "2026-12-16",
+   "rights": "Publisher's rights. Cite only.",
+   "short": "Lawrence 2003",
+   "title": "Love Saves the Day: A History of American Dance Music Culture, 1970-1979",
+   "url": "https://api.pageplace.de/preview/DT0400.9780822385110_A35714745/preview-9780822385110_A35714745.pdf"
+  },
+  {
+   "authors": [
+    "Tim Lawrence, Duke University Press"
+   ],
+   "date": "2016",
+   "id": "lawrence-lad-2016",
+   "kind": "secondary",
+   "review_note": "Search highlight only (research agent, 2026-12-16). German excerpt read at groove.de. Fierstein: could not understand speech 'more than about fifteen feet away'. He 'designed a series of upside-down fiberglass pyramids and hung them from the ceiling, packing the side walls with the same material'. On the Levan horn: 'The design was Richard, the inspiration was Larry' (Powers).",
+   "reviewed": null,
+   "rights": "Publisher's rights. Cite only.",
+   "short": "Lawrence 2016",
+   "title": "Life and Death on the New York Dance Floor, 1980-1983",
+   "url": "https://api.pageplace.de/preview/DT0400.9780822373926_A35672398/preview-9780822373926_A35672398.pdf"
+  },
+  {
+   "authors": [
+    "DJ History (interview 1998-06-10, published 2024-06-25)"
+   ],
+   "date": "1998-06-10",
+   "id": "krivit-djhistory-1998",
+   "kind": "first-person",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Early phase: 'the first room you come into was a kinda small room that they used as the disco. What ended up being the main room... they used as a lounge.' Booth: 'very social... huge... You were right above the dancefloor'.",
+   "reviewed": "2026-12-16",
+   "rights": "Cite and link only.",
+   "short": "Krivit 1998",
+   "title": "Danny Krivit interview",
+   "url": "https://djhistory.com/read/danny-krivit-rolled-through-disco/"
+  },
+  {
+   "authors": [
+    "Miles Raymer, Time Out New York"
+   ],
+   "date": "2018-08-21",
+   "id": "timeout-oral-2018",
+   "kind": "first-person",
+   "review_note": "Search highlight only (research agent, 2026-12-16). Top of the ramp: changing room right, coat check left, 'a huge lounge' ahead. Movie theatre at the back, roof garden. Speakers moved 'an inch' on the night.",
+   "reviewed": null,
+   "rights": "Cite and link only.",
+   "short": "Time Out 2018",
+   "title": "Paradise Garage: the oral history of NYC's greatest club",
+   "url": "https://www.timeout.com/newyork/nightlife/paradise-garage-the-oral-history-of-nycs-greatest-club"
+  },
+  {
+   "authors": [
+    "Adam Bychawski, VICE"
+   ],
+   "date": "2014-11-26",
+   "id": "vice-oral-2014",
+   "kind": "first-person",
+   "review_note": "Search highlight only (research agent, 2026-12-16). 'inside a two story trucking garage'; ramp lit by coloured lights with a neon logo at the top (Krivit); an 80-seat cinema; two lounges.",
+   "reviewed": null,
+   "rights": "Cite and link only.",
+   "short": "VICE 2014",
+   "title": "A Night in Paradise: Stories from New York's Most Legendary Club",
+   "url": "https://www.vice.com/en/article/a-night-in-paradise-garage-stories-from-new-yorks-most-legendary-club/"
+  },
+  {
+   "authors": [
+    "Micah Silver, Design Observer"
+   ],
+   "date": "2016-06-21",
+   "id": "design-observer-2016",
+   "kind": "secondary",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Open portion only. Long built a new bass horn to replace four existing sub-bass speakers: 'Each was 1000 watts and had twenty-eight-square-foot mouths... one of these overpowered all four.' Gives the opening as 1977 (loose).",
+   "reviewed": "2026-12-16",
+   "rights": "Cite and link only.",
+   "short": "Design Observer 2016",
+   "title": "In Paradise",
+   "url": "https://designobserver.com/feature/in-paradise/39329"
+  },
+  {
+   "authors": [
+    "Disco-Disco.com (fan history, with Gary Stewart)"
+   ],
+   "id": "disco-disco-pg",
+   "kind": "tertiary",
+   "review_note": "Search highlight only (research agent, 2026-12-16). Long died 9 December 1986. Kenny Powers took over RLA and 'got the complete archive of Richard's drawings, design's and schematics'. The Garage system went to the Paradise Ballroom on W. 43rd St. and was auctioned, not to Ministry of Sound.",
+   "reviewed": null,
+   "rights": "Cite only. Unverified.",
+   "short": "Disco-Disco.com",
+   "title": "Paradise Garage",
+   "url": "https://www.disco-disco.com/clubs/paradise.shtml"
+  },
+  {
+   "authors": [
+    "NYU Fales Library"
+   ],
+   "id": "fales-mss483",
+   "kind": "archive",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. c. 1954-2006, bulk 1977-1992, 11.25 linear ft. Box 1 Folder 4: 'Larry Levan in DJ Booth, Dancing Club Crowd, and Grace Jones (photographic negatives), circa 1977-1987'. Original building sign. No sound-system documentation listed. Open to researchers by appointment.",
+   "reviewed": "2026-12-16",
+   "rights": "NYU is not the copyright owner; contact rights holders before reproducing.",
+   "short": "NYU Fales MSS.483",
+   "title": "Larry Levan and Mel Cheren Collection on the Paradise Garage, MSS.483",
+   "url": "https://findingaids.library.nyu.edu/fales/mss_483/"
+  },
+  {
+   "authors": [
+    "Bill Bernstein"
+   ],
+   "date": "1979",
+   "id": "bernstein-1979",
+   "kind": "archive",
+   "review_note": "Search highlight only (research agent, 2026-12-16). 1979 photographs: Paradise Garage dance floor, Levan in the DJ booth (with contact sheet), signage, entrance ramp. 'The Garage had a no camera policy.' The best dated candidates for testing the Fig. 4 layout.",
+   "reviewed": null,
+   "rights": "Copyright Bill Bernstein, all rights reserved.",
+   "short": "Bernstein 1979",
+   "title": "Disco: The Bill Bernstein Photographs (Reel Art Press, 2015)",
+   "url": "https://davidhillgallery.net/artists/bill-bernstein-disco"
+  },
+  {
+   "authors": [
+    "Tina Paul (fifibear.com)"
+   ],
+   "id": "tina-paul",
+   "kind": "archive",
+   "review_note": "Search highlight only (research agent, 2026-12-16). Photographer's own site. Images shown in Night Fever (Vitra 2018) and in the films Larry's Garage and Love is in the Legend. Dates and speaker coverage not yet checked.",
+   "reviewed": null,
+   "rights": "Licensing through the photographer.",
+   "short": "Tina Paul",
+   "title": "Paradise Garage photographs",
+   "url": "https://www.fifibear.com/pglmain.html"
+  },
+  {
+   "authors": [
+    "Christoph Tschaar"
+   ],
+   "date": "2026-03-13",
+   "id": "tschaar-2026",
+   "kind": "first-person",
+   "review_note": "Search highlight only (research agent, 2026-12-16). A rebuild of an RLA-style system for Frickelfest 2025: '900 square feet of plywood', a Bertha with a 'Larry Levan extension'. A possible source of a measured cabinet.",
+   "reviewed": null,
+   "rights": "Cite and link only.",
+   "short": "Tschaar 2026",
+   "title": "in the beginning there was BASS",
+   "url": "https://www.tschaar.de/post/in-the-beginning-there-was-bass"
+  },
+  {
+   "authors": [
+    "theparadisegarage.net (fan site)"
+   ],
+   "id": "pg-rooms-fan",
+   "kind": "tertiary",
+   "review_note": "Read in full by the research agent on 2026-12-16; quotes not re-checked by hand. Room list only: main dance floor, stage, ante-room dance floor, Crystal Room, dressing cubicles, coat check, entrance room, ramp, DJ booth / VIP lounge, back room, movie room, roof garden, offices. A checklist for later releases.",
+   "reviewed": "2026-12-16",
+   "rights": "Cite only.",
+   "short": "theparadisegarage.net",
+   "title": "Paradise Garage rooms",
+   "url": "https://www.theparadisegarage.net/pg/rooms.html"
   }
  ],
  "states": [

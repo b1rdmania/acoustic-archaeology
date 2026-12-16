@@ -7,7 +7,9 @@ For Codex (Astra). Written 16 December 2026. Read `README.md`, `docs/white-paper
 - Phase A and a minimal Phase B are done. The data in `data/` holds the room, 31 placed marks from Fig. 4, the signal graph and the 1977 reverberation measurement. Every value has an evidence state and a source locator.
 - `tools/acoustics.py` checks the model against the paper. It predicts the treated reverberation time (T60) and maps the sub-bass field with a modal sum. Result: the paper's reversed-horn story works only if the Levan horns stood in pairs. See the research notes.
 - Viewer: `viewer/` (Three.js r186, static). Serve it with `python3 -m http.server` from `viewer/`.
-- Tests: `uv run --with numpy python3 -m unittest discover -s tests -v`. All 33 must pass before you merge.
+- Tests: `uv run --with numpy python3 -m unittest discover -s tests -v`. All 35 must pass before you merge.
+
+Research on 16 December added 15 sources (see the research notes). For you, the important ones: the Levan base cabinet is about 54 × 46 in (it matches the Fig. 4 glyphs), the Waldorf used 15 in drivers, and speakers were moved by small amounts on the night. So give the listener the layout as a choice, not as a fact.
 
 ## The task
 

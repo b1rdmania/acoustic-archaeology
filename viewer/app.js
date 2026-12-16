@@ -335,6 +335,8 @@ function overview() {
   <p class="lede">${esc(snap.configuration)}.</p>
   <p>${esc(snap.date_range.note)}</p>
   <p>${refs(snap.refs)}</p>
+  <h3>History</h3>
+  <table>${Object.entries(M.history).map(([k, p]) => paramRow(k, p)).join('')}</table>
   <h3>Room</h3>
   <table>${['length', 'width', 'height', 'volume', 'surface_area', 'orientation', 'shape'].map(k => paramRow(k, r[k])).join('')}</table>
   <h3>Reverberation, ${esc(a.date)}</h3>
@@ -347,8 +349,20 @@ function overview() {
   <h3>Not modelled</h3>
   <ul class="plain">${M.not_modelled.map(n => `<li>${esc(n.item)}<span class="note">${esc(n.reason)}</span></li>`).join('')}</ul>
   <h3>Sources</h3>
-  <ul class="plain">${M.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
-    <span class="note">${esc(s.kind)} · ${reviewed(s)} · ${esc(s.rights)}</span></li>`).join('')}</ul>`;
+  ${sourcesHtml()}`;
+}
+
+const KIND_ORDER = ['primary', 'first-person', 'archive', 'catalogue', 'secondary', 'tertiary'];
+const KIND_LABEL = { primary: 'Primary', 'first-person': 'First-person', archive: 'Archives and photographs', catalogue: 'Catalogue', secondary: 'Secondary', tertiary: 'Tertiary' };
+function sourcesHtml() {
+  return KIND_ORDER.map(k => {
+    const list = M.sources.filter(s => s.kind === k);
+    if (!list.length) return '';
+    return `<p class="ref" style="margin-block:14px 2px;text-transform:uppercase;letter-spacing:.06em">${KIND_LABEL[k]}</p>
+    <ul class="plain">${list.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>
+      <span class="note">${esc((s.authors || []).join(', '))}${s.date ? ' · ' + esc(s.date) : ''} · ${s.reviewed ? 'read' : 'search result only'}</span>
+      <span class="note">${esc(s.review_note || '')}</span><span class="note">${esc(s.rights)}</span></li>`).join('')}</ul>`;
+  }).join('');
 }
 
 function acousticsHtml() {

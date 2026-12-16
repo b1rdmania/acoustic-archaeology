@@ -241,6 +241,7 @@ def build(data):
         "snapshot": {k: v[k] for k in ("id", "venue", "address", "space", "configuration", "date_range", "frame", "refs")},
         "room": {**room, "box_m": [r4(W), r4(H), r4(L)]},
         "building": convert(v["building"]),
+        "history": convert(v.get("history", {})),
         "plan_calibration": cal,
         "acoustics": convert(v["acoustics"]),
         "features": features,
