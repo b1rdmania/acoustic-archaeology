@@ -2,6 +2,14 @@
 
 For Codex (Astra). Written 16 December 2026. Read `README.md`, `docs/white-paper.md` and `research-notes/paradise-garage-1980.md` first.
 
+## Start here
+
+- Project folder: `~/Documents/ChatGPT/Acoustic Archeology` (git, `main` tracks `github.com/b1rdmania/acoustic-archaeology`).
+- Private files, git-ignored, present only in this folder: `sources/_private/aes1980/` (the 1980 paper scans) and `viewer/_private/fig3.jpg`.
+- Serve: `cd viewer && python3 -m http.server 8731`, then open http://127.0.0.1:8731. Public copy: https://b1rdmania.github.io/acoustic-archaeology/
+- Check: `python3 tools/build.py --check` and `uv run --with numpy python3 -m unittest discover -s tests -v`.
+- First prompt: "Read HANDOVER.md and build step 2, the listening model, on an astra/* branch. Use voicer's room engine and calibrate to the 1977 reverb measurements."
+
 ## Where the project is
 
 - Phase A and a minimal Phase B are done. The data in `data/` holds the room, 31 placed marks from Fig. 4, the signal graph and the 1977 reverberation measurement. Every value has an evidence state and a source locator.
