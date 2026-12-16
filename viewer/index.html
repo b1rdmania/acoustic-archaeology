@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paradise Garage, 1980 · Acoustic Archaeology</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Paradise Garage</h1>
+    <p id="subtitle"></p>
+  </div>
+  <nav aria-label="View">
+    <div class="seg" role="group" aria-label="Camera">
+      <button data-view="perspective" aria-pressed="true">Perspective</button>
+      <button data-view="plan" aria-pressed="false">Plan</button>
+    </div>
+    <div class="seg" role="group" aria-label="Layers">
+      <button data-layer="volumes" aria-pressed="true">Placeholder volumes</button>
+      <button data-layer="labels" aria-pressed="true">Labels</button>
+      <button data-layer="unidentified" aria-pressed="true">Unidentified marks</button>
+    </div>
+  </nav>
+</header>
+<main>
+  <div id="stage">
+    <canvas id="c" aria-label="3D model of the Paradise Garage dance floor"></canvas>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <aside id="inspector" aria-live="polite"></aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

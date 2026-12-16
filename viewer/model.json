@@ -1,0 +1,2815 @@
+{
+ "acoustics": {
+  "t60_achieved": {
+   "note": "Authors' report. The measured curve itself is not printed.",
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "1 s, within 5% from 250 Hz to 2 kHz and within 25% from 125 Hz to 8 kHz, at the third measurement session"
+  },
+  "t60_measured": {
+   "bands_hz": [
+    63,
+    125,
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+   ],
+   "condition": "Empty room, before treatment",
+   "date": "1977-12-01",
+   "note": "Sabine form 0.049 V / T60 in imperial units. All eight printed values check against V = 81,968.7 ft3 to 0.01 sabin (tests/test_model.py). The 4 kHz 'sabins to be added' last digit is broken in the scan; read as 2190.8 because 4016.47 - 1825.67 = 2190.80 and the program drops trailing zeros (cf. 2868.9).",
+   "present_sabins_ft2": [
+    1606.59,
+    1606.59,
+    1338.82,
+    1255.15,
+    1181.31,
+    1338.82,
+    1825.67,
+    2868.9
+   ],
+   "refs": [
+    {
+     "loc": "fig6",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "sabins_to_add_ft2": [
+    2409.88,
+    2409.88,
+    2677.64,
+    2761.32,
+    2835.15,
+    2677.64,
+    2190.8,
+    1147.56
+   ],
+   "state": "documented",
+   "t60_s": [
+    2.5,
+    2.5,
+    3.0,
+    3.2,
+    3.4,
+    3.0,
+    2.2,
+    1.4
+   ]
+  },
+  "t60_target": {
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "s",
+    "value": 1.0
+   },
+   "state": "documented",
+   "unit": "s",
+   "value": 1
+  },
+  "treatment": {
+   "note": "Panel and skylight positions are unknown, so no treatment geometry is modelled.",
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig8",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "About 3,000 sabins of broadband absorption: 1 in, 3 lb/ft3 fibreglass on the high side walls; V-shaped panels of the same fibreglass hung from the concrete ceiling on 1,000+ shot-in hooks; skylights given thickened fibreglass for bass; side-wall thickness increased in places after T60 was found high at 63 and 125 Hz."
+  }
+ },
+ "building": {
+  "dance_floor_area": {
+   "note": "Approximate. Fig. 7 dimensions give 4,968 sq ft.",
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m2",
+    "value": 464.5152
+   },
+   "state": "documented",
+   "unit": "ft2",
+   "value": 5000
+  },
+  "floor_area_total": {
+   "note": "Approximate. Whole second floor before subdivision.",
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m2",
+    "value": 1858.0608
+   },
+   "state": "documented",
+   "unit": "ft2",
+   "value": 20000
+  },
+  "lounge_area": {
+   "note": "Approximate. Location not shown in any reviewed source.",
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m2",
+    "value": 185.80608
+   },
+   "state": "documented",
+   "unit": "ft2",
+   "value": 2000
+  }
+ },
+ "equipment": [
+  {
+   "description": "Square with a cross, drawn twice near the room centre line in Fig. 4. Not in the legend. A structural column in a former parking garage is plausible but unconfirmed.",
+   "glyph": "X",
+   "id": "crossed-square",
+   "name": "Crossed square",
+   "params": {
+    "height": {
+     "note": "Drawn to just under the ceiling only as a placeholder.",
+     "placeholder": {
+      "unit": "m",
+      "value": 5.0
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 5.0
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "role": "unknown"
+  },
+  {
+   "description": "Scaled-up pseudo-Klipsch corner horn with an 18-inch driver, from the club's earlier system. The paper found it incapable of clean deep bass at the required SPL (exponential flare, small mouth).",
+   "glyph": "K",
+   "id": "klipsch",
+   "name": "Pseudo-Klipsch corner horn",
+   "params": {
+    "depth": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.9
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.9
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "driver": {
+     "refs": [
+      {
+       "loc": "p1",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "18 in"
+    },
+    "height": {
+     "placeholder": {
+      "unit": "m",
+      "value": 1.2
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.2
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "width": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.6
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.6
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "role": "sub-bass (legacy)"
+  },
+  {
+   "description": "Large W-type hyperbolic folded horn with two custom 500 W 18-inch drivers, plus a bolt-on extension at the mouth. Named after the DJ.",
+   "glyph": "L",
+   "id": "levan",
+   "name": "Levan sub-bass horn",
+   "params": {
+    "body_height": {
+     "note": "Fig. 3 photo shows the main cabinet face with a width:height of about 1.3, which does not match the 8 x 3.5 ft extension mouth (2.3). Photo may show the cabinet without the extension.",
+     "placeholder": {
+      "unit": "m",
+      "value": 1.1
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.1
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "depth": {
+     "note": "No depth or fold geometry in any reviewed source. Internal path not modelled.",
+     "placeholder": {
+      "unit": "m",
+      "value": 1.2
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.2
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "drivers": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "2 x 18 in, 500 W, custom built"
+    },
+    "horn_type": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "W-type hyperbolic folded horn, main cabinet + mouth extension"
+    },
+    "low_limit": {
+     "note": "'down to 30 Hz' at very high SPL. Claim of the authors, not a measurement in the paper.",
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "Hz",
+      "value": 30.0
+     },
+     "state": "documented",
+     "unit": "Hz",
+     "value": 30
+    },
+    "mouth_area": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "m2",
+      "value": 2.601285
+     },
+     "state": "documented",
+     "unit": "ft2",
+     "value": 28
+    },
+    "mouth_height": {
+     "note": "Mouth of the extension.",
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "m",
+      "value": 1.0668
+     },
+     "state": "documented",
+     "unit": "ft",
+     "value": 3.5
+    },
+    "mouth_width": {
+     "note": "Mouth of the extension.",
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "m",
+      "value": 2.4384
+     },
+     "state": "documented",
+     "unit": "ft",
+     "value": 8
+    }
+   },
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
+     "source": "aes1980"
+    }
+   ],
+   "role": "sub-bass"
+  },
+  {
+   "description": "Smaller sub-bass woofer on the long walls.",
+   "glyph": "SB",
+   "id": "small-sub",
+   "name": "Small sub-bass horn",
+   "params": {
+    "depth": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.6
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.6
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "height": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.9
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.9
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "width": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.8
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.8
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "role": "sub-bass"
+  },
+  {
+   "description": "Four JBL tweeters mounted close on a plate at 90-degree angles to each other, hung over the dance floor. Kept from the original system. Driven by a crossover band the DJ can boost.",
+   "glyph": "T",
+   "id": "tweeter-array",
+   "name": "JBL tweeter array",
+   "params": {
+    "hang_height": {
+     "note": "'approximately 9 ft. over the dance floor' for a typical array.",
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "m",
+      "value": 2.7432
+     },
+     "state": "documented",
+     "unit": "ft",
+     "value": 9
+    },
+    "size": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.5
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.5
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "tweeters": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "count",
+      "value": 4.0
+     },
+     "state": "documented",
+     "unit": "count",
+     "value": 4
+    }
+   },
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig2",
+     "source": "aes1980"
+    }
+   ],
+   "role": "tweeter / effects"
+  },
+  {
+   "description": "Modular full-range system in three stackable sections, tri-amplified. Bass section like the Waldorf but in a W-type horn configuration. Fig. 3 shows it standing on a Levan horn.",
+   "glyph": "U",
+   "id": "ultima",
+   "name": "Ultima full-range speaker",
+   "params": {
+    "amplification": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "tri-amplified"
+    },
+    "depth": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.9
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.9
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "height": {
+     "note": "Fig. 3 shows a tall stack (4 circular elements visible) but gives no scale.",
+     "placeholder": {
+      "unit": "m",
+      "value": 1.9
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.9
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "sections": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "count",
+      "value": 3.0
+     },
+     "state": "documented",
+     "unit": "count",
+     "value": 3
+    },
+    "width": {
+     "placeholder": {
+      "unit": "m",
+      "value": 1.2
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.2
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
+     "source": "aes1980"
+    }
+   ],
+   "role": "full-range"
+  },
+  {
+   "description": "A blank cell drawn as part of each long-wall stack in Fig. 4. Not identified in the legend or text.",
+   "glyph": "?",
+   "id": "unlabelled-cell",
+   "name": "Unlabelled cabinet cell",
+   "params": {
+    "height": {
+     "placeholder": {
+      "unit": "m",
+      "value": 1.2
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.2
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "role": "unknown"
+  },
+  {
+   "description": "First used in a rental at the Waldorf Astoria. Like the JBL double-15-inch scoop but based on the Jensen Imperial; enlarged for a longer rear-loaded horn with a hyperbolic flare. High end is the largest JBL horn lens, electronically crossed over at 800 Hz.",
+   "glyph": "W",
+   "id": "waldorf",
+   "name": "Waldorf bass speaker",
+   "params": {
+    "crossover": {
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "si": {
+      "unit": "Hz",
+      "value": 800.0
+     },
+     "state": "documented",
+     "unit": "Hz",
+     "value": 800
+    },
+    "depth": {
+     "placeholder": {
+      "unit": "m",
+      "value": 0.9
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 0.9
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "height": {
+     "placeholder": {
+      "unit": "m",
+      "value": 1.5
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.5
+     },
+     "state": "unknown",
+     "value": null
+    },
+    "high_end": {
+     "note": "Model number not given.",
+     "refs": [
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "largest JBL horn lens"
+    },
+    "horn_type": {
+     "refs": [
+      {
+       "loc": "p1",
+       "source": "aes1980"
+      }
+     ],
+     "state": "documented",
+     "value": "rear-loaded horn, hyperbolic flare"
+    },
+    "width": {
+     "placeholder": {
+      "unit": "m",
+      "value": 1.1
+     },
+     "si": {
+      "placeholder": true,
+      "unit": "m",
+      "value": 1.1
+     },
+     "state": "unknown",
+     "value": null
+    }
+   },
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig1",
+     "source": "aes1980"
+    }
+   ],
+   "role": "bass"
+  }
+ ],
+ "features": [
+  {
+   "height": {
+    "placeholder": {
+     "unit": "m",
+     "value": 0.9
+    },
+    "si": {
+     "placeholder": true,
+     "unit": "m",
+     "value": 0.9
+    },
+    "state": "unknown",
+    "value": null
+   },
+   "id": "stage",
+   "kind": "stage",
+   "name": "Stage",
+   "note": "Outline digitised from Fig. 4: straight sides, curved front. The text calls it a 'huge stage' for live acts. Height unknown.",
+   "outline_m": [
+    [
+     -6.0081,
+     12.8321
+    ],
+    [
+     -6.0081,
+     9.2449
+    ],
+    [
+     -4.8037,
+     8.37
+    ],
+    [
+     -3.2983,
+     7.6701
+    ],
+    [
+     -1.656,
+     7.291
+    ],
+    [
+     -0.0137,
+     7.1743
+    ],
+    [
+     1.6286,
+     7.291
+    ],
+    [
+     3.2709,
+     7.6701
+    ],
+    [
+     4.7764,
+     8.37
+    ],
+    [
+     6.0081,
+     9.8282
+    ],
+    [
+     6.0081,
+     12.8321
+    ]
+   ],
+   "outline_px": [
+    [
+     131,
+     895
+    ],
+    [
+     131,
+     772
+    ],
+    [
+     175,
+     742
+    ],
+    [
+     230,
+     718
+    ],
+    [
+     290,
+     705
+    ],
+    [
+     350,
+     701
+    ],
+    [
+     410,
+     705
+    ],
+    [
+     470,
+     718
+    ],
+    [
+     525,
+     742
+    ],
+    [
+     570,
+     792
+    ],
+    [
+     570,
+     895
+    ]
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p4",
+     "source": "aes1980"
+    }
+   ],
+   "state": "inferred"
+  }
+ ],
+ "generated_by": "tools/build.py",
+ "instances": [
+  {
+   "equipment": "levan",
+   "id": "nw-L",
+   "note": "Plan top-left corner group.",
+   "position": [
+    -8.0883,
+    0.0,
+    -11.8113
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 45,
+   "size": [
+    1.3003,
+    1.1,
+    1.1307
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "nw-U1",
+   "position": [
+    -7.0482,
+    0.0,
+    -11.6072
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 45,
+   "size": [
+    1.0742,
+    1.9,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "nw-U2",
+   "position": [
+    -7.7325,
+    0.0,
+    -10.8781
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 45,
+   "size": [
+    1.0742,
+    1.9,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "levan",
+   "id": "ne-L",
+   "note": "Plan top-right corner group.",
+   "position": [
+    8.1978,
+    0.0,
+    -11.6655
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -45,
+   "size": [
+    1.3003,
+    1.1,
+    1.1307
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "ne-U1",
+   "position": [
+    7.0756,
+    0.0,
+    -11.5197
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -45,
+   "size": [
+    1.0742,
+    1.9,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "ne-U2",
+   "position": [
+    7.7051,
+    0.0,
+    -10.7906
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -45,
+   "size": [
+    1.0742,
+    1.9,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "levan",
+   "id": "sw-L",
+   "note": "Plan bottom-left, beside the stage.",
+   "position": [
+    -7.9241,
+    0.0,
+    8.4575
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -30,
+   "size": [
+    1.3003,
+    1.1,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "sw-U",
+   "position": [
+    -7.4588,
+    0.0,
+    7.7867
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -30,
+   "size": [
+    1.1307,
+    1.9,
+    0.848
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "levan",
+   "id": "se-L",
+   "note": "Plan bottom-right, beside the stage.",
+   "position": [
+    7.7325,
+    0.0,
+    8.7491
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 30,
+   "size": [
+    1.3003,
+    1.1,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "ultima",
+   "id": "se-U",
+   "position": [
+    7.2398,
+    0.0,
+    8.0201
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 30,
+   "size": [
+    1.1307,
+    1.9,
+    0.848
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "waldorf",
+   "id": "w-W1",
+   "position": [
+    -7.9515,
+    0.0,
+    -2.4206
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 35,
+   "size": [
+    1.1307,
+    1.5,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "klipsch",
+   "id": "w-K",
+   "position": [
+    -7.623,
+    0.0,
+    -1.604
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5654,
+    1.2,
+    1.2438
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "waldorf",
+   "id": "w-W2",
+   "position": [
+    -8.1157,
+    0.0,
+    -0.8749
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -35,
+   "size": [
+    1.1307,
+    1.5,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "unlabelled-cell",
+   "id": "w-c1",
+   "position": [
+    -7.1851,
+    0.0,
+    -3.0039
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 35,
+   "size": [
+    1.1307,
+    1.2,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "unlabelled-cell",
+   "id": "w-c2",
+   "position": [
+    -7.2946,
+    0.0,
+    -0.0875
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -35,
+   "size": [
+    1.1307,
+    1.2,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "small-sub",
+   "id": "w-SB1",
+   "position": [
+    -6.5829,
+    0.0,
+    -3.6455
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -40,
+   "size": [
+    0.9046,
+    0.9,
+    0.6784
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "small-sub",
+   "id": "w-SB2",
+   "position": [
+    -5.7617,
+    0.0,
+    -4.4037
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -40,
+   "size": [
+    0.9046,
+    0.9,
+    0.6784
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "waldorf",
+   "id": "e-W1",
+   "position": [
+    8.061,
+    0.0,
+    -2.0998
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -35,
+   "size": [
+    1.1307,
+    1.5,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "klipsch",
+   "id": "e-K",
+   "position": [
+    7.6778,
+    0.0,
+    -1.5457
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5654,
+    1.2,
+    1.2438
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "waldorf",
+   "id": "e-W2",
+   "position": [
+    8.1157,
+    0.0,
+    -0.8166
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 35,
+   "size": [
+    1.1307,
+    1.5,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "unlabelled-cell",
+   "id": "e-c1",
+   "position": [
+    7.4314,
+    0.0,
+    -3.0039
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": -35,
+   "size": [
+    1.1307,
+    1.2,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "unlabelled-cell",
+   "id": "e-c2",
+   "position": [
+    7.4314,
+    0.0,
+    -0.1458
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 35,
+   "size": [
+    1.1307,
+    1.2,
+    1.0742
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "small-sub",
+   "id": "e-SB",
+   "position": [
+    5.488,
+    0.0,
+    -1.604
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.6784,
+    0.9,
+    0.6219
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "crossed-square",
+   "id": "x-w",
+   "position": [
+    -2.5319,
+    0.0,
+    -1.6915
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.6219,
+    5.0,
+    0.6784
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "crossed-square",
+   "id": "x-e",
+   "position": [
+    6.1997,
+    0.0,
+    -1.604
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.6219,
+    5.0,
+    0.6784
+   ],
+   "state": "unknown",
+   "states": {
+    "footprint": "inferred",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T1",
+   "position": [
+    -0.0137,
+    2.7432,
+    -9.6241
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T2",
+   "position": [
+    -4.4753,
+    2.7432,
+    -5.7744
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T3",
+   "position": [
+    4.5574,
+    2.7432,
+    -5.6286
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T4",
+   "position": [
+    -4.4753,
+    2.7432,
+    0.6999
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T5",
+   "position": [
+    4.53,
+    2.7432,
+    0.7583
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  },
+  {
+   "equipment": "tweeter-array",
+   "id": "T6",
+   "position": [
+    -0.0411,
+    2.7432,
+    4.6079
+   ],
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "rot_deg": 0,
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "state": "unknown",
+   "states": {
+    "elevation": "documented",
+    "footprint": "unknown",
+    "height": "unknown",
+    "position": "inferred"
+   }
+  }
+ ],
+ "not_modelled": [
+  {
+   "item": "Balcony DJ booth overlooking the dance floor",
+   "reason": "Position and elevation are not given.",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ]
+  },
+  {
+   "item": "Amplifier racks (double rack)",
+   "reason": "In the booth; booth position unknown.",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig5",
+     "source": "aes1980"
+    }
+   ]
+  },
+  {
+   "item": "Fibreglass V panels and side-wall treatment",
+   "reason": "Extent and positions not given.",
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig8",
+     "source": "aes1980"
+    }
+   ]
+  },
+  {
+   "item": "Lounge, entrance ramp, other rooms",
+   "reason": "Out of scope for this release; no dimensions reviewed.",
+   "refs": [
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    }
+   ]
+  },
+  {
+   "item": "Horn flares drawn as triangles beside the corner U cells",
+   "reason": "Purpose not stated; shown as part of the corner group only.",
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ]
+  }
+ ],
+ "plan_calibration": {
+  "image": "disco5a.gif, 700 x 1075 px",
+  "note": "Fig. 4 is a sketch, not to scale: its aspect is 1.34 against 1.43 for the room. Positions are scaled linearly and separately on each axis, which puts every mark in the correct relative place but can be off by up to about 3 percent of the room on the vertical axis. Wall lines found by pixel counts (columns 22 and 679); top and bottom edges read by eye.",
+  "room_rect_px": {
+   "x0": 22,
+   "x1": 679,
+   "y0": 15,
+   "y1": 895
+  },
+  "source": {
+   "loc": "fig4",
+   "source": "aes1980"
+  },
+  "state": "inferred",
+  "x_span_ft": 59,
+  "y_span_ft": 84.2
+ },
+ "questions": [
+  {
+   "about": [
+    "levan"
+   ],
+   "id": "q-levan-pairing",
+   "refs": [
+    {
+     "loc": "p5",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "block",
+     "source": "aes1980"
+    }
+   ],
+   "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it."
+  },
+  {
+   "about": [
+    "ultima"
+   ],
+   "id": "q-ultima-count",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "block",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Text: each corner has 1 complete Ultima (4 total). Block diagram: 4 Ultima bass sections (2 amps x '2 Ult bass') and 8 HF horns. Fig. 4: six U cells (two in each far corner, one in each stage corner). Do the extra far-corner cells show a second Ultima section, a different cabinet, or a later change?"
+  },
+  {
+   "about": [
+    "small-sub"
+   ],
+   "id": "q-small-sub-count",
+   "refs": [
+    {
+     "loc": "block",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Block diagram: 4 small horns. Fig. 4: three SB marks (two left, one right). Text: two smaller sub-bass woofers on each long side (4)."
+  },
+  {
+   "about": [
+    "klipsch"
+   ],
+   "id": "q-klipsch-count",
+   "refs": [
+    {
+     "loc": "block",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "p1",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Block diagram: 4 Klipsch bass. Fig. 4: two K marks. The earlier system had 4 pseudo-Klipsch corner horns, and the paper says 4 Klipsch horns were outplayed by one Levan. Were 2 retired, or are 2 elsewhere?"
+  },
+  {
+   "about": [
+    "levan"
+   ],
+   "id": "q-levan-size",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "text": "The Levan extension mouth is 8 x 3.5 ft. The Fig. 4 L glyph is about 4 ft across on the calibrated plan and the Fig. 3 cabinet face is nearly square. Which is the as-installed exterior, with or without extension?"
+  },
+  {
+   "about": [
+    "levan",
+    "ultima"
+   ],
+   "id": "q-stacking",
+   "refs": [
+    {
+     "loc": "fig3",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Fig. 3 shows an Ultima standing on a Levan. Fig. 4 draws U and L side by side. Were corner stacks built stacked or side by side?"
+  },
+  {
+   "about": [
+    "crossed-square"
+   ],
+   "id": "q-crossed-squares",
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "text": "What are the two crossed squares near the centre line (columns, light towers, something else)?"
+  },
+  {
+   "about": [
+    "unlabelled-cell"
+   ],
+   "id": "q-unlabelled-cells",
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "text": "What are the blank cells drawn with each long-wall W/K stack?"
+  },
+  {
+   "id": "q-designed-vs-built",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "source": "nyu-disco-archive"
+    }
+   ],
+   "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions."
+  },
+  {
+   "id": "q-booth",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Where was the balcony DJ booth and at what height?"
+  },
+  {
+   "id": "q-compass",
+   "refs": [
+    {
+     "source": "nyclgbt-garage"
+    }
+   ],
+   "text": "Which plan direction is King Street? Needed to place the room in the building and the city."
+  },
+  {
+   "about": [
+    "waldorf",
+    "ultima",
+    "klipsch"
+   ],
+   "id": "q-mid-band",
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    }
+   ],
+   "text": "Crossover text gives main bass as '20 to 800 Hz', overlapping the 20-100 Hz sub band. Typo for 100-800 Hz, or deliberate overlap?"
+  },
+  {
+   "about": [
+    "levan",
+    "waldorf",
+    "ultima"
+   ],
+   "id": "q-schematics",
+   "refs": [
+    {
+     "source": "acoustilog-garage"
+    }
+   ],
+   "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima."
+  }
+ ],
+ "room": {
+  "box_m": [
+   17.9832,
+   5.0292,
+   25.6642
+  ],
+  "height": {
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m",
+    "value": 5.0292
+   },
+   "state": "documented",
+   "unit": "ft",
+   "value": 16.5
+  },
+  "length": {
+   "note": "Entered as ROOM LENGTH in the reverberation program.",
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m",
+    "value": 17.9832
+   },
+   "state": "documented",
+   "unit": "ft",
+   "value": 59
+  },
+  "orientation": {
+   "note": "Text puts Waldorfs at the centre of the 'longer sides'; Fig. 4 draws them at the centre of the left and right walls, so those walls are the 84.2 ft ones. The program's 'length'/'width' labels say nothing about orientation.",
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "state": "corroborated",
+   "value": "84.2 ft side runs along the plan's vertical axis (stage at one short end)"
+  },
+  "shape": {
+   "note": "The program models a box; Fig. 4 draws a rectangle. Columns, ramps, booth and openings are not represented.",
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ],
+   "state": "inferred",
+   "value": "rectangular box"
+  },
+  "surface_area": {
+   "note": "Printed by the program. Must equal the six faces of the box.",
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m2",
+    "value": 1362.07005
+   },
+   "state": "documented",
+   "unit": "ft2",
+   "value": 14661.2
+  },
+  "volume": {
+   "note": "Printed by the program. Must equal length x width x height.",
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m3",
+    "value": 2321.095103
+   },
+   "state": "documented",
+   "unit": "ft3",
+   "value": 81968.7
+  },
+  "width": {
+   "note": "Entered as ROOM WIDTH in the reverberation program.",
+   "refs": [
+    {
+     "loc": "fig7",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "m",
+    "value": 25.66416
+   },
+   "state": "documented",
+   "unit": "ft",
+   "value": 84.2
+  }
+ },
+ "signal": {
+  "crossover": {
+   "bands_hz": {
+    "bass": [
+     20,
+     800
+    ],
+    "hi": [
+     7000,
+     20000
+    ],
+    "mid": [
+     800,
+     20000
+    ],
+    "sub": [
+     20,
+     100
+    ]
+   },
+   "dj_controlled_bands": [
+    "sub",
+    "hi"
+   ],
+   "dj_gain_db": 16,
+   "id": "special-xover",
+   "note": "Bass band printed as '20 to 800 Hz' (see question q-mid-band). Designed by Fierstein to Acoustilog specification.",
+   "refs": [
+    {
+     "loc": "p3",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "type": "4-way, 18 dB/octave Butterworth, 20 Hz subsonic filter"
+  },
+  "edge_bands": {
+   "special-xover>amp-bass-1": "bass",
+   "special-xover>amp-bass-2": "bass",
+   "special-xover>amp-bass-3": "bass",
+   "special-xover>amp-bass-4": "bass",
+   "special-xover>amp-bass-5": "bass",
+   "special-xover>amp-hi-1": "hi",
+   "special-xover>amp-hi-2": "hi",
+   "special-xover>amp-hi-3": "hi",
+   "special-xover>amp-hi-4": "hi",
+   "special-xover>amp-mid-1": "mid",
+   "special-xover>amp-mid-2": "mid",
+   "special-xover>boom-box": "sub"
+  },
+  "edges": [
+   [
+    "tt1",
+    "bozak"
+   ],
+   [
+    "tt2",
+    "bozak"
+   ],
+   [
+    "tt3",
+    "bozak"
+   ],
+   [
+    "pa-mixer",
+    "bozak"
+   ],
+   [
+    "tape1",
+    "switch-panel"
+   ],
+   [
+    "tape2",
+    "switch-panel"
+   ],
+   [
+    "cass",
+    "switch-panel"
+   ],
+   [
+    "mic",
+    "bozak"
+   ],
+   [
+    "switch-panel",
+    "bozak"
+   ],
+   [
+    "bozak",
+    "expander"
+   ],
+   [
+    "expander",
+    "bozak"
+   ],
+   [
+    "bozak",
+    "prog-eq"
+   ],
+   [
+    "prog-eq",
+    "bozak"
+   ],
+   [
+    "bozak",
+    "eq-third"
+   ],
+   [
+    "eq-third",
+    "special-xover"
+   ],
+   [
+    "bozak",
+    "switches"
+   ],
+   [
+    "switches",
+    "bozak"
+   ],
+   [
+    "switches",
+    "acousticomputer"
+   ],
+   [
+    "acousticomputer",
+    "switches"
+   ],
+   [
+    "special-xover",
+    "switches"
+   ],
+   [
+    "switches",
+    "special-xover"
+   ],
+   [
+    "bozak",
+    "mon-xover"
+   ],
+   [
+    "mon-xover",
+    "amp-mon-bass"
+   ],
+   [
+    "mon-xover",
+    "amp-mon-hi"
+   ],
+   [
+    "amp-mon-bass",
+    "mon-bass"
+   ],
+   [
+    "amp-mon-hi",
+    "mon-hi"
+   ],
+   [
+    "special-xover",
+    "boom-box"
+   ],
+   [
+    "boom-box",
+    "amp-sub-1"
+   ],
+   [
+    "boom-box",
+    "amp-sub-2"
+   ],
+   [
+    "boom-box",
+    "amp-sub-3"
+   ],
+   [
+    "amp-sub-1",
+    "g-levan-a"
+   ],
+   [
+    "amp-sub-2",
+    "g-levan-b"
+   ],
+   [
+    "amp-sub-3",
+    "g-small"
+   ],
+   [
+    "special-xover",
+    "amp-bass-1"
+   ],
+   [
+    "special-xover",
+    "amp-bass-2"
+   ],
+   [
+    "special-xover",
+    "amp-bass-3"
+   ],
+   [
+    "special-xover",
+    "amp-bass-4"
+   ],
+   [
+    "special-xover",
+    "amp-bass-5"
+   ],
+   [
+    "amp-bass-1",
+    "g-ult-bass-a"
+   ],
+   [
+    "amp-bass-2",
+    "g-ult-bass-b"
+   ],
+   [
+    "amp-bass-3",
+    "g-wald-a"
+   ],
+   [
+    "amp-bass-4",
+    "g-wald-b"
+   ],
+   [
+    "amp-bass-5",
+    "g-klipsch"
+   ],
+   [
+    "special-xover",
+    "amp-mid-1"
+   ],
+   [
+    "special-xover",
+    "amp-mid-2"
+   ],
+   [
+    "amp-mid-1",
+    "g-hf-a"
+   ],
+   [
+    "amp-mid-2",
+    "g-hf-b"
+   ],
+   [
+    "special-xover",
+    "amp-hi-1"
+   ],
+   [
+    "special-xover",
+    "amp-hi-2"
+   ],
+   [
+    "special-xover",
+    "amp-hi-3"
+   ],
+   [
+    "special-xover",
+    "amp-hi-4"
+   ],
+   [
+    "amp-hi-1",
+    "g-array-a"
+   ],
+   [
+    "amp-hi-2",
+    "g-array-b"
+   ],
+   [
+    "amp-hi-3",
+    "g-array-dbl"
+   ],
+   [
+    "amp-hi-4",
+    "g-spkr-tweeter"
+   ]
+  ],
+  "id": "paradise-garage-1980-signal",
+  "nodes": [
+   {
+    "id": "tt1",
+    "kind": "source",
+    "label": "Turntable 1"
+   },
+   {
+    "id": "tt2",
+    "kind": "source",
+    "label": "Turntable 2"
+   },
+   {
+    "id": "tt3",
+    "kind": "source",
+    "label": "Turntable 3"
+   },
+   {
+    "id": "pa-mixer",
+    "kind": "source",
+    "label": "PA mixer"
+   },
+   {
+    "id": "tape1",
+    "kind": "source",
+    "label": "Tape 1"
+   },
+   {
+    "id": "tape2",
+    "kind": "source",
+    "label": "Tape 2"
+   },
+   {
+    "id": "cass",
+    "kind": "source",
+    "label": "Cassette"
+   },
+   {
+    "id": "mic",
+    "kind": "source",
+    "label": "Mic"
+   },
+   {
+    "id": "switch-panel",
+    "kind": "routing",
+    "label": "Switch panel"
+   },
+   {
+    "id": "bozak",
+    "kind": "mixer",
+    "label": "Bozak mixer"
+   },
+   {
+    "id": "expander",
+    "kind": "processing",
+    "label": "Expander"
+   },
+   {
+    "id": "prog-eq",
+    "kind": "processing",
+    "label": "5-band program EQ"
+   },
+   {
+    "id": "eq-third",
+    "kind": "processing",
+    "label": "1/3-octave band equalisers"
+   },
+   {
+    "id": "switches",
+    "kind": "routing",
+    "label": "Switches (pre-cue, house blend)"
+   },
+   {
+    "id": "acousticomputer",
+    "kind": "processing",
+    "label": "Deltalab Acousticomputer"
+   },
+   {
+    "id": "special-xover",
+    "kind": "crossover",
+    "label": "Special electronic crossover"
+   },
+   {
+    "id": "boom-box",
+    "kind": "processing",
+    "label": "dbx Boom Box (25-50 Hz synthesis)"
+   },
+   {
+    "id": "mon-xover",
+    "kind": "crossover",
+    "label": "Monitor crossover"
+   },
+   {
+    "id": "amp-mon-bass",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-mon-hi",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "mon-bass",
+    "kind": "transducer",
+    "label": "Booth monitor bass"
+   },
+   {
+    "id": "mon-hi",
+    "kind": "transducer",
+    "label": "Booth monitor high"
+   },
+   {
+    "id": "amp-sub-1",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-sub-2",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-sub-3",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "count": 2,
+    "equipment": "levan",
+    "id": "g-levan-a",
+    "kind": "transducer",
+    "label": "2 Levan horns"
+   },
+   {
+    "count": 2,
+    "equipment": "levan",
+    "id": "g-levan-b",
+    "kind": "transducer",
+    "label": "2 Levan horns"
+   },
+   {
+    "count": 4,
+    "equipment": "small-sub",
+    "id": "g-small",
+    "kind": "transducer",
+    "label": "4 small horns"
+   },
+   {
+    "id": "amp-bass-1",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-bass-2",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-bass-3",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-bass-4",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-bass-5",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "count": 2,
+    "equipment": "ultima",
+    "id": "g-ult-bass-a",
+    "kind": "transducer",
+    "label": "2 Ultima bass"
+   },
+   {
+    "count": 2,
+    "equipment": "ultima",
+    "id": "g-ult-bass-b",
+    "kind": "transducer",
+    "label": "2 Ultima bass"
+   },
+   {
+    "count": 2,
+    "equipment": "waldorf",
+    "id": "g-wald-a",
+    "kind": "transducer",
+    "label": "2 Waldorf bass"
+   },
+   {
+    "count": 2,
+    "equipment": "waldorf",
+    "id": "g-wald-b",
+    "kind": "transducer",
+    "label": "2 Waldorf bass"
+   },
+   {
+    "count": 4,
+    "equipment": "klipsch",
+    "id": "g-klipsch",
+    "kind": "transducer",
+    "label": "4 Klipsch bass"
+   },
+   {
+    "id": "amp-mid-1",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-mid-2",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "count": 4,
+    "equipment": "ultima",
+    "id": "g-hf-a",
+    "kind": "transducer",
+    "label": "4 HF horns",
+    "note": "Assumed to be the Ultima mid/high sections (tri-amplified). Inferred, not stated."
+   },
+   {
+    "count": 4,
+    "equipment": "ultima",
+    "id": "g-hf-b",
+    "kind": "transducer",
+    "label": "4 HF horns",
+    "note": "As above."
+   },
+   {
+    "id": "amp-hi-1",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-hi-2",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-hi-3",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "id": "amp-hi-4",
+    "kind": "amplifier",
+    "label": "Amp"
+   },
+   {
+    "count": 2,
+    "equipment": "tweeter-array",
+    "id": "g-array-a",
+    "kind": "transducer",
+    "label": "2 arrays"
+   },
+   {
+    "count": 2,
+    "equipment": "tweeter-array",
+    "id": "g-array-b",
+    "kind": "transducer",
+    "label": "2 arrays"
+   },
+   {
+    "count": 2,
+    "equipment": "tweeter-array",
+    "id": "g-array-dbl",
+    "kind": "transducer",
+    "label": "2 double arrays",
+    "note": "'Dbl. Array': two of the six arrays may be doubled. Not shown in Fig. 4."
+   },
+   {
+    "id": "g-spkr-tweeter",
+    "kind": "transducer",
+    "label": "Speaker tweeter"
+   }
+  ],
+  "note": "Transcribed from the unnumbered system block diagram. Line routing read by eye from a 700 px two-colour scan; each edge is as drawn, but a crossing line could be misread. Amplifier models are not named. Groups link to equipment types, not to placed cabinets: the diagram does not say which pair of Levans each amp drives.",
+  "refs": [
+   {
+    "loc": "block",
+    "source": "aes1980"
+   },
+   {
+    "loc": "p3",
+    "source": "aes1980"
+   },
+   {
+    "loc": "p5",
+    "source": "aes1980"
+   }
+  ],
+  "state": "documented",
+  "venue_snapshot": "paradise-garage-1980"
+ },
+ "snapshot": {
+  "address": "84 King Street, New York",
+  "configuration": "Speaker layout as designed before the move into the large room, published in the AES paper of October 1980 (Fig. 4)",
+  "date_range": {
+   "from": "1977-12",
+   "note": "Room dimensions and T60 are from the 1 Dec 1977 measurement. Fig. 4 is the designed layout; the paper does not say the room was built exactly to it. Later changes are out of scope.",
+   "to": "1980-10"
+  },
+  "frame": {
+   "axes": "x = plan right (Fig. 4), y = up, z = toward the stage (plan down). Compass bearing unknown.",
+   "origin": "Room centre, at floor level",
+   "unit": "m"
+  },
+  "id": "paradise-garage-1980",
+  "refs": [
+   {
+    "loc": "p1",
+    "source": "aes1980"
+   },
+   {
+    "loc": "p2",
+    "source": "aes1980"
+   }
+  ],
+  "space": "Main dance floor, second floor of a two-storey former parking garage",
+  "venue": "Paradise Garage"
+ },
+ "sources": [
+  {
+   "archive_ref": "AES E-Library elib 3682",
+   "authors": [
+    "Alan Fierstein (Acoustilog, Inc.)",
+    "Richard Long (Richard Long & Associates)"
+   ],
+   "date": "1980-10",
+   "id": "aes1980",
+   "kind": "primary",
+   "locators": {
+    "block": "disco3b: system block diagram (unnumbered figure)",
+    "fig1": "disco4a: Waldorf bass speaker (photo)",
+    "fig2": "disco4a: JBL tweeter array (photo)",
+    "fig3": "disco4a: Ultima (top) and Levan horn (bottom) (photo)",
+    "fig4": "disco5a: speaker layout (plan sketch, not to scale)",
+    "fig5": "disco4b: amplifier rack (photo)",
+    "fig6": "disco5b: T60 vs frequency, 1 Dec 1977",
+    "fig7": "disco5b: reverberation program printout with room dimensions",
+    "fig8": "disco4b: fibreglass ceiling panels in V arrangement (photo)",
+    "fig9": "disco4b: DJ console with motorised angle adjuster (photo)",
+    "p1": "disco1a: abstract, building, construction parties, Waldorf",
+    "p2": "disco1b: Levan horn, tweeter arrays, Ultima, designed layout, amp rack",
+    "p3": "disco2a: T60, treatment, crossover",
+    "p4": "disco2b: EQ philosophy, feedback, turntable isolation",
+    "p5": "disco3a: effects devices, console, impulse/polarity test"
+   },
+   "published": "AES 67th Convention, New York, 31 Oct - 3 Nov 1980, preprint 1694",
+   "review_note": "All 10 scan images read in full (text pp. 1-6, block diagram, Figs 1, 2, 3, 5, 8, 9, 4, 6, 7). Figure 6 and the room-dimension printout are on the same page; the printout is captioned Figure 7.",
+   "reviewed": "2026-12-16",
+   "rights": "Copyright the authors / AES. Scans hosted by Acoustilog. Cite and link only; do not republish images. Local copies in sources/_private/ for research, git-ignored.",
+   "short": "Fierstein & Long 1980",
+   "title": "State-of-the-Art Discotheque Sound Systems - System Design and Acoustical Measurement",
+   "url": "https://www.acoustilog.com/disco1.html"
+  },
+  {
+   "id": "aes-elib-3682",
+   "kind": "catalogue",
+   "review_note": "Confirms authors, affiliations, 67th Convention, October 1980, paper number 1694.",
+   "reviewed": "2026-12-16",
+   "rights": "Metadata only.",
+   "short": "AES E-Library",
+   "title": "AES E-Library record, elib 3682",
+   "url": "https://secure.aes.org/forum/pubs/conventions/?elib=3682"
+  },
+  {
+   "id": "acoustilog-garage",
+   "kind": "first-person",
+   "review_note": "Fierstein's firm. Says Fierstein designed RLA X-2000 to X-5000 crossovers and retains complete schematics; Acoustilog SA-1 combiner, Impulser, TD-1 time delay used to time-align stacks.",
+   "reviewed": "2026-12-16",
+   "rights": "Cite and link only.",
+   "short": "Acoustilog",
+   "title": "Acoustilog: The Paradise Garage",
+   "url": "https://www.acoustilog.com/mobile/garage.html"
+  },
+  {
+   "id": "papenburg2016",
+   "kind": "secondary",
+   "review_note": "Search highlight only: footnote 17 cites the paper as AES 67th Convention, New York, 31 Oct - 3 Nov 1980, pp. 1-10. Full text not read.",
+   "reviewed": "2026-12-16",
+   "rights": "Cite only.",
+   "short": "Papenburg 2016",
+   "title": "J. G. Papenburg, Boomende Bässe der Disco- und Clubkultur (Techno Studies, 2016)",
+   "url": "https://www.udk-berlin.de/fileadmin/2_dezentral/FR_Musikwissenschaft/Dokumente/Techno_Studies_2016__Papenburg_Baesse.pdf"
+  },
+  {
+   "id": "nyclgbt-garage",
+   "kind": "tertiary",
+   "review_note": "Not read in this pass. Source for opening/closing/demolition dates in the white paper.",
+   "reviewed": null,
+   "rights": "Cite only.",
+   "short": "NYC LGBTQ Historic Sites",
+   "title": "NYC LGBTQ Historic Sites Project: Paradise Garage",
+   "url": "https://www.nyclgbtsites.org/site/paradise-garage/"
+  },
+  {
+   "id": "nyu-disco-archive",
+   "kind": "archive",
+   "review_note": "Not read in this pass. Candidate for dated photographs to test the Fig. 4 layout against the as-built room.",
+   "reviewed": null,
+   "rights": "Unknown. Permission needed before any reproduction.",
+   "short": "NYU Disco Archive",
+   "title": "NYU NYC Disco Archive: Paradise Garage Collection",
+   "url": "https://sites.google.com/view/nycdisco/paradise-garage-collection"
+  },
+  {
+   "id": "isc-hifi",
+   "kind": "secondary",
+   "review_note": "Not read in this pass. Secondary; verify any specification independently.",
+   "reviewed": null,
+   "rights": "Cite only.",
+   "short": "In Sheep's Clothing",
+   "title": "In Sheep's Clothing: A Look Inside the Hi-Fi Equipment behind Paradise Garage",
+   "url": "https://insheepsclothinghifi.com/a-look-inside-the-hi-fi-equipment-behind-paradise-garage/"
+  }
+ ],
+ "states": [
+  "documented",
+  "corroborated",
+  "inferred",
+  "unknown"
+ ]
+}

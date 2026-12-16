@@ -1,0 +1,998 @@
+{
+  "id": "paradise-garage-1980",
+  "venue": "Paradise Garage",
+  "address": "84 King Street, New York",
+  "space": "Main dance floor, second floor of a two-storey former parking garage",
+  "configuration": "Speaker layout as designed before the move into the large room, published in the AES paper of October 1980 (Fig. 4)",
+  "date_range": {
+    "from": "1977-12",
+    "to": "1980-10",
+    "note": "Room dimensions and T60 are from the 1 Dec 1977 measurement. Fig. 4 is the designed layout; the paper does not say the room was built exactly to it. Later changes are out of scope."
+  },
+  "refs": [
+    {
+      "source": "aes1980",
+      "loc": "p1"
+    },
+    {
+      "source": "aes1980",
+      "loc": "p2"
+    }
+  ],
+  "frame": {
+    "origin": "Room centre, at floor level",
+    "axes": "x = plan right (Fig. 4), y = up, z = toward the stage (plan down). Compass bearing unknown.",
+    "unit": "m"
+  },
+  "building": {
+    "floor_area_total": {
+      "value": 20000,
+      "unit": "ft2",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        }
+      ],
+      "note": "Approximate. Whole second floor before subdivision."
+    },
+    "dance_floor_area": {
+      "value": 5000,
+      "unit": "ft2",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        }
+      ],
+      "note": "Approximate. Fig. 7 dimensions give 4,968 sq ft."
+    },
+    "lounge_area": {
+      "value": 2000,
+      "unit": "ft2",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        }
+      ],
+      "note": "Approximate. Location not shown in any reviewed source."
+    }
+  },
+  "room": {
+    "length": {
+      "value": 59,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ],
+      "note": "Entered as ROOM LENGTH in the reverberation program."
+    },
+    "width": {
+      "value": 84.2,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ],
+      "note": "Entered as ROOM WIDTH in the reverberation program."
+    },
+    "height": {
+      "value": 16.5,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ]
+    },
+    "volume": {
+      "value": 81968.7,
+      "unit": "ft3",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ],
+      "note": "Printed by the program. Must equal length x width x height."
+    },
+    "surface_area": {
+      "value": 14661.2,
+      "unit": "ft2",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ],
+      "note": "Printed by the program. Must equal the six faces of the box."
+    },
+    "shape": {
+      "value": "rectangular box",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "note": "The program models a box; Fig. 4 draws a rectangle. Columns, ramps, booth and openings are not represented."
+    },
+    "orientation": {
+      "value": "84.2 ft side runs along the plan's vertical axis (stage at one short end)",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "note": "Text puts Waldorfs at the centre of the 'longer sides'; Fig. 4 draws them at the centre of the left and right walls, so those walls are the 84.2 ft ones. The program's 'length'/'width' labels say nothing about orientation."
+    }
+  },
+  "plan_calibration": {
+    "source": {
+      "source": "aes1980",
+      "loc": "fig4"
+    },
+    "image": "disco5a.gif, 700 x 1075 px",
+    "room_rect_px": {
+      "x0": 22,
+      "x1": 679,
+      "y0": 15,
+      "y1": 895
+    },
+    "x_span_ft": 59,
+    "y_span_ft": 84.2,
+    "state": "inferred",
+    "note": "Fig. 4 is a sketch, not to scale: its aspect is 1.34 against 1.43 for the room. Positions are scaled linearly and separately on each axis, which puts every mark in the correct relative place but can be off by up to about 3 percent of the room on the vertical axis. Wall lines found by pixel counts (columns 22 and 679); top and bottom edges read by eye."
+  },
+  "acoustics": {
+    "t60_measured": {
+      "date": "1977-12-01",
+      "condition": "Empty room, before treatment",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig6"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig7"
+        }
+      ],
+      "bands_hz": [
+        63,
+        125,
+        250,
+        500,
+        1000,
+        2000,
+        4000,
+        8000
+      ],
+      "t60_s": [
+        2.5,
+        2.5,
+        3.0,
+        3.2,
+        3.4,
+        3.0,
+        2.2,
+        1.4
+      ],
+      "present_sabins_ft2": [
+        1606.59,
+        1606.59,
+        1338.82,
+        1255.15,
+        1181.31,
+        1338.82,
+        1825.67,
+        2868.9
+      ],
+      "sabins_to_add_ft2": [
+        2409.88,
+        2409.88,
+        2677.64,
+        2761.32,
+        2835.15,
+        2677.64,
+        2190.8,
+        1147.56
+      ],
+      "note": "Sabine form 0.049 V / T60 in imperial units. All eight printed values check against V = 81,968.7 ft3 to 0.01 sabin (tests/test_model.py). The 4 kHz 'sabins to be added' last digit is broken in the scan; read as 2190.8 because 4016.47 - 1825.67 = 2190.80 and the program drops trailing zeros (cf. 2868.9)."
+    },
+    "t60_target": {
+      "value": 1,
+      "unit": "s",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p3"
+        }
+      ]
+    },
+    "t60_achieved": {
+      "value": "1 s, within 5% from 250 Hz to 2 kHz and within 25% from 125 Hz to 8 kHz, at the third measurement session",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p3"
+        }
+      ],
+      "note": "Authors' report. The measured curve itself is not printed."
+    },
+    "treatment": {
+      "value": "About 3,000 sabins of broadband absorption: 1 in, 3 lb/ft3 fibreglass on the high side walls; V-shaped panels of the same fibreglass hung from the concrete ceiling on 1,000+ shot-in hooks; skylights given thickened fibreglass for bass; side-wall thickness increased in places after T60 was found high at 63 and 125 Hz.",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p3"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig8"
+        }
+      ],
+      "note": "Panel and skylight positions are unknown, so no treatment geometry is modelled."
+    }
+  },
+  "features": [
+    {
+      "id": "stage",
+      "name": "Stage",
+      "kind": "stage",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        },
+        {
+          "source": "aes1980",
+          "loc": "p4"
+        }
+      ],
+      "note": "Outline digitised from Fig. 4: straight sides, curved front. The text calls it a 'huge stage' for live acts. Height unknown.",
+      "outline_px": [
+        [
+          131,
+          895
+        ],
+        [
+          131,
+          772
+        ],
+        [
+          175,
+          742
+        ],
+        [
+          230,
+          718
+        ],
+        [
+          290,
+          705
+        ],
+        [
+          350,
+          701
+        ],
+        [
+          410,
+          705
+        ],
+        [
+          470,
+          718
+        ],
+        [
+          525,
+          742
+        ],
+        [
+          570,
+          792
+        ],
+        [
+          570,
+          895
+        ]
+      ],
+      "height": {
+        "value": null,
+        "state": "unknown",
+        "placeholder": {
+          "value": 0.9,
+          "unit": "m"
+        }
+      }
+    }
+  ],
+  "not_modelled": [
+    {
+      "item": "Balcony DJ booth overlooking the dance floor",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        }
+      ],
+      "reason": "Position and elevation are not given."
+    },
+    {
+      "item": "Amplifier racks (double rack)",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig5"
+        }
+      ],
+      "reason": "In the booth; booth position unknown."
+    },
+    {
+      "item": "Fibreglass V panels and side-wall treatment",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p3"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig8"
+        }
+      ],
+      "reason": "Extent and positions not given."
+    },
+    {
+      "item": "Lounge, entrance ramp, other rooms",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        }
+      ],
+      "reason": "Out of scope for this release; no dimensions reviewed."
+    },
+    {
+      "item": "Horn flares drawn as triangles beside the corner U cells",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "reason": "Purpose not stated; shown as part of the corner group only."
+    }
+  ],
+  "instances": [
+    {
+      "id": "nw-L",
+      "equipment": "levan",
+      "plan_px": [
+        55,
+        50
+      ],
+      "rot_deg": 45,
+      "footprint_px": [
+        46,
+        40
+      ],
+      "note": "Plan top-left corner group."
+    },
+    {
+      "id": "nw-U1",
+      "equipment": "ultima",
+      "plan_px": [
+        93,
+        57
+      ],
+      "rot_deg": 45,
+      "footprint_px": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "nw-U2",
+      "equipment": "ultima",
+      "plan_px": [
+        68,
+        82
+      ],
+      "rot_deg": 45,
+      "footprint_px": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "ne-L",
+      "equipment": "levan",
+      "plan_px": [
+        650,
+        55
+      ],
+      "rot_deg": -45,
+      "footprint_px": [
+        46,
+        40
+      ],
+      "note": "Plan top-right corner group."
+    },
+    {
+      "id": "ne-U1",
+      "equipment": "ultima",
+      "plan_px": [
+        609,
+        60
+      ],
+      "rot_deg": -45,
+      "footprint_px": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "ne-U2",
+      "equipment": "ultima",
+      "plan_px": [
+        632,
+        85
+      ],
+      "rot_deg": -45,
+      "footprint_px": [
+        38,
+        38
+      ]
+    },
+    {
+      "id": "sw-L",
+      "equipment": "levan",
+      "plan_px": [
+        61,
+        745
+      ],
+      "rot_deg": -30,
+      "footprint_px": [
+        46,
+        38
+      ],
+      "note": "Plan bottom-left, beside the stage."
+    },
+    {
+      "id": "sw-U",
+      "equipment": "ultima",
+      "plan_px": [
+        78,
+        722
+      ],
+      "rot_deg": -30,
+      "footprint_px": [
+        40,
+        30
+      ]
+    },
+    {
+      "id": "se-L",
+      "equipment": "levan",
+      "plan_px": [
+        633,
+        755
+      ],
+      "rot_deg": 30,
+      "footprint_px": [
+        46,
+        38
+      ],
+      "note": "Plan bottom-right, beside the stage."
+    },
+    {
+      "id": "se-U",
+      "equipment": "ultima",
+      "plan_px": [
+        615,
+        730
+      ],
+      "rot_deg": 30,
+      "footprint_px": [
+        40,
+        30
+      ]
+    },
+    {
+      "id": "w-W1",
+      "equipment": "waldorf",
+      "plan_px": [
+        60,
+        372
+      ],
+      "rot_deg": 35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "w-K",
+      "equipment": "klipsch",
+      "plan_px": [
+        72,
+        400
+      ],
+      "rot_deg": 0,
+      "footprint_px": [
+        20,
+        44
+      ]
+    },
+    {
+      "id": "w-W2",
+      "equipment": "waldorf",
+      "plan_px": [
+        54,
+        425
+      ],
+      "rot_deg": -35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "w-c1",
+      "equipment": "unlabelled-cell",
+      "plan_px": [
+        88,
+        352
+      ],
+      "rot_deg": 35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "w-c2",
+      "equipment": "unlabelled-cell",
+      "plan_px": [
+        84,
+        452
+      ],
+      "rot_deg": -35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "w-SB1",
+      "equipment": "small-sub",
+      "plan_px": [
+        110,
+        330
+      ],
+      "rot_deg": -40,
+      "footprint_px": [
+        32,
+        24
+      ]
+    },
+    {
+      "id": "w-SB2",
+      "equipment": "small-sub",
+      "plan_px": [
+        140,
+        304
+      ],
+      "rot_deg": -40,
+      "footprint_px": [
+        32,
+        24
+      ]
+    },
+    {
+      "id": "e-W1",
+      "equipment": "waldorf",
+      "plan_px": [
+        645,
+        383
+      ],
+      "rot_deg": -35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "e-K",
+      "equipment": "klipsch",
+      "plan_px": [
+        631,
+        402
+      ],
+      "rot_deg": 0,
+      "footprint_px": [
+        20,
+        44
+      ]
+    },
+    {
+      "id": "e-W2",
+      "equipment": "waldorf",
+      "plan_px": [
+        647,
+        427
+      ],
+      "rot_deg": 35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "e-c1",
+      "equipment": "unlabelled-cell",
+      "plan_px": [
+        622,
+        352
+      ],
+      "rot_deg": -35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "e-c2",
+      "equipment": "unlabelled-cell",
+      "plan_px": [
+        622,
+        450
+      ],
+      "rot_deg": 35,
+      "footprint_px": [
+        40,
+        38
+      ]
+    },
+    {
+      "id": "e-SB",
+      "equipment": "small-sub",
+      "plan_px": [
+        551,
+        400
+      ],
+      "rot_deg": 0,
+      "footprint_px": [
+        24,
+        22
+      ]
+    },
+    {
+      "id": "x-w",
+      "equipment": "crossed-square",
+      "plan_px": [
+        258,
+        397
+      ],
+      "rot_deg": 0,
+      "footprint_px": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "x-e",
+      "equipment": "crossed-square",
+      "plan_px": [
+        577,
+        400
+      ],
+      "rot_deg": 0,
+      "footprint_px": [
+        22,
+        24
+      ]
+    },
+    {
+      "id": "T1",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        350,
+        125
+      ],
+      "elevation": "hang_height"
+    },
+    {
+      "id": "T2",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        187,
+        257
+      ],
+      "elevation": "hang_height"
+    },
+    {
+      "id": "T3",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        517,
+        262
+      ],
+      "elevation": "hang_height"
+    },
+    {
+      "id": "T4",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        187,
+        479
+      ],
+      "elevation": "hang_height"
+    },
+    {
+      "id": "T5",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        516,
+        481
+      ],
+      "elevation": "hang_height"
+    },
+    {
+      "id": "T6",
+      "equipment": "tweeter-array",
+      "plan_px": [
+        349,
+        613
+      ],
+      "elevation": "hang_height"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q-levan-pairing",
+      "about": [
+        "levan"
+      ],
+      "text": "The modal model says the paper's polarity story (one reversed horn cut four sub-bass speakers to two) cannot happen with one Levan per corner as in Fig. 4: there, reversing one raises the mean floor level. It works only if the reversed horn stood beside another. Were the Levans paired by the time of the impulse test (about two years after the full install)? Dated photographs can settle it.",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p5"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        },
+        {
+          "source": "aes1980",
+          "loc": "block"
+        }
+      ]
+    },
+    {
+      "id": "q-ultima-count",
+      "text": "Text: each corner has 1 complete Ultima (4 total). Block diagram: 4 Ultima bass sections (2 amps x '2 Ult bass') and 8 HF horns. Fig. 4: six U cells (two in each far corner, one in each stage corner). Do the extra far-corner cells show a second Ultima section, a different cabinet, or a later change?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "block"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "about": [
+        "ultima"
+      ]
+    },
+    {
+      "id": "q-small-sub-count",
+      "text": "Block diagram: 4 small horns. Fig. 4: three SB marks (two left, one right). Text: two smaller sub-bass woofers on each long side (4).",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "block"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        },
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        }
+      ],
+      "about": [
+        "small-sub"
+      ]
+    },
+    {
+      "id": "q-klipsch-count",
+      "text": "Block diagram: 4 Klipsch bass. Fig. 4: two K marks. The earlier system had 4 pseudo-Klipsch corner horns, and the paper says 4 Klipsch horns were outplayed by one Levan. Were 2 retired, or are 2 elsewhere?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "block"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        },
+        {
+          "source": "aes1980",
+          "loc": "p1"
+        }
+      ],
+      "about": [
+        "klipsch"
+      ]
+    },
+    {
+      "id": "q-levan-size",
+      "text": "The Levan extension mouth is 8 x 3.5 ft. The Fig. 4 L glyph is about 4 ft across on the calibrated plan and the Fig. 3 cabinet face is nearly square. Which is the as-installed exterior, with or without extension?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig3"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "about": [
+        "levan"
+      ]
+    },
+    {
+      "id": "q-stacking",
+      "text": "Fig. 3 shows an Ultima standing on a Levan. Fig. 4 draws U and L side by side. Were corner stacks built stacked or side by side?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig3"
+        },
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "about": [
+        "levan",
+        "ultima"
+      ]
+    },
+    {
+      "id": "q-crossed-squares",
+      "text": "What are the two crossed squares near the centre line (columns, light towers, something else)?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "about": [
+        "crossed-square"
+      ]
+    },
+    {
+      "id": "q-unlabelled-cells",
+      "text": "What are the blank cells drawn with each long-wall W/K stack?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "about": [
+        "unlabelled-cell"
+      ]
+    },
+    {
+      "id": "q-designed-vs-built",
+      "text": "Fig. 4 is the layout designed 'prior to moving into the large room'. Dated photographs (NYU collection) are needed to confirm the as-built 1980 positions.",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        },
+        {
+          "source": "nyu-disco-archive"
+        }
+      ]
+    },
+    {
+      "id": "q-booth",
+      "text": "Where was the balcony DJ booth and at what height?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        }
+      ]
+    },
+    {
+      "id": "q-compass",
+      "text": "Which plan direction is King Street? Needed to place the room in the building and the city.",
+      "refs": [
+        {
+          "source": "nyclgbt-garage"
+        }
+      ]
+    },
+    {
+      "id": "q-mid-band",
+      "text": "Crossover text gives main bass as '20 to 800 Hz', overlapping the 20-100 Hz sub band. Typo for 100-800 Hz, or deliberate overlap?",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p3"
+        }
+      ],
+      "about": [
+        "waldorf",
+        "ultima",
+        "klipsch"
+      ]
+    },
+    {
+      "id": "q-schematics",
+      "text": "Acoustilog states it retains the complete RLA crossover schematics. Ask for crossover detail and any drawings of the Levan, Waldorf and Ultima.",
+      "refs": [
+        {
+          "source": "acoustilog-garage"
+        }
+      ],
+      "about": [
+        "levan",
+        "waldorf",
+        "ultima"
+      ]
+    }
+  ]
+}

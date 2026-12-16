@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "id": "aes1980",
+      "short": "Fierstein & Long 1980",
+      "kind": "primary",
+      "title": "State-of-the-Art Discotheque Sound Systems - System Design and Acoustical Measurement",
+      "authors": [
+        "Alan Fierstein (Acoustilog, Inc.)",
+        "Richard Long (Richard Long & Associates)"
+      ],
+      "published": "AES 67th Convention, New York, 31 Oct - 3 Nov 1980, preprint 1694",
+      "date": "1980-10",
+      "url": "https://www.acoustilog.com/disco1.html",
+      "archive_ref": "AES E-Library elib 3682",
+      "reviewed": "2026-12-16",
+      "review_note": "All 10 scan images read in full (text pp. 1-6, block diagram, Figs 1, 2, 3, 5, 8, 9, 4, 6, 7). Figure 6 and the room-dimension printout are on the same page; the printout is captioned Figure 7.",
+      "locators": {
+        "p1": "disco1a: abstract, building, construction parties, Waldorf",
+        "p2": "disco1b: Levan horn, tweeter arrays, Ultima, designed layout, amp rack",
+        "p3": "disco2a: T60, treatment, crossover",
+        "p4": "disco2b: EQ philosophy, feedback, turntable isolation",
+        "p5": "disco3a: effects devices, console, impulse/polarity test",
+        "block": "disco3b: system block diagram (unnumbered figure)",
+        "fig1": "disco4a: Waldorf bass speaker (photo)",
+        "fig2": "disco4a: JBL tweeter array (photo)",
+        "fig3": "disco4a: Ultima (top) and Levan horn (bottom) (photo)",
+        "fig4": "disco5a: speaker layout (plan sketch, not to scale)",
+        "fig5": "disco4b: amplifier rack (photo)",
+        "fig6": "disco5b: T60 vs frequency, 1 Dec 1977",
+        "fig7": "disco5b: reverberation program printout with room dimensions",
+        "fig8": "disco4b: fibreglass ceiling panels in V arrangement (photo)",
+        "fig9": "disco4b: DJ console with motorised angle adjuster (photo)"
+      },
+      "rights": "Copyright the authors / AES. Scans hosted by Acoustilog. Cite and link only; do not republish images. Local copies in sources/_private/ for research, git-ignored."
+    },
+    {
+      "id": "aes-elib-3682",
+      "short": "AES E-Library",
+      "kind": "catalogue",
+      "title": "AES E-Library record, elib 3682",
+      "url": "https://secure.aes.org/forum/pubs/conventions/?elib=3682",
+      "reviewed": "2026-12-16",
+      "review_note": "Confirms authors, affiliations, 67th Convention, October 1980, paper number 1694.",
+      "rights": "Metadata only."
+    },
+    {
+      "id": "acoustilog-garage",
+      "short": "Acoustilog",
+      "kind": "first-person",
+      "title": "Acoustilog: The Paradise Garage",
+      "url": "https://www.acoustilog.com/mobile/garage.html",
+      "reviewed": "2026-12-16",
+      "review_note": "Fierstein's firm. Says Fierstein designed RLA X-2000 to X-5000 crossovers and retains complete schematics; Acoustilog SA-1 combiner, Impulser, TD-1 time delay used to time-align stacks.",
+      "rights": "Cite and link only."
+    },
+    {
+      "id": "papenburg2016",
+      "short": "Papenburg 2016",
+      "kind": "secondary",
+      "title": "J. G. Papenburg, Boomende Bässe der Disco- und Clubkultur (Techno Studies, 2016)",
+      "url": "https://www.udk-berlin.de/fileadmin/2_dezentral/FR_Musikwissenschaft/Dokumente/Techno_Studies_2016__Papenburg_Baesse.pdf",
+      "reviewed": "2026-12-16",
+      "review_note": "Search highlight only: footnote 17 cites the paper as AES 67th Convention, New York, 31 Oct - 3 Nov 1980, pp. 1-10. Full text not read.",
+      "rights": "Cite only."
+    },
+    {
+      "id": "nyclgbt-garage",
+      "short": "NYC LGBTQ Historic Sites",
+      "kind": "tertiary",
+      "title": "NYC LGBTQ Historic Sites Project: Paradise Garage",
+      "url": "https://www.nyclgbtsites.org/site/paradise-garage/",
+      "reviewed": null,
+      "review_note": "Not read in this pass. Source for opening/closing/demolition dates in the white paper.",
+      "rights": "Cite only."
+    },
+    {
+      "id": "nyu-disco-archive",
+      "short": "NYU Disco Archive",
+      "kind": "archive",
+      "title": "NYU NYC Disco Archive: Paradise Garage Collection",
+      "url": "https://sites.google.com/view/nycdisco/paradise-garage-collection",
+      "reviewed": null,
+      "review_note": "Not read in this pass. Candidate for dated photographs to test the Fig. 4 layout against the as-built room.",
+      "rights": "Unknown. Permission needed before any reproduction."
+    },
+    {
+      "id": "isc-hifi",
+      "short": "In Sheep's Clothing",
+      "kind": "secondary",
+      "title": "In Sheep's Clothing: A Look Inside the Hi-Fi Equipment behind Paradise Garage",
+      "url": "https://insheepsclothinghifi.com/a-look-inside-the-hi-fi-equipment-behind-paradise-garage/",
+      "reviewed": null,
+      "review_note": "Not read in this pass. Secondary; verify any specification independently.",
+      "rights": "Cite only."
+    }
+  ]
+}
