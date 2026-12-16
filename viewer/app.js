@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { makeNight } from './night.js';
 
-const M = await (await fetch('model.json')).json();
-const AC = await (await fetch('acoustics.json')).json();
+const M = await (await fetch('model.json', { cache: 'no-cache' })).json();
+const AC = await (await fetch('acoustics.json', { cache: 'no-cache' })).json();
 
 const STATE_HEX = { documented: 0xecebe4, corroborated: 0x9fb8dc, inferred: 0xe08a4a, unknown: 0x7a7a7a };
 const INK = 0xecebe4;
@@ -62,6 +63,9 @@ pan.enableRotate = false;
 pan.screenSpacePanning = true;
 pan.enabled = false;
 let camera = persp;
+const walkCam = new THREE.PerspectiveCamera(70, 1, 0.05, 200);
+const walk = { yaw: 0, pitch: 0, keys: new Set() };
+walkCam.position.set(0, 1.6, L / 2 - 4);
 
 const layers = { volumes: [], labels: [], unidentified: [] };
 const line = (pts, color, opacity = 1) => {
@@ -241,18 +245,104 @@ function resize() {
   const { clientWidth: cw, clientHeight: ch } = stageEl;
   renderer.setSize(cw, ch, false);
   persp.aspect = cw / ch; persp.updateProjectionMatrix();
+  walkCam.aspect = cw / ch; walkCam.updateProjectionMatrix();
+  night?.resize(cw, ch);
   fitOrtho();
+  drawPhoto();
 }
 new ResizeObserver(resize).observe(stageEl);
 
 const pressed = (btn, on) => btn.setAttribute('aria-pressed', String(on));
-document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
-  const plan = b.dataset.view === 'plan';
-  camera = plan ? ortho : persp;
-  orbit.enabled = !plan; pan.enabled = plan;
-  if (plan) { ortho.zoom = 1; pan.target.set(0, 0, 0); ortho.position.set(0, 60, 0); ortho.updateProjectionMatrix(); }
-  document.querySelectorAll('[data-view]').forEach(x => pressed(x, x === b));
-}));
+let view = 'perspective';
+const hud = document.getElementById('hud');
+const photoEl = document.getElementById('photo');
+function setView(name) {
+  if (view === 'night') night.exit();
+  view = name;
+  camera = { plan: ortho, walk: walkCam }[name] || persp;
+  orbit.enabled = name === 'perspective';
+  pan.enabled = name === 'plan';
+  hud.hidden = name !== 'walk';
+  photoEl.hidden = name !== 'photo';
+  canvas.hidden = name === 'photo';
+  document.getElementById('legend').hidden = name === 'night' || name === 'photo';
+  if (name === 'plan') { ortho.zoom = 1; pan.target.set(0, 0, 0); ortho.position.set(0, 60, 0); ortho.updateProjectionMatrix(); }
+  if (name === 'night') night.enter();
+  if (name === 'photo') drawPhoto();
+  if (name === 'walk') canvas.focus();
+  document.querySelectorAll('[data-view]').forEach(x => pressed(x, x.dataset.view === name));
+}
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+// walk: arrows/WASD to move, drag to look
+canvas.tabIndex = 0;
+addEventListener('keydown', e => { if (view === 'walk' && /^(Arrow|Key[WASDQE])/.test(e.code)) { walk.keys.add(e.code); e.preventDefault(); } });
+addEventListener('keyup', e => walk.keys.delete(e.code));
+let look = null;
+canvas.addEventListener('pointerdown', e => { if (view === 'walk') look = [e.clientX, e.clientY, walk.yaw, walk.pitch]; });
+addEventListener('pointerup', () => { look = null; });
+canvas.addEventListener('pointermove', e => {
+  if (!look) return;
+  walk.yaw = look[2] - (e.clientX - look[0]) * 0.004;
+  walk.pitch = Math.max(-1.2, Math.min(1.2, look[3] - (e.clientY - look[1]) * 0.004));
+});
+function stepWalk(dt) {
+  const k = walk.keys, sp = (k.has('ShiftLeft') ? 6 : 2.5) * dt;
+  const f = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+  const r = (k.has('KeyD') ? 1 : 0) - (k.has('KeyA') ? 1 : 0);
+  walk.yaw += ((k.has('ArrowLeft') ? 1 : 0) - (k.has('ArrowRight') ? 1 : 0)) * 1.6 * dt;
+  const p = walkCam.position;
+  p.x += (-Math.sin(walk.yaw) * f + Math.cos(walk.yaw) * r) * sp;
+  p.z += (-Math.cos(walk.yaw) * f - Math.sin(walk.yaw) * r) * sp;
+  p.x = Math.max(-W / 2 + 0.3, Math.min(W / 2 - 0.3, p.x));
+  p.z = Math.max(-L / 2 + 0.3, Math.min(L / 2 - 0.3, p.z));
+  walkCam.rotation.set(walk.pitch, walk.yaw, 0, 'YXZ');
+  const g = SF.grid;
+  const c = Math.max(0, Math.min(g.nx - 1, Math.round((p.x - g.x0) / g.step_m)));
+  const rr = Math.max(0, Math.min(g.nz - 1, Math.round((p.z - g.z0) / g.step_m)));
+  const db = SF.maps_half_db[heatState.reversed][heatState.fi][rr * g.nx + c] / 2;
+  hud.innerHTML = `x <span class="num">${p.x.toFixed(1)}</span> m · z <span class="num">${p.z.toFixed(1)}</span> m · ${SF.freqs_hz[heatState.fi]} Hz <span class="num">${db > 0 ? '+' : ''}${db.toFixed(1)} dB</span>${heatState.reversed !== 'all' ? ' · ' + heatState.reversed + ' reversed' : ''}`;
+}
+
+// photo match: flat drawing over Fig. 3, built from the data
+const pm = M.photo_matches[0];
+const photoImg = document.getElementById('photoImg');
+const photoCanvas = document.getElementById('photoLines');
+const photoMix = document.getElementById('photoMix');
+photoImg.addEventListener('error', () => { photoImg.classList.add('missing'); photoMix.value = 100; drawPhoto(); });
+photoImg.src = pm.file;
+document.getElementById('photoNote').innerHTML = `${badge(pm.method.state)}${esc(pm.method.value)} ${esc(pm.check.value)} ${refs(pm.refs)}`;
+photoMix.addEventListener('input', drawPhoto);
+let photoR = null;
+function drawPhoto() {
+  if (photoEl.hidden) return;
+  const r = photoCanvas.getBoundingClientRect();
+  if (!r.width) return;
+  photoR ??= new THREE.WebGLRenderer({ canvas: photoCanvas, antialias: true, alpha: true });
+  photoR.setPixelRatio(Math.min(devicePixelRatio, 2));
+  photoR.setSize(r.width, r.height, false);
+  const { w, h } = pm.crop_px, mp = pm.mouth_px;
+  const lev = eqById.levan.params, ult = eqById.ultima.params;
+  const mw = lev.mouth_width.si.value, mh = lev.mouth_height.si.value;
+  const s = (mp.right - mp.left) / mw; // px per metre
+  const cam = new THREE.OrthographicCamera(-mp.left / s, (w - mp.left) / s, mp.bottom / s, (mp.bottom - h) / s, -10, 10);
+  const sc = new THREE.Scene();
+  const rect = (x0, y0, x1, y1, col, a, dashed) => {
+    const g = new THREE.BufferGeometry().setFromPoints([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(([x, y]) => new THREE.Vector3(x, y, 0)));
+    const m = dashed ? new THREE.LineDashedMaterial({ color: col, dashSize: 0.05, gapSize: 0.04, transparent: true, opacity: a })
+      : new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: a });
+    const l = new THREE.Line(g, m); if (dashed) l.computeLineDistances(); sc.add(l);
+  };
+  const a = photoMix.value / 100;
+  rect(0, 0, mw, mh, STATE_HEX.documented, a);
+  const cx = mw / 2, uw = ult.width.si.value, uh = ult.height.si.value;
+  rect(cx - uw / 2, mh, cx + uw / 2, mh + uh, STATE_HEX.inferred, a);
+  const hi = ult.width.range, hh = ult.height.range;
+  rect(cx - hi.hi * 0.0254 / 2, mh, cx + hi.hi * 0.0254 / 2, mh + hh.hi * 0.0254, STATE_HEX.inferred, a * 0.5, true);
+  photoR.render(sc, cam);
+}
+
+let night = null;
 const layerOn = { volumes: true, labels: true, unidentified: true, field: false };
 layers.field = [heat];
 function applyLayers() {
@@ -336,7 +426,7 @@ function overview() {
   <p>${esc(snap.date_range.note)}</p>
   <p>${refs(snap.refs)}</p>
   <h3>History</h3>
-  <table>${Object.entries(M.history).map(([k, p]) => paramRow(k, p)).join('')}</table>
+  <table>${['construction_parties', 'opened', 'long_died', 'closed', 'system_fate', 'demolished'].filter(k => k in M.history).map(k => paramRow(k, M.history[k])).join('')}</table>
   <h3>Room</h3>
   <table>${['length', 'width', 'height', 'volume', 'surface_area', 'orientation', 'shape'].map(k => paramRow(k, r[k])).join('')}</table>
   <h3>Reverberation, ${esc(a.date)}</h3>
@@ -430,8 +520,15 @@ function render() {
 }
 render();
 
-renderer.setAnimationLoop(() => {
-  (camera === persp ? orbit : pan).update();
+night = makeNight(renderer, canvas, M);
+resize();
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (view === 'photo') return;
+  if (view === 'night') { night.render(now); return; }
+  if (view === 'walk') stepWalk(dt);
+  else (camera === persp ? orbit : pan).update();
   renderer.render(scene, camera);
 });
 window.__model = M; // for checks

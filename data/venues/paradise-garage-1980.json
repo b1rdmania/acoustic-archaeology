@@ -891,7 +891,7 @@
     },
     {
       "id": "q-levan-size",
-      "text": "Resolved in part. Fig. 4's L glyph (1.30 x 1.13 m on the calibrated plan) matches the base W bin given by Fitlin (54 x 46 in = 1.37 x 1.17 m), so Fig. 4 draws the Levan without its 8 ft extension. Open: was the extension fitted in 1980, and where did it sit?",
+      "text": "Resolved: Fig. 4 draws the Levan at its base size (54 x 46 in, Fitlin; glyph within 5%). Fig. 3 shows it with the 8 x 3.5 ft extension fitted (face ratio 2.2 to 2.4 against 2.29). Open: was the extension on every Levan in 1980, and how deep was it?",
       "refs": [
         {
           "source": "aes1980",
@@ -915,7 +915,7 @@
     },
     {
       "id": "q-stacking",
-      "text": "Fig. 3 shows an Ultima standing on a Levan. Fig. 4 draws U and L side by side. Were corner stacks built stacked or side by side?",
+      "text": "Fig. 3 shows an Ultima standing on a Levan with the extension fitted. Fig. 4 draws U and L side by side. So at least one corner was built stacked. Which corner is in Fig. 3, and were they all stacked?",
       "refs": [
         {
           "source": "aes1980",
@@ -1073,15 +1073,6 @@
       ],
       "note": "Official opening. Lawrence: snowstorm, sound equipment delayed, the main room went back to construction parties."
     },
-    "closed": {
-      "value": "1987-09-26",
-      "state": "corroborated",
-      "refs": [
-        {
-          "source": "nyclgbt-garage"
-        }
-      ]
-    },
     "long_died": {
       "value": "1986-12-09",
       "state": "inferred",
@@ -1095,8 +1086,8 @@
       ],
       "note": "RBMA gives 1986; the day is from Disco-Disco only."
     },
-    "demolished": {
-      "value": "2018",
+    "closed": {
+      "value": "1987-09-26",
       "state": "corroborated",
       "refs": [
         {
@@ -1113,6 +1104,65 @@
         }
       ],
       "note": "One fan source; it rejects the story that the system went to Ministry of Sound."
+    },
+    "demolished": {
+      "value": "2018",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-garage"
+        }
+      ]
     }
-  }
+  },
+  "photo_matches": [
+    {
+      "id": "fig3",
+      "title": "Fig. 3: the Ultima (top) and Levan horn (bottom)",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig3"
+        }
+      ],
+      "file": "_private/fig3.jpg",
+      "crop_px": {
+        "x": 395,
+        "y": 0,
+        "w": 300,
+        "h": 440,
+        "of": "disco4a.jpg, 700 x 959 px"
+      },
+      "mouth_px": {
+        "left": 31,
+        "right": 237.5,
+        "bottom": 368
+      },
+      "method": {
+        "value": "Flat, front-on measurement. Scale from the documented 8 ft Levan mouth (84.7 px per metre on this crop). No perspective: the paper's crop hides the photo's centre, so the camera position cannot be solved from this image alone.",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "aes1980",
+            "loc": "fig3"
+          },
+          {
+            "source": "aes1980",
+            "loc": "p2"
+          }
+        ]
+      },
+      "check": {
+        "value": "Mouth face measured 206.5 x 85 to 95 px; documented 8 x 3.5 ft predicts 206.5 x 90 px.",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "aes1980",
+            "loc": "fig3"
+          }
+        ]
+      },
+      "rights": "Photo copyright the authors / AES. Kept in viewer/_private/ (git-ignored); the public viewer shows the drawing without the photo."
+    }
+  ]
 }

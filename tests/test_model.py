@@ -58,7 +58,7 @@ class Provenance(unittest.TestCase):
         self.assertTrue(any("no locator" in x for x in e), e)
 
     def test_unknown_with_value_caught(self):
-        e = errs_after(lambda d: eqp(d, "ultima")["width"].update(value=1.2))
+        e = errs_after(lambda d: eqp(d, "ultima")["depth"].update(value=1.2))
         self.assertTrue(any("must be null" in x for x in e), e)
 
     def test_bad_state_caught(self):

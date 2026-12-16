@@ -242,6 +242,7 @@ def build(data):
         "room": {**room, "box_m": [r4(W), r4(H), r4(L)]},
         "building": convert(v["building"]),
         "history": convert(v.get("history", {})),
+        "photo_matches": convert(v.get("photo_matches", [])),
         "plan_calibration": cal,
         "acoustics": convert(v["acoustics"]),
         "features": features,

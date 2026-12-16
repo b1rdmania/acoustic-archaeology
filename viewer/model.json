@@ -256,18 +256,24 @@
    "name": "Levan sub-bass horn",
    "params": {
     "body_height": {
-     "note": "Fig. 3 photo shows the main cabinet face with a width:height of about 1.3, which does not match the 8 x 3.5 ft extension mouth (2.3). Photo may show the cabinet without the extension.",
-     "placeholder": {
-      "unit": "m",
-      "value": 1.1
-     },
+     "note": "In Fig. 3 the Ultima stands on the same top line as the extension mouth, which is documented as 3.5 ft high. So the main cabinet is about 3.5 ft tall, plus or minus the frame thickness.",
+     "refs": [
+      {
+       "loc": "fig3",
+       "source": "aes1980"
+      },
+      {
+       "loc": "p2",
+       "source": "aes1980"
+      }
+     ],
      "si": {
-      "placeholder": true,
       "unit": "m",
-      "value": 1.1
+      "value": 1.0668
      },
-     "state": "unknown",
-     "value": null
+     "state": "inferred",
+     "unit": "ft",
+     "value": 3.5
     },
     "depth": {
      "note": "Base W bin, 'about 46 in'. Fig. 4's L glyph measures 1.13 m against 1.17 m here. Internal fold path is still not modelled.",
@@ -293,6 +299,17 @@
      ],
      "state": "documented",
      "value": "2 x 18 in, 500 W, custom built"
+    },
+    "extension_fitted": {
+     "note": "The bottom unit in Fig. 3 has flared side panels and a front face of width:height 2.2 to 2.4, against 2.29 for the documented 8 x 3.5 ft mouth. Fig. 4 draws the Levan at its base size (54 x 46 in), without the extension.",
+     "refs": [
+      {
+       "loc": "fig3",
+       "source": "aes1980"
+      }
+     ],
+     "state": "inferred",
+     "value": "yes, where photographed (Fig. 3)"
     },
     "horn_type": {
      "refs": [
@@ -549,20 +566,28 @@
      "value": null
     },
     "height": {
-     "note": "Fig. 3 shows a tall stack (4 circular elements visible) but gives no scale.",
-     "placeholder": {
-      "unit": "m",
-      "value": 1.9
+     "note": "Frame only, measured from Fig. 3 as for the width. With the top cap it is about 83 in. Lower bound for the same reason.",
+     "range": {
+      "hi": 84,
+      "lo": 72,
+      "unit": "in"
      },
+     "refs": [
+      {
+       "loc": "fig3",
+       "source": "aes1980"
+      }
+     ],
      "si": {
-      "placeholder": true,
       "unit": "m",
-      "value": 1.9
+      "value": 1.8542
      },
-     "state": "unknown",
-     "value": null
+     "state": "inferred",
+     "unit": "in",
+     "value": 73
     },
     "sections": {
+     "note": "Fig. 3 shows four frame bays and a cap over a centre column of four round elements. The text says three stackable sections.",
      "refs": [
       {
        "loc": "p2",
@@ -578,17 +603,25 @@
      "value": 3
     },
     "width": {
-     "placeholder": {
-      "unit": "m",
-      "value": 1.2
+     "note": "Measured from Fig. 3, with the 8 ft Levan mouth as the scale (2.15 px/in on the 700 px scan). It is a lower bound: the Ultima stands behind the mouth, so it appears smaller. Up to about +15% for a 0.7 m setback at a 4.9 m camera distance.",
+     "range": {
+      "hi": 56,
+      "lo": 48,
+      "unit": "in"
      },
+     "refs": [
+      {
+       "loc": "fig3",
+       "source": "aes1980"
+      }
+     ],
      "si": {
-      "placeholder": true,
       "unit": "m",
-      "value": 1.2
+      "value": 1.2446
      },
-     "state": "unknown",
-     "value": null
+     "state": "inferred",
+     "unit": "in",
+     "value": 49
     }
    },
    "refs": [
@@ -962,13 +995,13 @@
    "rot_deg": 45,
    "size": [
     1.3003,
-    1.1,
+    1.0668,
     1.1307
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -989,13 +1022,13 @@
    "rot_deg": 45,
    "size": [
     1.0742,
-    1.9,
+    1.8542,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1016,13 +1049,13 @@
    "rot_deg": 45,
    "size": [
     1.0742,
-    1.9,
+    1.8542,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1044,13 +1077,13 @@
    "rot_deg": -45,
    "size": [
     1.3003,
-    1.1,
+    1.0668,
     1.1307
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1071,13 +1104,13 @@
    "rot_deg": -45,
    "size": [
     1.0742,
-    1.9,
+    1.8542,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1098,13 +1131,13 @@
    "rot_deg": -45,
    "size": [
     1.0742,
-    1.9,
+    1.8542,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1126,13 +1159,13 @@
    "rot_deg": -30,
    "size": [
     1.3003,
-    1.1,
+    1.0668,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1153,13 +1186,13 @@
    "rot_deg": -30,
    "size": [
     1.1307,
-    1.9,
+    1.8542,
     0.848
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1181,13 +1214,13 @@
    "rot_deg": 30,
    "size": [
     1.3003,
-    1.1,
+    1.0668,
     1.0742
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1208,13 +1241,13 @@
    "rot_deg": 30,
    "size": [
     1.1307,
-    1.9,
+    1.8542,
     0.848
    ],
-   "state": "unknown",
+   "state": "inferred",
    "states": {
     "footprint": "inferred",
-    "height": "unknown",
+    "height": "inferred",
     "position": "inferred"
    }
   },
@@ -1888,6 +1921,56 @@
    ]
   }
  ],
+ "photo_matches": [
+  {
+   "check": {
+    "refs": [
+     {
+      "loc": "fig3",
+      "source": "aes1980"
+     }
+    ],
+    "state": "inferred",
+    "value": "Mouth face measured 206.5 x 85 to 95 px; documented 8 x 3.5 ft predicts 206.5 x 90 px."
+   },
+   "crop_px": {
+    "h": 440,
+    "of": "disco4a.jpg, 700 x 959 px",
+    "w": 300,
+    "x": 395,
+    "y": 0
+   },
+   "file": "_private/fig3.jpg",
+   "id": "fig3",
+   "method": {
+    "refs": [
+     {
+      "loc": "fig3",
+      "source": "aes1980"
+     },
+     {
+      "loc": "p2",
+      "source": "aes1980"
+     }
+    ],
+    "state": "inferred",
+    "value": "Flat, front-on measurement. Scale from the documented 8 ft Levan mouth (84.7 px per metre on this crop). No perspective: the paper's crop hides the photo's centre, so the camera position cannot be solved from this image alone."
+   },
+   "mouth_px": {
+    "bottom": 368,
+    "left": 31,
+    "right": 237.5
+   },
+   "refs": [
+    {
+     "loc": "fig3",
+     "source": "aes1980"
+    }
+   ],
+   "rights": "Photo copyright the authors / AES. Kept in viewer/_private/ (git-ignored); the public viewer shows the drawing without the photo.",
+   "title": "Fig. 3: the Ultima (top) and Levan horn (bottom)"
+  }
+ ],
  "plan_calibration": {
   "image": "disco5a.gif, 700 x 1075 px",
   "note": "Fig. 4 is a sketch, not to scale: its aspect is 1.34 against 1.43 for the room. Positions are scaled linearly and separately on each axis, which puts every mark in the correct relative place but can be off by up to about 3 percent of the room on the vertical axis. Wall lines found by pixel counts (columns 22 and 679); top and bottom edges read by eye.",
@@ -2018,7 +2101,7 @@
      "source": "fitlin-levan-2006"
     }
    ],
-   "text": "Resolved in part. Fig. 4's L glyph (1.30 x 1.13 m on the calibrated plan) matches the base W bin given by Fitlin (54 x 46 in = 1.37 x 1.17 m), so Fig. 4 draws the Levan without its 8 ft extension. Open: was the extension fitted in 1980, and where did it sit?"
+   "text": "Resolved: Fig. 4 draws the Levan at its base size (54 x 46 in, Fitlin; glyph within 5%). Fig. 3 shows it with the 8 x 3.5 ft extension fitted (face ratio 2.2 to 2.4 against 2.29). Open: was the extension on every Levan in 1980, and how deep was it?"
   },
   {
    "about": [
@@ -2036,7 +2119,7 @@
      "source": "aes1980"
     }
    ],
-   "text": "Fig. 3 shows an Ultima standing on a Levan. Fig. 4 draws U and L side by side. Were corner stacks built stacked or side by side?"
+   "text": "Fig. 3 shows an Ultima standing on a Levan with the extension fitted. Fig. 4 draws U and L side by side. So at least one corner was built stacked. Which corner is in Fig. 3, and were they all stacked?"
   },
   {
    "about": [

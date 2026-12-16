@@ -6,7 +6,7 @@
 <title>Paradise Garage, 1980 · Acoustic Archaeology</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:,">
-<script type="importmap">{"imports": {"three": "./vendor/three.module.js"}}</script>
+<script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}</script>
 </head>
 <body>
 <header>
@@ -18,6 +18,9 @@
     <div class="seg" role="group" aria-label="Camera">
       <button data-view="perspective" aria-pressed="true">Perspective</button>
       <button data-view="plan" aria-pressed="false">Plan</button>
+      <button data-view="walk" aria-pressed="false">Walk</button>
+      <button data-view="night" aria-pressed="false">Night</button>
+      <button data-view="photo" aria-pressed="false">Photo</button>
     </div>
     <div class="seg" role="group" aria-label="Layers">
       <button data-layer="volumes" aria-pressed="true">Placeholder volumes</button>
@@ -30,6 +33,14 @@
   <div id="stage">
     <canvas id="c" aria-label="3D model of the Paradise Garage dance floor"></canvas>
     <ul class="legend" id="legend"></ul>
+    <div id="hud" hidden></div>
+    <div id="photo" hidden>
+      <div class="frame"><img id="photoImg" alt="Fig. 3 of the 1980 paper: the Ultima on a Levan horn"><canvas id="photoLines"></canvas></div>
+      <div class="photoCtl">
+        <label>Drawing <input id="photoMix" type="range" min="0" max="100" value="70"></label>
+        <p id="photoNote" class="ref"></p>
+      </div>
+    </div>
   </div>
   <aside id="inspector" aria-live="polite"></aside>
 </main>

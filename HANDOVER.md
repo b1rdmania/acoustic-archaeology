@@ -11,6 +11,14 @@ For Codex (Astra). Written 16 December 2026. Read `README.md`, `docs/white-paper
 
 Research on 16 December added 15 sources (see the research notes). For you, the important ones: the Levan base cabinet is about 54 × 46 in (it matches the Fig. 4 glyphs), the Waldorf used 15 in drivers, and speakers were moved by small amounts on the night. So give the listener the layout as a choice, not as a fact.
 
+## Viewer modes (added 16 December, late)
+
+- **Walk:** first person at 1.6 m. WASD or arrow keys, drag to look. The readout shows the sub-bass level where you stand, for the frequency and reversed horn chosen in the overview.
+- **Night:** the room as a line drawing in the cathedral style (`viewer/night.js`, after voicer's `minster/lineart.js`), with bloom. Levans pulse at 120 BPM; this is a picture, not sound.
+- **Photo:** a flat measurement drawing over Fig. 3, scaled from the documented 8 ft Levan mouth. The photo loads from `viewer/_private/fig3.jpg`, which is git-ignored. The public site shows the drawing without the photo. Result: the Levan in Fig. 3 has its extension fitted, its main cabinet is about 3.5 ft tall, and the Ultima is at least 49 × 73 in.
+
+Next for photos: full camera matching (solve camera position and lens from known points) needs dated photographs with a visible room. Andy is asking the rights holders. Until he has licences, matched photos stay in `_private/`.
+
 ## The task
 
 Make the room audible: a listener chooses a place on the dance floor or near the booth and hears the room's response. Calibrate it to the paper's measurements, not to taste.

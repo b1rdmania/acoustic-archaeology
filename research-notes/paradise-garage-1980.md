@@ -86,6 +86,16 @@ Model checks: lowest axial mode equals c/2L, mode count within 10% of Weyl's for
 
 Not used as evidence: In Sheep's Clothing's equipment list (no sources), the claim that the subs were designed for the film *Earthquake* (NPR, folklore), and forum talk of "double Berthas".
 
+## Fig. 3 measured (16 December, late)
+
+Fig. 3 shows the Levan with its extension fitted: flared side panels, and a front face of width:height 2.2 to 2.4 against 2.29 for the documented 8 × 3.5 ft mouth. With the mouth as the scale (84.7 px/m on the crop), measured flat and front-on:
+
+- Levan main cabinet: about 3.5 ft tall (the Ultima stands on the same top line as the mouth).
+- Ultima: 49 in wide and 73 in to the frame top (83 in with the cap). These are lower bounds because the Ultima stands behind the mouth plane: up to about +15%.
+- Ultima frame: four bays and a cap around a centre column of four round elements. The text says three sections.
+
+The camera cannot be solved from Fig. 3 alone: the paper's crop hides the photo's centre. A full camera match needs an uncropped, dated photo of the room.
+
 ## Next steps (proposed, not started)
 
 1. Acoustilog says it holds the full RLA crossover schematics, and Kenny Powers reportedly holds Long's drawings. Ask Fierstein for those and for any cabinet drawings or dimensions. This one request could change the most `unknown` rows.
