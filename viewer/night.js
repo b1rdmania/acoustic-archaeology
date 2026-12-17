@@ -1,7 +1,8 @@
+import {lightField} from './listening.js';
 // Night: the room as a line drawing in the cathedral style (after voicer's
 // minster/lineart.js): black, fog, edges only, bloom, drawn in from the stage.
 // Cabinet brightness follows playback levels.
-import {colours} from './player.js';
+import {colours} from './player.js?v=2';
 import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
@@ -28,6 +29,7 @@ export function makeNight(renderer, canvas, M,booth) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
   scene.fog = new THREE.FogExp2(0x000000, 0.018);
+  const field=lightField(scene,W,L);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   camera.position.set(W * 1.35, 11, L * 1.15);
   const controls = new OrbitControls(camera, canvas);
@@ -128,6 +130,10 @@ export function makeNight(renderer, canvas, M,booth) {
     camera, controls,
     resize(w, h) { size = [w, h]; camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setSize(w, h); },
     enter() {
+      if(document.body.classList.contains('listening')){
+        camera.position.set(20,13,27).multiplyScalar(Math.max(1,.78*innerHeight/innerWidth));
+        controls.target.set(0,1.2,0);
+      }
       ensureComposer();
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
       controls.enabled = true; t0 = performance.now();
@@ -136,13 +142,15 @@ export function makeNight(renderer, canvas, M,booth) {
     place(i,x,z) {cabinets.get(i.id).position.set(x-i.position[0],0,z-i.position[2]);},
     render(now,player,selected) {
       const t = (now - t0) / 1000;
-      const u = Math.min(1, t / 4);
+      const live=document.body.classList.contains('listening');
+      field(live,t,player);
+      const u = Math.min(1, t / (live?1.5:4));
       for (const Lns of all) Lns.material.opacity = Math.min(1, Math.max(0, (u - Lns.userData.rank * 0.85) / 0.15));
       for(const [id,obj] of cabinets) {
         const energy=player.intensity(id);
         const feed=player.feeds(id)[0];
         obj.material.color.copy(obj.userData.base);
-        if(feed) obj.material.color.set(colours[feed.band]).multiplyScalar((selected===id?1.3:.36)+energy*1.45);
+        if(feed) obj.material.color.set(live?(feed.band==="sub"?0xa7ddff:0xfff7eb):colours[feed.band]).multiplyScalar((selected===id?1.3:.36)+energy*(live?4:1.45));
       }
       controls.update();
       composer.render();

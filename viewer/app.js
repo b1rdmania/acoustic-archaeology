@@ -1,9 +1,9 @@
 import {makeBooth} from './booth.js';
-import {player as makePlayer,colours} from './player.js';
+import {player as makePlayer,colours} from './player.js?v=2';
 import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
-import { makeNight } from './night.js';
+import { makeNight } from './night.js?v=2';
 
 const M = await (await fetch('model.json', { cache: 'no-cache' })).json();
 const AC = await (await fetch('acoustics.json', { cache: 'no-cache' })).json();
@@ -408,6 +408,7 @@ const ray = new THREE.Raycaster();
 let down = null, selected = null;
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
+  if(document.body.classList.contains('listening'))return;
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), view==='night'?night.camera:camera);
@@ -651,6 +652,15 @@ for(const key of ['seat','layout','room','crowd']) document.getElementById(key).
 render();
 if(location.hash==='#booth')setView('booth');
 if(location.hash==='#night')setView('night');
+function listen(on) {
+  document.body.classList.toggle('listening',on);
+  setView(on?'night':'perspective');
+  resize();
+}
+document.getElementById('listen').onclick=()=>listen(true);
+document.getElementById('explore').onclick=()=>listen(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('listening'))listen(false)});
+if(location.hash==='#listen')listen(true);
 resize();
 let last = performance.now();
 renderer.setAnimationLoop(now => {

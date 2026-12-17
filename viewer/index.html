@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paradise Garage, 1980 · Acoustic Archaeology</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="data:,">
 <script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}</script>
 </head>
@@ -19,6 +19,7 @@
       <button data-view="perspective" aria-pressed="true">Perspective</button>
       <button data-view="plan" aria-pressed="false">Plan</button>
       <button data-view="walk" aria-pressed="false">Walk</button>
+      <button id="listen">Listen</button>
       <button data-view="night" aria-pressed="false">Night</button>
       <button data-view="booth" aria-pressed="false">DJ booth</button>
       <button data-view="photo" aria-pressed="false">Photo</button>
@@ -33,6 +34,10 @@
 <main>
   <div id="stage">
     <canvas id="c" aria-label="3D model of the Paradise Garage dance floor"></canvas>
+    <div id="glass">
+      <div class="mast"><strong>Paradise Garage</strong><button id="explore">Explore ↗</button></div>
+      <div class="bridge"><canvas class="vu" width="400" height="152" aria-label="Left output"></canvas><div id="nowPlaying"></div><canvas class="vu" width="400" height="152" aria-label="Right output"></canvas></div>
+    </div>
     <ul class="legend" id="legend"></ul>
     <div id="hud" hidden></div>
     <div id="photo" hidden>
@@ -65,6 +70,6 @@
   </div>
   <div id="status" role="status">Headphones recommended · Select a speaker or explore the DJ booth</div>
 </footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>

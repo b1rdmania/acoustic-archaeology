@@ -141,3 +141,21 @@ body {grid-template-rows:auto minmax(0,1fr) auto}
 .tools select{max-width:100%}
 @media(max-width:860px){body{display:block} main{grid-template-rows:48vh auto} #stage{position:sticky;top:0;z-index:1} #deck{position:fixed;inset:auto 0 0;z-index:2;padding:8px} #ways{order:4;flex-basis:100%} aside{padding-bottom:270px} #roomSettings{max-height:25vh;overflow:auto} #track{max-width:150px} #deck input[type=range]{width:58px}}
 #response{height:auto;cursor:default;margin-top:12px}
+
+#glass{display:none}
+#listen{color:#89d4ff}
+body.listening{background:black;display:grid;grid-template-rows:1fr auto;height:100dvh;overflow:hidden}
+.listening :is(header,aside,#ways,#roomSettings,#settings,#all,#track,#status){display:none!important}
+.listening main{display:block;position:relative}
+.listening #stage{position:absolute;inset:0;height:auto}
+.listening #glass{display:flex;position:absolute;inset:0;pointer-events:none;flex-direction:column;justify-content:space-between;padding:clamp(14px,3vw,42px) 4% 10px}
+.mast,.bridge{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mast{letter-spacing:.24em;text-transform:uppercase;font-size:clamp(11px,1.2vw,17px)}
+#explore{pointer-events:auto;border:0;background:none;color:#a5defc;font:12px monospace;cursor:pointer}
+.bridge{justify-content:center;gap:3vw}
+.vu{width:clamp(90px,16vw,190px);height:auto;cursor:default;box-shadow:0 0 24px #1879c03b;border:2px solid #243641}
+#nowPlaying{width:min(26vw,270px);color:#b5e8ff;text-align:center;font:clamp(10px,1.1vw,14px)/1.6 monospace;overflow-wrap:anywhere}
+.listening #deck{position:static;border:0;background:#000;padding:12px 0 22px}
+.listening .strip{justify-content:center}
+.listening #deck #play{background:#a1dfff}
+.listening #volume{accent-color:#85ccff}

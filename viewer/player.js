@@ -1,3 +1,4 @@
+import { instruments } from './listening.js';
 import { groups } from './engine/render.js';
 const $ = (id) => document.getElementById(id);
 export const colours = { sub: '#ff4069', bass: '#ff974d', mid: '#61dbef', hi: '#d4abff' };
@@ -67,6 +68,7 @@ export function player(m, ac, walk, moveLayout, boothEar) {
   limiter.knee.value = 2;
   limiter.ratio.value = 18;
   master.connect(limiter).connect(audio.destination);
+  const drawMeters = instruments(audio, limiter);
   const volume = () =>
     master.gain.setTargetAtTime(0.09 * (+$('volume').value / 100) ** 2, audio.currentTime, 0.015);
   master.gain.value = 0;
@@ -251,25 +253,50 @@ export function player(m, ac, walk, moveLayout, boothEar) {
     replace(groove(audio, $('track').selectedIndex === 1));
   };
   let recording;
+  async function loadRecording(file, title) {
+    const b = await audio.decodeAudioData(await file.arrayBuffer());
+    const mono = audio.createBuffer(1, b.length, b.sampleRate);
+    const dst = mono.getChannelData(0);
+    for (let e = 0; e < b.numberOfChannels; e++) {
+      const a = b.getChannelData(e);
+      for (let i = 0; i < a.length; i++) dst[i] += a[i] / b.numberOfChannels;
+    }
+    recording = mono;
+    $('track').options[2].disabled = false;
+    $('track').options[2].textContent = title;
+    $('track').selectedIndex = 2;
+    replace(mono);
+  }
   $('file').onchange = async () => {
+    const f = $('file').files[0];
+    if (!f) return;
     try {
-      const f = $('file').files[0],
-        b = await audio.decodeAudioData(await f.arrayBuffer());
-      const mono = audio.createBuffer(1, b.length, b.sampleRate),
-        dst = mono.getChannelData(0);
-      for (let e = 0; e < b.numberOfChannels; e++) {
-        const a = b.getChannelData(e);
-        for (let i = 0; i < a.length; i++) dst[i] += a[i] / b.numberOfChannels;
-      }
-      recording = mono;
-      $('track').options[2].disabled = false;
-      $('track').options[2].textContent = f.name;
-      $('track').selectedIndex = 2;
-      replace(mono);
+      await loadRecording(f, f.name);
     } catch {
       $('status').textContent = 'Could not read that recording. Try WAV or MP3.';
     }
   };
+
+  // Optional local pressing. Public builds never request private audio.
+  async function localDefault() {
+    if (!['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) return;
+    const controls = [$('play'), $('track'), $('load')];
+    controls.forEach((el) => (el.disabled = true));
+    $('play').textContent = 'Loading…';
+    try {
+      const title = await fetch('_private/default.txt', { cache: 'no-store' });
+      if (!title.ok) return;
+      const track = await fetch('_private/default.mp3', { cache: 'no-store' });
+      if (!track.ok) return;
+      await loadRecording(track, (await title.text()).trim());
+    } catch {
+      console.warn('Local recording unavailable. Using the built-in loop.');
+    } finally {
+      controls.forEach((el) => (el.disabled = false));
+      $('play').textContent = '▶ Play';
+    }
+  }
+  localDefault();
   $('settings').onclick = () => {
     const el = $('roomSettings');
     el.hidden = !el.hidden;
@@ -283,6 +310,7 @@ export function player(m, ac, walk, moveLayout, boothEar) {
     rebuild();
   }
   function frame() {
+    drawMeters();
     for (const [b, { analyzer, data, bar }] of Object.entries(meters)) {
       analyzer.getFloatTimeDomainData(data);
       let power = 0;
