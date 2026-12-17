@@ -1,9 +1,9 @@
 import {makeBooth} from './booth.js';
-import {player as makePlayer,colours} from './player.js?v=2';
+import {player as makePlayer,colours} from './player.js?v=3';
 import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
-import { makeNight } from './night.js?v=2';
+import { makeNight } from './night.js?v=3';
 
 const M = await (await fetch('model.json', { cache: 'no-cache' })).json();
 const AC = await (await fetch('acoustics.json', { cache: 'no-cache' })).json();

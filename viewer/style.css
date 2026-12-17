@@ -159,3 +159,8 @@ body.listening{background:black;display:grid;grid-template-rows:1fr auto;height:
 .listening .strip{justify-content:center}
 .listening #deck #play{background:#a1dfff}
 .listening #volume{accent-color:#85ccff}
+@media(max-width:450px){
+  .listening #deck .strip{gap:5px}
+  .listening #deck :is(select,button){padding:7px 5px;font-size:11px}
+  .listening #deck #play{min-width:56px}
+}

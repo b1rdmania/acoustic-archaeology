@@ -2,7 +2,7 @@ import {lightField} from './listening.js';
 // Night: the room as a line drawing in the cathedral style (after voicer's
 // minster/lineart.js): black, fog, edges only, bloom, drawn in from the stage.
 // Cabinet brightness follows playback levels.
-import {colours} from './player.js?v=2';
+import {colours} from './player.js?v=3';
 import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';

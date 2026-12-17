@@ -1,6 +1,8 @@
 # Listening to the Paradise Garage
 
-Start [in the booth](http://127.0.0.1:8731/#booth). Play the original King Street loop at low volume or use Load audio for a local recording. Files are decoded on device and summed to mono. Click the decks, tilt the panel, follow the Bozak routes or change the two house boosts. Switch to Night to see the four input bands light the room. Meters show approximate passband energy with separate display scales, not measured SPL.
+Start [in the booth](http://127.0.0.1:8731/#booth). Play the original King Street loop at low volume or use Load audio for a local recording. Files are decoded on device. Stereo preserves the original channels. Light room, the listening default, adds a quiet room return to the stereo record (gain 0.025, 230 Hz high-pass, Q about 0.71). Raw model uses only the convolved mono send with a fixed −20 dB playback trim. The trim preserves relative differences between listening positions. Output dynamics protect against peaks.
+
+Switch mixes at the same playhead position. Solo, polarity and DJ boost controls select Raw model so that the direct recording cannot mask the comparison. The light blend is a listening choice separate from the calibration. Click the decks, tilt the panel, follow the Bozak routes or change the two house boosts. Switch to Night to see the four input bands light the room. Meters show approximate passband energy with separate display scales, not measured SPL.
 
 Select a cabinet to inspect its signal path, position, modelled travel time and left-ear response. Solo keeps the playhead running. The response plot samples the unboosted cabinet impulse at 161 log frequencies relative to its strongest sampled bin. Very narrow peaks may fall between samples. The Room menu changes the listener independently of the camera. Walk snapshot samples the current Walk position and heading when chosen. Room changes retrace in a worker. The previous trace plays until the replacement arrives.
 

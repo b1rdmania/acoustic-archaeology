@@ -64,13 +64,36 @@ export function player(m, ac, walk, moveLayout, boothEar) {
   const bus = audio.createGain(),
     master = audio.createGain(),
     limiter = audio.createDynamicsCompressor();
-  limiter.threshold.value = -6;
-  limiter.knee.value = 2;
+  // Keep the record's L/R channels intact. Only the historical model
+  // takes a mono send. Its raw level is about +20 dB at floor centre.
+  bus.channelCountMode = 'explicit';
+  bus.channelCount = 1;
+  const dry = audio.createGain(), roomBus = audio.createGain();
+  const ambience = audio.createGain(), raw = audio.createGain();
+  const cut = audio.createBiquadFilter();
+  cut.type = 'highpass';
+  cut.frequency.value = 230;
+  cut.Q.value = -3;
+  dry.connect(master);
+  roomBus.connect(cut).connect(ambience).connect(master);
+  roomBus.connect(raw).connect(master);
+  dry.gain.value = 1;
+  ambience.gain.value = raw.gain.value = 0;
+  function monitor() {
+    const mode = $('monitor').value;
+    const ramp = (node, value) => node.gain.setTargetAtTime(value, audio.currentTime, .025);
+    ramp(dry, mode === 'model' ? 0 : 1);
+    ramp(ambience, mode === 'blend' ? .025 : 0);
+    ramp(raw, mode === 'model' ? .1 : 0);
+  }
+  monitor();
+  limiter.threshold.value = -1;
+  limiter.knee.value = 0;
   limiter.ratio.value = 18;
   master.connect(limiter).connect(audio.destination);
   const drawMeters = instruments(audio, limiter);
   const volume = () =>
-    master.gain.setTargetAtTime(0.09 * (+$('volume').value / 100) ** 2, audio.currentTime, 0.015);
+    master.gain.setTargetAtTime((+$('volume').value / 100) ** 2, audio.currentTime, 0.015);
   master.gain.value = 0;
   volume();
   $('volume').oninput = volume;
@@ -80,6 +103,8 @@ export function player(m, ac, walk, moveLayout, boothEar) {
   const boost = { sub: 0, hi: 0 };
   const scale = (b) => 10 ** ((boost[b] || 0) / 20);
   function setBoost(b, value) {
+    $('monitor').value = 'model';
+    monitor();
     boost[b] = Math.min(m.signal.crossover.dj_gain_db, Math.max(0, value));
     mix();
   }
@@ -156,7 +181,7 @@ export function player(m, ac, walk, moveLayout, boothEar) {
     conv.normalize = false;
     conv.buffer = ir;
     gain.gain.value = 0;
-    bus.connect(conv).connect(gain).connect(master);
+    bus.connect(conv).connect(gain).connect(roomBus);
     gain.gain.setTargetAtTime(1, audio.currentTime, 0.018);
     const old = output;
     if (old) {
@@ -169,13 +194,31 @@ export function player(m, ac, walk, moveLayout, boothEar) {
     }
     output = { conv, gain };
   }
+  let beforeSolo;
   function isolate(id = '', band = '') {
+    if (id || band) {
+      beforeSolo ??= $('monitor').value;
+      $('monitor').value = 'model';
+    } else if (beforeSolo) {
+      $('monitor').value = beforeSolo;
+      beforeSolo = null;
+    }
+    monitor();
     solo = id;
     way = band;
     mix();
   }
   $('all').onclick = () => isolate();
-  $('reverse').onchange = mix;
+  $('monitor').onchange = () => {
+    beforeSolo = null;
+    if (solo || way) isolate();
+    else monitor();
+  };
+  $('reverse').onchange = () => {
+    $('monitor').value = 'model';
+    monitor();
+    mix();
+  };
   function rebuild() {
     worker?.terminate();
     loading = true;
@@ -216,11 +259,12 @@ export function player(m, ac, walk, moveLayout, boothEar) {
     status();
   }
   function start() {
-    if (!output) return;
+    if (!output && $('monitor').value === 'model') return;
     buffer ??= groove(audio);
     source = audio.createBufferSource();
     source.buffer = buffer;
     source.loop = true;
+    source.connect(dry);
     source.connect(bus);
     source.start(0, offset);
     startTime = audio.currentTime;
@@ -255,17 +299,11 @@ export function player(m, ac, walk, moveLayout, boothEar) {
   let recording;
   async function loadRecording(file, title) {
     const b = await audio.decodeAudioData(await file.arrayBuffer());
-    const mono = audio.createBuffer(1, b.length, b.sampleRate);
-    const dst = mono.getChannelData(0);
-    for (let e = 0; e < b.numberOfChannels; e++) {
-      const a = b.getChannelData(e);
-      for (let i = 0; i < a.length; i++) dst[i] += a[i] / b.numberOfChannels;
-    }
-    recording = mono;
+    recording = b;
     $('track').options[2].disabled = false;
     $('track').options[2].textContent = title;
     $('track').selectedIndex = 2;
-    replace(mono);
+    replace(recording);
   }
   $('file').onchange = async () => {
     const f = $('file').files[0];

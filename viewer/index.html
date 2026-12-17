@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paradise Garage, 1980 · Acoustic Archaeology</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:,">
 <script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}</script>
 </head>
@@ -53,6 +53,11 @@
 <footer id="deck">
   <div class="strip">
     <button id="play">▶ Play</button>
+    <select id="monitor" aria-label="Listening mix">
+      <option value="stereo">Stereo</option>
+      <option value="blend" selected>Light room</option>
+      <option value="model">Raw model</option>
+    </select>
     <select id="track" aria-label="Track"><option>King Street · original loop</option><option>63 Hz pulses</option><option disabled>Local track</option></select><button id="load">Load audio</button>
     <input type="file" hidden id="file" accept="audio/*">
     <input type="range" id="volume" aria-label="Volume" min="0" max="100" value="35">
@@ -70,6 +75,6 @@
   </div>
   <div id="status" role="status">Headphones recommended · Select a speaker or explore the DJ booth</div>
 </footer>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
