@@ -246,6 +246,7 @@ def build(data):
         "plan_calibration": cal,
         "acoustics": convert(v["acoustics"]),
         "features": features,
+        "booth": {k: si_param(p) for k, p in v["booth"].items()},
         "instances": instances,
         "not_modelled": v["not_modelled"],
         "questions": v["questions"],

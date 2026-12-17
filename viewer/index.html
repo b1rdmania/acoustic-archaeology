@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paradise Garage, 1980 · Acoustic Archaeology</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:,">
 <script type="importmap">{"imports": {"three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/"}}</script>
 </head>
@@ -19,7 +19,9 @@
       <button data-view="perspective" aria-pressed="true">Perspective</button>
       <button data-view="plan" aria-pressed="false">Plan</button>
       <button data-view="walk" aria-pressed="false">Walk</button>
+      <button id="listen">Listen</button>
       <button data-view="night" aria-pressed="false">Night</button>
+      <button data-view="booth" aria-pressed="false">DJ booth</button>
       <button data-view="photo" aria-pressed="false">Photo</button>
     </div>
     <div class="seg" role="group" aria-label="Layers">
@@ -32,6 +34,10 @@
 <main>
   <div id="stage">
     <canvas id="c" aria-label="3D model of the Paradise Garage dance floor"></canvas>
+    <div id="glass">
+      <div class="mast"><strong>Paradise Garage</strong><button id="explore">Explore ↗</button></div>
+      <div class="bridge"><canvas class="vu" width="400" height="152" aria-label="Left output"></canvas><div id="nowPlaying"></div><canvas class="vu" width="400" height="152" aria-label="Right output"></canvas></div>
+    </div>
     <ul class="legend" id="legend"></ul>
     <div id="hud" hidden></div>
     <div id="photo" hidden>
@@ -44,6 +50,31 @@
   </div>
   <aside id="inspector" aria-live="polite"></aside>
 </main>
-<script type="module" src="app.js"></script>
+<footer id="deck">
+  <div class="strip">
+    <button id="play">▶ Play</button>
+    <select id="monitor" aria-label="Listening mix">
+      <option value="stereo">Stereo</option>
+      <option value="blend" selected>Light room</option>
+      <option value="model">Raw model</option>
+    </select>
+    <select id="track" aria-label="Track"><option>King Street · original loop</option><option>63 Hz pulses</option><option disabled>Local track</option></select><button id="load">Load audio</button>
+    <input type="file" hidden id="file" accept="audio/*">
+    <input type="range" id="volume" aria-label="Volume" min="0" max="100" value="35">
+    <div id="ways"></div>
+    <button id="all">All speakers</button>
+    <button id="settings" aria-expanded="false">Room +</button>
+  </div>
+  <div id="roomSettings" hidden>
+    <label>Listen <select id="seat"><option>Centre</option><option>Near stage</option><option>Booth*</option><option>Walk snapshot</option></select></label>
+    <select id="room" aria-label="Treatment"><option>1977 · empty</option><option>1 in fibreglass</option></select>
+    <select id="layout" aria-label="Levan layout"><option>Fig. 4</option><option>Pairs · 1.3 m*</option></select>
+    <label><input type="checkbox" id="reverse"> Reverse NW Levan</label>
+    <label>Crowd Δα <output id="amount">0.00</output> <input type="range" id="crowd" min="0" max=".5" step=".05" value="0"></label>
+    <div>* Assumed placement. Crowd adds equivalent floor absorption. One-inch estimate misses the later target below 1 kHz. Omnidirectional sources, spherical head. Local tracks stay on this device.</div>
+  </div>
+  <div id="status" role="status">Headphones recommended · Select a speaker or explore the DJ booth</div>
+</footer>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>

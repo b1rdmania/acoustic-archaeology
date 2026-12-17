@@ -1,7 +1,9 @@
+import {lightField} from './listening.js';
 // Night: the room as a line drawing in the cathedral style (after voicer's
 // minster/lineart.js): black, fog, edges only, bloom, drawn in from the stage.
-// The pulse is a picture, not a sound claim: Levans breathe at 120 BPM,
-// tweeter arrays flash on the off-beat.
+// Cabinet brightness follows playback levels.
+import {colours} from './player.js?v=3';
+import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -22,11 +24,12 @@ function lines(pos, col, alpha) {
   return L;
 }
 
-export function makeNight(renderer, canvas, M) {
+export function makeNight(renderer, canvas, M,booth) {
   const [W, H, L] = M.room.box_m;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
   scene.fog = new THREE.FogExp2(0x000000, 0.018);
+  const field=lightField(scene,W,L);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   camera.position.set(W * 1.35, 11, L * 1.15);
   const controls = new OrbitControls(camera, canvas);
@@ -35,7 +38,7 @@ export function makeNight(renderer, canvas, M) {
   controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.49;
   controls.enabled = false;
 
-  const all = [], levans = [], tweeters = [];
+  const all = [], cabinets = new Map();
   const add = (Lns, order) => { Lns.userData.order = order; scene.add(Lns); all.push(Lns); return Lns; };
 
   // room and floor
@@ -82,7 +85,7 @@ export function makeNight(renderer, canvas, M) {
     } else {
       const e = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d));
       e.translate(0, h / 2, 0);
-      seg = Array.from(e.attributes.position.array);
+      seg = [...e.attributes.position.array,...cabinetLines(i)];
     }
     for (let k = 0; k < seg.length; k += 3) {
       v.set(seg[k], seg[k + 1], seg[k + 2]).applyMatrix4(g.matrixWorld);
@@ -91,10 +94,20 @@ export function makeNight(renderer, canvas, M) {
     const isLevan = i.equipment === 'levan';
     const Lns = add(lines(seg, isLevan ? GLASS : STONE, ALPHA[i.state === 'unknown' && i.states.position ? i.states.position : i.state]), 2);
     Lns.userData.base = Lns.material.color.clone();
-    if (isLevan) levans.push(Lns);
-    if (i.equipment === 'tweeter-array') tweeters.push(Lns);
+    cabinets.set(i.id,Lns);
   }
 
+  // Trace the same booth envelope as the inspection view.
+  const outline=[];
+  booth.updateMatrixWorld();
+  booth.traverse(o=>{
+    if(!o.geometry || o.geometry.parameters?.width<.35 || o.geometry.parameters?.radiusTop<.1 || o.geometry.type==='RingGeometry')return;
+    const e=new THREE.EdgesGeometry(o.geometry,25);
+    e.applyMatrix4(o.matrixWorld);
+    outline.push(...e.attributes.position.array);
+    e.dispose();
+  });
+  add(lines(outline,new THREE.Color(0x7addd3),.48),1);
   // draw-in order: from the stage end towards the far wall
   for (const Lns of all) {
     Lns.geometry.computeBoundingSphere();
@@ -107,30 +120,38 @@ export function makeNight(renderer, canvas, M) {
     if (composer) return;
     composer = new EffectComposer(renderer);
     composer.addPass(new RenderPass(scene, camera));
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(...size), 1.15, 0.55, 0.35));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(...size), .42, .24, .55));
     composer.addPass(new OutputPass());
     composer.setSize(...size);
   }
   let t0 = 0;
-  const BPM = 120;
+
   return {
     camera, controls,
     resize(w, h) { size = [w, h]; camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setSize(w, h); },
     enter() {
+      if(document.body.classList.contains('listening')){
+        camera.position.set(20,13,27).multiplyScalar(Math.max(1,.78*innerHeight/innerWidth));
+        controls.target.set(0,1.2,0);
+      }
       ensureComposer();
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
       controls.enabled = true; t0 = performance.now();
     },
     exit() { renderer.toneMapping = THREE.NoToneMapping; renderer.toneMappingExposure = 1; controls.enabled = false; },
-    render(now) {
+    place(i,x,z) {cabinets.get(i.id).position.set(x-i.position[0],0,z-i.position[2]);},
+    render(now,player,selected) {
       const t = (now - t0) / 1000;
-      const u = Math.min(1, t / 4);
+      const live=document.body.classList.contains('listening');
+      field(live,t,player);
+      const u = Math.min(1, t / (live?1.5:4));
       for (const Lns of all) Lns.material.opacity = Math.min(1, Math.max(0, (u - Lns.userData.rank * 0.85) / 0.15));
-      const beat = ((t * BPM) / 60) % 1;
-      const kick = Math.exp(-beat * 7);
-      const hat = Math.exp(-((beat + 0.5) % 1) * 12);
-      for (const Lns of levans) Lns.material.color.copy(Lns.userData.base).multiplyScalar(1 + 2.2 * kick * u);
-      for (const Lns of tweeters) Lns.material.color.copy(Lns.userData.base).multiplyScalar(1 + 1.8 * hat * u);
+      for(const [id,obj] of cabinets) {
+        const energy=player.intensity(id);
+        const feed=player.feeds(id)[0];
+        obj.material.color.copy(obj.userData.base);
+        if(feed) obj.material.color.set(live?(feed.band==="sub"?0xa7ddff:0xfff7eb):colours[feed.band]).multiplyScalar((selected===id?1.3:.36)+energy*(live?4:1.45));
+      }
       controls.update();
       composer.render();
     },

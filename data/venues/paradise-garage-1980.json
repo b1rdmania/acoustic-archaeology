@@ -341,6 +341,116 @@
       }
     }
   ],
+  "booth": {
+    "location": {
+      "value": "Balcony overlooking the dance floor",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p2"
+        }
+      ]
+    },
+    "decks": {
+      "value": 3,
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "block"
+        }
+      ],
+      "unit": "count"
+    },
+    "mixer": {
+      "value": "Bozak",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "block"
+        }
+      ]
+    },
+    "rack": {
+      "value": "Double equipment rack with open-reel machine",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig5"
+        }
+      ]
+    },
+    "panel": {
+      "value": "Motorised tilt",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig9"
+        }
+      ]
+    },
+    "suspension": {
+      "value": 2,
+      "state": "documented",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "p4"
+        }
+      ],
+      "unit": "Hz",
+      "note": "Approximate natural frequency of the elastic platform described by the authors."
+    },
+    "floor_height": {
+      "state": "unknown",
+      "value": null,
+      "placeholder": {
+        "value": 2.25,
+        "unit": "m"
+      },
+      "note": "Illustrative work area only. Fig. 4 omits the booth."
+    },
+    "offset_from_plan_top": {
+      "state": "unknown",
+      "value": null,
+      "placeholder": {
+        "value": 1.65,
+        "unit": "m"
+      },
+      "note": "Illustrative work area only. Fig. 4 omits the booth."
+    },
+    "centre_x": {
+      "state": "unknown",
+      "value": null,
+      "placeholder": {
+        "value": 0,
+        "unit": "m"
+      },
+      "note": "Illustrative work area only. Fig. 4 omits the booth."
+    },
+    "width": {
+      "state": "unknown",
+      "value": null,
+      "placeholder": {
+        "value": 5.6,
+        "unit": "m"
+      },
+      "note": "Illustrative work area only. Fig. 4 omits the booth."
+    },
+    "depth": {
+      "state": "unknown",
+      "value": null,
+      "placeholder": {
+        "value": 2.6,
+        "unit": "m"
+      },
+      "note": "Illustrative work area only. Fig. 4 omits the booth."
+    }
+  },
   "not_modelled": [
     {
       "item": "Balcony DJ booth overlooking the dance floor",

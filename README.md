@@ -46,3 +46,7 @@ The build refuses data that breaks these rules.
 ## Frame
 
 Origin at the room centre, floor level. x = plan right, y = up, z = toward the stage. Metres. Compass bearing unknown.
+
+## Listening model
+
+Open [DJ booth](http://127.0.0.1:8731/#booth) or [Night](http://127.0.0.1:8731/#night) after starting the viewer. See [listening controls, evidence and calibration](docs/listening.md). Also run `node --test tests/listening.test.mjs` and `node tools/calibrate.mjs` (Node 22.12+).
