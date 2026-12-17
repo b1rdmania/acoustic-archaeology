@@ -98,6 +98,149 @@
    "value": "About 3,000 sabins of broadband absorption: 1 in, 3 lb/ft3 fibreglass on the high side walls; V-shaped panels of the same fibreglass hung from the concrete ceiling on 1,000+ shot-in hooks; skylights given thickened fibreglass for bass; side-wall thickness increased in places after T60 was found high at 63 and 125 Hz."
   }
  },
+ "booth": {
+  "centre_x": {
+   "note": "Illustrative work area only. Fig. 4 omits the booth.",
+   "placeholder": {
+    "unit": "m",
+    "value": 0
+   },
+   "si": {
+    "placeholder": true,
+    "unit": "m",
+    "value": 0.0
+   },
+   "state": "unknown",
+   "value": null
+  },
+  "decks": {
+   "refs": [
+    {
+     "loc": "block",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "count",
+    "value": 3.0
+   },
+   "state": "documented",
+   "unit": "count",
+   "value": 3
+  },
+  "depth": {
+   "note": "Illustrative work area only. Fig. 4 omits the booth.",
+   "placeholder": {
+    "unit": "m",
+    "value": 2.6
+   },
+   "si": {
+    "placeholder": true,
+    "unit": "m",
+    "value": 2.6
+   },
+   "state": "unknown",
+   "value": null
+  },
+  "floor_height": {
+   "note": "Illustrative work area only. Fig. 4 omits the booth.",
+   "placeholder": {
+    "unit": "m",
+    "value": 2.25
+   },
+   "si": {
+    "placeholder": true,
+    "unit": "m",
+    "value": 2.25
+   },
+   "state": "unknown",
+   "value": null
+  },
+  "location": {
+   "refs": [
+    {
+     "loc": "p2",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "Balcony overlooking the dance floor"
+  },
+  "mixer": {
+   "refs": [
+    {
+     "loc": "block",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "Bozak"
+  },
+  "offset_from_plan_top": {
+   "note": "Illustrative work area only. Fig. 4 omits the booth.",
+   "placeholder": {
+    "unit": "m",
+    "value": 1.65
+   },
+   "si": {
+    "placeholder": true,
+    "unit": "m",
+    "value": 1.65
+   },
+   "state": "unknown",
+   "value": null
+  },
+  "panel": {
+   "refs": [
+    {
+     "loc": "fig9",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "Motorised tilt"
+  },
+  "rack": {
+   "refs": [
+    {
+     "loc": "fig5",
+     "source": "aes1980"
+    }
+   ],
+   "state": "documented",
+   "value": "Double equipment rack with open-reel machine"
+  },
+  "suspension": {
+   "note": "Approximate natural frequency of the elastic platform described by the authors.",
+   "refs": [
+    {
+     "loc": "p4",
+     "source": "aes1980"
+    }
+   ],
+   "si": {
+    "unit": "Hz",
+    "value": 2.0
+   },
+   "state": "documented",
+   "unit": "Hz",
+   "value": 2
+  },
+  "width": {
+   "note": "Illustrative work area only. Fig. 4 omits the booth.",
+   "placeholder": {
+    "unit": "m",
+    "value": 5.6
+   },
+   "si": {
+    "placeholder": true,
+    "unit": "m",
+    "value": 5.6
+   },
+   "state": "unknown",
+   "value": null
+  }
+ },
  "building": {
   "dance_floor_area": {
    "note": "Approximate. Fig. 7 dimensions give 4,968 sq ft.",

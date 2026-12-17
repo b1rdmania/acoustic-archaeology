@@ -1,3 +1,6 @@
+import {makeBooth} from './booth.js';
+import {player as makePlayer,colours} from './player.js';
+import {cabinetLines} from './cabinets.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { makeNight } from './night.js';
@@ -224,11 +227,34 @@ for (const inst of M.instances) {
     }
     if (unidentified) layers.unidentified.push(fill);
   }
+  let glow;
+  if(!unidentified) {
+    const geo=new THREE.BufferGeometry();
+    const edges=new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,d));
+    edges.translate(0,h/2,0);
+    geo.setAttribute('position',new THREE.Float32BufferAttribute([...edges.attributes.position.array,...cabinetLines(inst)],3));
+    glow=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({color:0xffa371,transparent:true,opacity:.45}));
+    glow.position.z=.002;
+    g.add(glow);layers.volumes.push(glow);
+  }
   const lab = textSprite(eq.glyph, { size: 0.7 });
   lab.position.set(0, inst.equipment === 'tweeter-array' ? 0.6 : h + 0.45, 0);
   g.add(lab); layers.labels.push(lab);
   if (unidentified) layers.unidentified.push(lab);
-  objects.set(inst.id, { inst, group: g, mats, base: mats.map(m => m.opacity) });
+  objects.set(inst.id, { inst, group: g, glow, mats, base: mats.map(m => m.opacity) });
+}
+
+const booth=makeBooth(scene,pickables,L,M.booth);
+const listener=new THREE.Mesh(new THREE.RingGeometry(.24,.34,40),new THREE.MeshBasicMaterial({color:0x59dfde,side:THREE.DoubleSide}));
+listener.rotation.x=-Math.PI/2;scene.add(listener);
+function moveLayout(sub,rec){
+  if(detail)setView('perspective');
+  listener.position.set(rec[0]-W/2,.065,rec[1]-L/2);
+  for(const p of sub){
+    const o=objects.get(p.id);
+    o.group.position.set(p[0]-W/2,0,p[1]-L/2);
+    night.place(o.inst,o.group.position.x,o.group.position.z);
+  }
 }
 
 // ---------- view + layers ----------
@@ -253,19 +279,34 @@ function resize() {
 new ResizeObserver(resize).observe(stageEl);
 
 const pressed = (btn, on) => btn.setAttribute('aria-pressed', String(on));
-let view = 'perspective';
+let view = 'perspective', detail = null;
 const hud = document.getElementById('hud');
 const photoEl = document.getElementById('photo');
 function setView(name) {
+  if(detail) {
+    for(const o of objects.values())if(o.group)o.group.visible=true;
+    booth.root.visible=true;
+    detail=null;
+    persp.position.set(W*1.45,24,L*1.2);orbit.target.set(0,1,0);
+  }
   if (view === 'night') night.exit();
+  if(view==='booth' || name==='perspective') {
+    persp.position.set(W*1.45,24,L*1.2);orbit.target.set(0,1,0);
+  }
   view = name;
+  for(const label of layers.labels)label.visible=name!=='booth'&&layerOn.labels&&(!layers.unidentified.includes(label)||layerOn.unidentified);
   camera = { plan: ortho, walk: walkCam }[name] || persp;
-  orbit.enabled = name === 'perspective';
+  orbit.enabled = name === 'perspective'||name==='booth';
+  if(name==='booth'){
+    persp.position.set(.18,4.92,booth.z-2.62);
+    orbit.target.set(0,3.24,booth.z+.12);
+    if(!selected?.startsWith('booth:')) select('booth:console');
+  }
   pan.enabled = name === 'plan';
   hud.hidden = name !== 'walk';
   photoEl.hidden = name !== 'photo';
   canvas.hidden = name === 'photo';
-  document.getElementById('legend').hidden = name === 'night' || name === 'photo';
+  document.getElementById('legend').hidden = name === 'night' || name === 'photo'||name==='booth';
   if (name === 'plan') { ortho.zoom = 1; pan.target.set(0, 0, 0); ortho.position.set(0, 60, 0); ortho.updateProjectionMatrix(); }
   if (name === 'night') night.enter();
   if (name === 'photo') drawPhoto();
@@ -276,7 +317,7 @@ document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click'
 
 // walk: arrows/WASD to move, drag to look
 canvas.tabIndex = 0;
-addEventListener('keydown', e => { if (view === 'walk' && /^(Arrow|Key[WASDQE])/.test(e.code)) { walk.keys.add(e.code); e.preventDefault(); } });
+addEventListener('keydown', e => { if (view === 'walk' && !e.target.closest('select,input,button') && /^(Arrow|Key[WASDQE])/.test(e.code)) { walk.keys.add(e.code); e.preventDefault(); } });
 addEventListener('keyup', e => walk.keys.delete(e.code));
 let look = null;
 canvas.addEventListener('pointerdown', e => { if (view === 'walk') look = [e.clientX, e.clientY, walk.yaw, walk.pitch]; });
@@ -369,13 +410,24 @@ canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
   const r = canvas.getBoundingClientRect();
-  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
-  const hit = ray.intersectObjects(pickables.filter(o => o.visible && (o.parent?.visible ?? true)), false)[0];
+  ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), view==='night'?night.camera:camera);
+  const hit = ray.intersectObjects(pickables.filter(o => {
+    if(detail && o.userData.id!==detail)return false;
+    for(let node=o;node;node=node.parent)if(!node.visible)return false;
+    return true;
+  }), false)[0];
   select(hit ? hit.object.userData.id : null);
 });
 
 function select(id) {
+  if(detail && detail!==id)setView('perspective');
   selected = id;
+  booth.highlight(id);
+  if(view==='booth' && id?.startsWith('booth:')){
+    const rack=['booth:rack','booth:tape1'].includes(id);
+    persp.position.set(rack?-1.36:.18,rack?3.55:4.92,booth.z-(rack?2.85:2.62));
+    orbit.target.set(rack?-1.95:0,3.24,booth.z+.12);
+  }
   for (const [oid, o] of objects) o.mats.forEach((m, i) => { m.opacity = !id || oid === id ? o.base[i] : o.base[i] * 0.3; });
   render();
 }
@@ -422,6 +474,8 @@ function overview() {
   const reviewed = s => s.reviewed ? `read ${s.reviewed}` : 'not yet read';
   return `
   <h2>Dance floor, 1977–1980</h2>
+  <div class="tools"><select id="cab" aria-label="Inspect a speaker"><option value="">Inspect a speaker…</option>${M.instances.filter(i=>objects.get(i.id).glow).map(i=>'<option value="'+i.id+'">'+i.id+' · '+esc(eqById[i.equipment].name)+'</option>').join('')}</select></div>
+  <p class="ref">The turquoise ring marks the listening position. Select a cabinet for its feed and travel time. The balcony is a placeholder.</p>
   <p class="lede">${esc(snap.configuration)}.</p>
   <p>${esc(snap.date_range.note)}</p>
   <p>${refs(snap.refs)}</p>
@@ -436,7 +490,7 @@ function overview() {
   ${acousticsHtml()}
   <h3>Open questions</h3>
   <ul class="plain">${M.questions.map(q => `<li>${esc(q.text)}<span class="note">${refs(q.refs)}</span></li>`).join('')}</ul>
-  <h3>Not modelled</h3>
+  <h3>Missing from the measured plan</h3>
   <ul class="plain">${M.not_modelled.map(n => `<li>${esc(n.item)}<span class="note">${esc(n.reason)}</span></li>`).join('')}</ul>
   <h3>Sources</h3>
   ${sourcesHtml()}`;
@@ -479,7 +533,54 @@ function acousticsHtml() {
   <p>${esc(lt.finding)}</p>`;
 }
 
+function boothPanel(id) {
+  const key=id.slice(6),n=nodeById[key];
+  const parts=['console','tt1','tt2','tt3','bozak','switch-panel','tape1','tape2','cass','mic','pa-mixer','expander','prog-eq','eq-third','switches','acousticomputer','special-xover','boom-box','mon-xover','mon-bass','mon-hi','rack'];
+  const name=k=>nodeById[k]?.label??(k==='rack'?'Double amplifier rack':'Motorised console');
+  const details={
+    console:'The front panel tilts under motor power. The angle range and component order here are illustrative.',
+    rack:'Fig. 5 shows two equipment bays and an open-reel deck. The block diagram groups the amplifiers by feed. The individual models and slot assignments remain unknown.',
+    bozak:'Three decks, a microphone, PA mixer and the tape switch panel meet here. The 1980 diagram names Bozak but gives no model number.',
+    acousticomputer:'The DJ could audition the Deltalab effect in headphones, then bring it into the house mix gradually or all at once.',
+    'boom-box':'Synthesises 25–50 Hz from 50–100 Hz material. Shown in the route only.',
+    'special-xover':'The DJ could boost sub and top by up to 16 dB. The listening model starts at unity gain. Use the two boost controls to change the house mix.',
+    'mon-xover':'The separate monitor feed let the DJ keep time without waiting for sound from across the floor. Booth listening here uses the house system alone.',
+  };
+  const incoming=S.edges.filter(e=>e[1]===key).map(e=>e[0]);
+  const outgoing=S.edges.filter(e=>e[0]===key).map(e=>e[1]);
+  const links=ids=>ids.map(k=>parts.includes(k)?'<button data-part="'+k+'">'+esc(name(k))+'</button>':esc(name(k))).join(' · ');
+  return `<button class="back">← Overview</button><h2>Balcony booth · 1980</h2>
+    <p>${badge('unknown')}Position, height and dimensions are placeholders. The balcony overlooks the floor. Its wall is unconfirmed.</p>
+    <div class="tools"><button id="look">Console view</button><button id="hear">Listen here</button></div>
+    <label class="tools">Panel tilt <input id="tilt" type="range" min="0" max="42" value="${booth.tilt}"><output>${booth.tilt}°</output></label>
+    <h3>House crossover · start at low volume</h3>
+    ${S.crossover.dj_controlled_bands.map(b=>`<label class="tools">${b==='sub'?'Sub':'Top'} · ${S.crossover.bands_hz[b].join('–')} Hz <input type="range" min="0" step="1" max="${S.crossover.dj_gain_db}" data-boost="${b}" value="${player.boost[b]}"><output>+${player.boost[b]} dB</output></label>`).join('')}
+    <h3>Explore the equipment</h3>
+    <div class="tools"><select id="part" aria-label="Booth equipment">${parts.map(k=>'<option value="'+k+'" '+(key===k?'selected':'')+'>'+esc(name(k))+'</option>').join('')}</select></div>
+    <p>${badge('documented')}${esc(name(key))}</p>
+    <p>${key.startsWith('tt')?'The paper describes elastic suspension tuned to about 2 Hz to isolate the decks from the horns. Deck make and cartridge are unverified.':details[key]||'Shown in the system block diagram. Its exact position in the booth is unknown.'}</p>
+    ${n?'<h3>Inputs</h3><div class="tools">'+(links(incoming)||'Source')+'</div><h3>Outputs</h3><div class="tools">'+(links(outgoing)||'Transducer')+'</div>':''}
+    ${key==='rack'?Object.entries(S.crossover.bands_hz).map(([k,b])=>'<p>'+k+' · '+b.join('–')+' Hz · '+S.nodes.filter(n=>n.id.startsWith('amp-'+k+'-')).length+' amplifier groups</p>').join(''):''}
+    <details><summary>Dimensions and evidence states</summary><table>${Object.entries(M.booth).map(([k,v])=>paramRow(k,v)).join('')}</table></details>
+    <h3>Evidence</h3><p>${refs(['p2','p4','p5','fig5','fig9','block'].map(loc=>({source:'aes1980',loc})))}</p>
+    <p>${refs([{source:'krivit-djhistory-1998'}])} recalls a large social space above the crowd and a sliding light controller. The model shows the work area only.</p>
+    <p class="ref">Effects and monitors are mapped only. Listen here puts the receiver at the provisional balcony, facing the stage.</p>`;
+}
+function livePanel(i) {
+  const feeds=player.feeds(i.id);
+  if(!feeds.length)return '';
+  return `<div class="tools"><button id="isolate">Solo ${esc(i.id)}</button><button id="focus">Close-up</button></div>
+    <h3>Live feed · 18 dB/oct Butterworth</h3>
+    ${feeds.map(({band,p})=>{
+      const distance=Math.hypot(...p.map((v,j)=>v-player.rec[j]));
+      return '<p style="color:'+colours[band]+'">'+band.toUpperCase()+' · '+S.crossover.bands_hz[band].join('–')+' Hz</p><p>'+distance.toFixed(2)+' m · '+(distance/343*1000).toFixed(1)+' ms direct · source '+p[2].toFixed(2)+' m high</p>';
+    }).join('')}
+    <canvas id="response" width="700" height="210" aria-label="Left-ear response in relative dB"></canvas>
+    <p class="ref">Left ear · Hz · dB relative to peak · 161 samples</p>
+    <p class="ref">Inferred feed · omnidirectional placeholder. Face drawings are schematic. Placement below shows the original Fig. 4 mark.</p>`;
+}
 function instancePanel(id) {
+  if(id.startsWith('booth:'))return boothPanel(id);
   const o = objects.get(id);
   if (o.feature) {
     const f = o.feature;
@@ -500,7 +601,7 @@ function instancePanel(id) {
   <h2>${esc(e.name)} <span class="ref">${esc(e.glyph)} · ${esc(i.id)}</span></h2>
   <p class="lede">${esc(e.description)}</p>
   ${i.note ? `<p>${esc(i.note)}</p>` : ''}
-  <h3>Placement</h3><table>${rows}</table>
+  ${livePanel(i)}<h3>Placement</h3><table>${rows}</table>
   <h3>Specification</h3><table>${Object.entries(e.params).map(([k, p]) => paramRow(k, p)).join('')}</table>
   <h3>Signal path</h3>${chainHtml(i.equipment)}
   ${qs.length ? `<h3>Open questions</h3><ul class="plain">${qs.map(q => `<li>${esc(q.text)}</li>`).join('')}</ul>` : ''}
@@ -510,6 +611,31 @@ function instancePanel(id) {
 function render() {
   aside.innerHTML = selected ? instancePanel(selected) : overview();
   aside.scrollTop = 0;
+  player.plot(aside.querySelector('#response'),selected);
+  aside.querySelector('#isolate')?.addEventListener('click',()=>player.isolate(player.solo===selected?'':selected));
+  aside.querySelector('#focus')?.addEventListener('click',()=>{
+    const closing=!!detail;
+    setView('perspective');
+    if(closing)return;
+    detail=selected;
+    for(const [id,obj] of objects)if(obj.group)obj.group.visible=id===selected;
+    for(const label of layers.labels)label.visible=false;
+    booth.root.visible=false;
+    const o=objects.get(selected),h=o.inst.size[1];
+    orbit.target.copy(o.group.position).y+=h/2;
+    persp.position.copy(o.group.localToWorld(new THREE.Vector3(1.35,h+.72,3.85)));
+  });
+  aside.querySelector('#cab')?.addEventListener('change',e=>select(e.target.value||null));
+  aside.querySelector('#part')?.addEventListener('change',e=>select('booth:'+e.target.value));
+  aside.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>select('booth:'+b.dataset.part));
+  aside.querySelectorAll('[data-boost]').forEach(control=>{
+    control.oninput=()=>control.nextElementSibling.textContent='+'+control.value+' dB';
+    control.onchange=()=>player.setBoost(control.dataset.boost,+control.value);
+  });
+  aside.querySelector('#look')?.addEventListener('click',()=>setView('booth'));
+  aside.querySelector('#hear')?.addEventListener('click',()=>player.seat(2));
+  aside.querySelector('#tilt')?.addEventListener('input',e=>{booth.setTilt(+e.target.value);e.target.nextElementSibling.textContent=e.target.value+'°'});
+
   aside.querySelector('.back')?.addEventListener('click', () => select(null));
   aside.querySelector('#fieldBtn')?.addEventListener('click', () => { const y = aside.scrollTop; layerOn.field = !layerOn.field; applyLayers(); aside.scrollTop = y; });
   aside.querySelector('#freq')?.addEventListener('input', e => {
@@ -518,15 +644,36 @@ function render() {
   });
   aside.querySelector('#rev')?.addEventListener('change', e => { heatState.reversed = e.target.value; paintHeat(); });
 }
+night = makeNight(renderer, canvas, M,booth.root);
+const player=makePlayer(M,AC,()=>[walkCam.position.x,walkCam.position.z,1.6,walk.yaw],moveLayout,booth.ear);
+document.addEventListener('response-ready',()=>player.plot(aside.querySelector('#response'),selected));
+for(const key of ['seat','layout','room','crowd']) document.getElementById(key).addEventListener('change',()=>{if(selected)render()});
 render();
-
-night = makeNight(renderer, canvas, M);
+if(location.hash==='#booth')setView('booth');
+if(location.hash==='#night')setView('night');
 resize();
 let last = performance.now();
 renderer.setAnimationLoop(now => {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  player.frame();booth.update(dt,player.playing);
   if (view === 'photo') return;
-  if (view === 'night') { night.render(now); return; }
+  const soloBtn=aside.querySelector('#isolate');
+  if(soloBtn){
+    const focus=aside.querySelector('#focus'),captionFocus=detail?'Room view':'Close-up';
+    if(focus.textContent!==captionFocus)focus.textContent=captionFocus;
+    const caption=player.solo===selected?'Restore all':'Solo '+selected;
+    if(soloBtn.textContent!==caption)soloBtn.textContent=caption;
+  }
+  for(const [id,o] of objects) if(o.glow) {
+    const energy=player.intensity(id);
+    o.glow.material.color.set(colours[player.feeds(id)[0].band]);
+    o.glow.material.opacity=selected===id?1:.24+energy*.76;
+    for(const child of o.group.children)if(child.isMesh && child.geometry.type==='BoxGeometry' && !child.material.transparent)
+      child.material.color.set(detail===id?0x251f1c:STATE_HEX[o.inst.states.height]).lerp(o.glow.material.color,energy*.42);
+    if(detail===id)o.glow.material.color.set(0xffc393);
+    for(const mat of o.mats)mat.color.set(STATE_HEX[o.inst.states.position]).lerp(o.glow.material.color,energy);
+  }
+  if (view === 'night') { scene.updateMatrixWorld(); night.render(now,player,selected); return; }
   if (view === 'walk') stepWalk(dt);
   else (camera === persp ? orbit : pan).update();
   renderer.render(scene, camera);
