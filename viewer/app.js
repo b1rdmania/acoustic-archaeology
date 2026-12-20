@@ -3,8 +3,6 @@ import * as loop from './loop.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 const M = await (await fetch('model.json', { cache: 'no-cache' })).json();
-const AC = await (await fetch('acoustics.json', { cache: 'no-cache' })).json();
-
 const STATE_HEX = { documented: 0xecebe4, corroborated: 0x9fb8dc, inferred: 0xe08a4a, unknown: 0x7a7a7a };
 const INK = 0xecebe4;
 const eqById = Object.fromEntries(M.equipment.map(e => [e.id, e]));
@@ -108,34 +106,6 @@ const roomEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGe
   new THREE.LineBasicMaterial({ color: STATE_HEX.documented, transparent: true, opacity: 0.55 }));
 roomEdges.position.y = H / 2;
 scene.add(roomEdges);
-
-// sub-bass field (tools/acoustics.py): mean-square pressure at ear height, half-dB steps
-const SF = AC.sub_field;
-const heatTex = new THREE.DataTexture(new Uint8Array(SF.grid.nx * SF.grid.nz * 4), SF.grid.nx, SF.grid.nz);
-heatTex.magFilter = THREE.LinearFilter; heatTex.colorSpace = THREE.SRGBColorSpace;
-const heat = new THREE.Mesh(new THREE.PlaneGeometry(SF.grid.nx * SF.grid.step_m, SF.grid.nz * SF.grid.step_m),
-  new THREE.MeshBasicMaterial({ map: heatTex, transparent: true, opacity: 0.9, depthWrite: false }));
-heat.rotation.x = -Math.PI / 2; heat.position.y = 0.008; heat.visible = false;
-scene.add(heat);
-const HEAT_LO = -18, HEAT_HI = 12;
-const RAMP = [[15, 15, 15], [70, 28, 20], [190, 80, 40], [235, 160, 90], [245, 240, 225]];
-function rampAt(t) {
-  t = Math.min(1, Math.max(0, t)) * (RAMP.length - 1);
-  const i = Math.min(RAMP.length - 2, Math.floor(t)), f = t - i;
-  return RAMP[i].map((c, k) => Math.round(c + (RAMP[i + 1][k] - c) * f));
-}
-const heatState = { fi: SF.freqs_hz.indexOf(40), reversed: 'all' };
-function paintHeat() {
-  const src = SF.maps_half_db[heatState.reversed][heatState.fi];
-  const { nx, nz } = SF.grid, d = heatTex.image.data;
-  for (let r = 0; r < nz; r++) for (let c = 0; c < nx; c++) {
-    const [R, G, B] = rampAt((src[r * nx + c] / 2 - HEAT_LO) / (HEAT_HI - HEAT_LO));
-    const o = ((nz - 1 - r) * nx + c) * 4;
-    d[o] = R; d[o + 1] = G; d[o + 2] = B; d[o + 3] = 255;
-  }
-  heatTex.needsUpdate = true;
-}
-paintHeat();
 
 const dimLabel = (t, pos) => { const s = textSprite(t, { size: 0.64, color: '#9a9a9a', weight: 400 }); s.position.set(...pos); scene.add(s); layers.labels.push(s); };
 dimLabel(`${fmt(W)} m · 59 ft`, [0, 0.05, L / 2 + 1.1]);
@@ -255,12 +225,12 @@ function resize() {
 }
 new ResizeObserver(resize).observe(canvas);
 
-const layerOn = { volumes: true, labels: true, unidentified: true, field: false };
-layers.field = [heat];
+const layerOn = { volumes: true, labels: true, unidentified: true };
+
 function applyLayers() {
   for (const [k, list] of Object.entries(layers)) for (const o of list) o.visible = true;
   for (const [k, on] of Object.entries(layerOn)) if (!on) for (const o of layers[k]) o.visible = false;
-  floor.visible = !layerOn.field;
+
   if (!selected) render();
 }
 document.getElementById('legend').innerHTML =
@@ -273,7 +243,7 @@ const ray = new THREE.Raycaster();
 let down = null, selected = null;
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
-  if (mode === 'night' || mode === 'field' || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  if (mode === 'night' || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
   const hit = ray.intersectObjects(pickables.filter(o => o.visible && (o.parent?.visible ?? true)), false)[0];
@@ -305,7 +275,7 @@ function pathTo(target) {
 function chainHtml(eqId) {
   const groups = S.nodes.filter(n => n.equipment === eqId);
   if (!groups.length) return '<p>Not in the block diagram.</p>';
-  return groups.map(gn => {
+  const routes = groups.map(gn => {
     const p = pathTo(gn.id);
     const segs = [];
     p.forEach((n, i) => {
@@ -313,8 +283,9 @@ function chainHtml(eqId) {
       if (band) segs.push(`<span class="band">${band} ${S.crossover.bands_hz[band].join('–')} Hz</span>`);
       segs.push(`<b>${esc(nodeById[n].label)}</b>`);
     });
-    return `<p class="chain">${segs.join(' → ')}${gn.note ? `<span class="note">${esc(gn.note)}</span>` : ''}</p>`;
-  }).join('');
+    return `<p class="chain">${segs.join(' → ')}</p>`;
+  });
+  return [...new Set(routes)].join('');
 }
 
 // ---------- inspector ----------
@@ -323,42 +294,19 @@ function overview() {
   const speakers = ['levan','ultima','waldorf','klipsch','small-sub','tweeter-array'];
   return `
   <h2>Speaker key</h2>
-  <p>Pick a cabinet in the drawing or select a type below to see its specification, placement and signal path.</p>
+  <p>Select a speaker on the plan or in the list.</p>
   ${speakers.map(type => {
     const e = eqById[type], i = M.instances.find(i => i.equipment === type);
     return `<button class="speaker" data-id="${i.id}"><b>${esc(e.glyph)}</b>${esc(e.name)}</button>`;
   }).join('')}
   <h3>Reading the model</h3>
-  <p>We scaled the positions in Fig. 4 to the dimensions in Fig. 7. Orange marks estimates. Dashed outlines show where cabinet dimensions are missing.</p>
+  <p>Orange marks show estimates. A dashed outline shows an unknown cabinet size.</p>
   <p>${refs([{source:'aes1980',loc:'fig4'},{source:'aes1980',loc:'fig7'}])}</p>
-  <p><a href="#polarity">Compare the sub-bass layouts ↓</a></p>
+  <p><a href="#feeds">Approximate signal paths ↑</a></p>
 
   <h3>Drawing layers</h3>
   <div class="seg">${[['volumes','Volumes'],['labels','Labels'],['unidentified','Unknowns']].map(([key,name]) =>
     `<button data-layer="${key}" aria-pressed="${layerOn[key]}">${name}</button>`).join('')}</div>`;
-}
-
-function acousticsHtml() {
-  const t = AC.t60_prediction, lt = AC.layout_test, f = SF.freqs_hz[heatState.fi];
-  const row = (lab, arr) => `<tr><th>${lab}</th>${arr.map(v => `<td class="num">${v == null ? '—' : v}</td>`).join('')}</tr>`;
-  const fieldCtl = layerOn.field ? `
-    <p><label>Frequency <span class="num" id="fval">${f} Hz</span><br>
-    <input id="freq" type="range" min="0" max="${SF.freqs_hz.length - 1}" value="${heatState.fi}" style="inline-size:100%"></label></p>
-    <p><label>Reversed horn <select id="rev">${['all', ...SF.sources].map(k =>
-      `<option value="${k}"${k === heatState.reversed ? ' selected' : ''}>${k === 'all' ? 'None' : k}</option>`).join('')}</select></label></p>
-    <p class="ref"><span class="num">${HEAT_LO} dB</span> <span class="sw" style="inline-size:120px;block-size:8px;vertical-align:middle;background:linear-gradient(90deg,${RAMP.map(c => `rgb(${c})`).join(',')})"></span> <span class="num">+${HEAT_HI} dB</span></p>` : '';
-  return `
-  <h2>Sub-bass field</h2>
-  ${fieldCtl}
-  <p>Predicted relative level at ear height, 1.6 m above the floor. The model uses the empty room’s measured decay. Above 72 Hz the map is indicative only.</p>
-  <h3>Reverb after treatment, predicted</h3>
-  <table><tr><th>Hz</th>${t.bands_hz.map(b => `<td class="num">${b >= 1000 ? b / 1000 + 'k' : b}</td>`).join('')}</tr>
-  ${row('Empty, measured', t.measured_empty_s)}${row('Treated, on wall', t.mountings.A.t60_s)}${row('Treated, hung', t.mountings.E405.t60_s)}</table>
-  <p>${badge('inferred')}1 in fibreglass sized to bring 1 kHz to the 1 s target leaves 125 Hz at 1.7–2.5 s. The paper found T60 still too high at 63 and 125 Hz after the first installation. <a class="ref" href="${esc(AC.absorber_source.url)}" target="_blank" rel="noopener">Owens Corning 703 data</a></p>
-  <h3>Polarity test, ${lt.band_hz[0]}–${lt.band_hz[1]} Hz</h3>
-  <table><tr><th>Levan layout</th><td>Empty</td><td>Treated</td></tr>
-  ${lt.layouts.map(r => `<tr><th>${esc(r.label)}</th><td class="num">${r['empty_2.5s'] > 0 ? '+' : ''}${r['empty_2.5s']} dB</td><td class="num">${r.treated_1s > 0 ? '+' : ''}${r.treated_1s} dB</td></tr>`).join('')}</table>
-  <p>Modelled change in mean level with one horn reversed. Only the close pairs approach a 3 dB loss. The installed layout remains unconfirmed.</p>`;
 }
 
 function instancePanel(id) {
@@ -372,30 +320,30 @@ function instancePanel(id) {
   const [x, y, z] = i.position, [w, h, d] = i.size;
   const fig4 = [{ source: 'aes1980', loc: 'fig4' }];
   const rows = [
-    paramRow('plan_position', { value: `x ${fmt(x)} m, z ${fmt(z)} m`, state: i.states.position, refs: fig4, note: 'Fig. 4 mark scaled to the Fig. 7 room. The sketch is not to scale.' }),
-    paramRow('footprint', { value: `${fmt(w)} × ${fmt(d)} m`, state: i.states.footprint, refs: fig4, note: i.equipment === 'tweeter-array' ? 'Plate size not given.' : 'Size of the glyph on the sketch.' }),
+    paramRow('plan_position', { value: `x ${fmt(x)} m, z ${fmt(z)} m`, state: i.states.position, refs: fig4, note: 'We used the mark in Figure 4 and the room dimensions in Figure 7.' }),
+    paramRow('footprint', { value: `${fmt(w)} × ${fmt(d)} m`, state: i.states.footprint, refs: fig4, note: i.equipment === 'tweeter-array' ? 'The paper gives no plate size.' : 'Size of the mark on the plan.' }),
     i.states.elevation ? paramRow('hang_height', { value: `${fmt(y)} m (9 ft)`, state: i.states.elevation, refs: [{ source: 'aes1980', loc: 'p2' }] }) : '',
     i.equipment !== 'tweeter-array' ? paramRow('height', { value: i.states.height === 'unknown' ? null : `${fmt(h)} m`, state: i.states.height, si: i.states.height === 'unknown' ? { value: h, unit: 'm' } : undefined }) : '',
   ].join('');
-  const qs = M.questions.filter(q => (q.about || []).includes(i.equipment));
+  const details = Object.entries(e.params)
+    .filter(([key, param]) => param.state !== 'unknown' &&
+      ['drivers','driver','tweeters','sections','mouth_width','mouth_height','width','depth'].includes(key))
+    .map(([key, param]) => paramRow(key, {...param, note: null})).join('');
   return `<button class="back">← Speaker key</button>
   <h2>${esc(e.name)} <span class="ref">${esc(e.glyph)} · ${esc(i.id)}</span></h2>
-  <p class="lede">${esc(e.description)}</p>
-  ${i.note ? `<p>${esc(i.note)}</p>` : ''}
-  <h3>Placement</h3><table>${rows}</table>
-  <h3>Specification</h3><table>${Object.entries(e.params).map(([k, p]) => paramRow(k, p)).join('')}</table>
-  <h3>Signal path</h3>${chainHtml(i.equipment)}
-  ${qs.length ? `<h3>Open questions</h3><ul class="plain">${qs.map(q => `<li>${esc(q.text)}</li>`).join('')}</ul>` : ''}
+  <h3>Position on the plan</h3><table>${rows}</table>
+  ${details ? `<h3>Cabinet data</h3><table>${details}</table>` : ''}
+  <h3>Approximate signal path</h3>${chainHtml(i.equipment)}
   <h3>Sources</h3><p>${refs(e.refs)}</p>`;
 }
 
 function render() {
   if (mode === 'night') {
-    aside.innerHTML = `<h2>Night · Sound experiment</h2>
+    aside.innerHTML = `<h2>Night · Test loop</h2>
       <p>King Street · 120 BPM · 16 s loop</p>
       <div class="seg"><button id="play" aria-pressed="false">Play loop</button></div>
-      <p>The red lines trace the Levan horns. During playback, the bass and treble in the loop drive the brightness of the horns and overhead arrays.</p>
-      <p class="ref">Dry audio. The light intensity shows relative input energy, not measured sound pressure.</p>`;
+      <p>The red lines show the Levan horns. The lights change with the test loop.</p>
+      <p class="ref">The test loop has no room effects.</p>`;
     const button = aside.querySelector('#play');
     button.onclick = async () => {
       const playing = button.getAttribute('aria-pressed') === 'true';
@@ -410,7 +358,7 @@ function render() {
     };
     return;
   }
-  aside.innerHTML = mode === 'field' ? acousticsHtml() : selected ? instancePanel(selected) : overview();
+  aside.innerHTML = selected ? instancePanel(selected) : overview();
   aside.scrollTop = 0;
   aside.querySelectorAll('[data-id]').forEach(b => b.onclick = () => select(b.dataset.id));
   aside.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => {
@@ -420,11 +368,6 @@ function render() {
     aside.scrollTop = y;
   });
   aside.querySelector('.back')?.addEventListener('click', () => select(null));
-  aside.querySelector('#freq')?.addEventListener('input', e => {
-    heatState.fi = +e.target.value; paintHeat();
-    aside.querySelector('#fval').textContent = SF.freqs_hz[heatState.fi] + ' Hz';
-  });
-  aside.querySelector('#rev')?.addEventListener('change', e => { heatState.reversed = e.target.value; paintHeat(); });
 }
 render();
 
@@ -442,8 +385,7 @@ export function show(view) {
   orbit.enabled = camera === persp;
   pan.enabled = camera === ortho;
   document.querySelector('#legend').hidden = mode === 'night';
-  layerOn.field = mode === 'field';
-  if (layerOn.field || mode === 'night') select(null);
+  if (mode === 'night') select(null);
   applyLayers();
   resize();
   if (mode === 'night') night.enter();

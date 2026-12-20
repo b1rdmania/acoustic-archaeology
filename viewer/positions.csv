@@ -1,0 +1,32 @@
+mark_id,symbol,type,estimated_x_m,estimated_z_m,source
+nw-L,L,Levan sub-bass horn,-8.09,-11.81,Fierstein and Long 1980 Fig. 4
+nw-U1,U,Ultima full-range speaker,-7.05,-11.61,Fierstein and Long 1980 Fig. 4
+nw-U2,U,Ultima full-range speaker,-7.73,-10.88,Fierstein and Long 1980 Fig. 4
+ne-L,L,Levan sub-bass horn,8.2,-11.67,Fierstein and Long 1980 Fig. 4
+ne-U1,U,Ultima full-range speaker,7.08,-11.52,Fierstein and Long 1980 Fig. 4
+ne-U2,U,Ultima full-range speaker,7.71,-10.79,Fierstein and Long 1980 Fig. 4
+sw-L,L,Levan sub-bass horn,-7.92,8.46,Fierstein and Long 1980 Fig. 4
+sw-U,U,Ultima full-range speaker,-7.46,7.79,Fierstein and Long 1980 Fig. 4
+se-L,L,Levan sub-bass horn,7.73,8.75,Fierstein and Long 1980 Fig. 4
+se-U,U,Ultima full-range speaker,7.24,8.02,Fierstein and Long 1980 Fig. 4
+w-W1,W,Waldorf bass speaker,-7.95,-2.42,Fierstein and Long 1980 Fig. 4
+w-K,K,Pseudo-Klipsch corner horn,-7.62,-1.6,Fierstein and Long 1980 Fig. 4
+w-W2,W,Waldorf bass speaker,-8.12,-0.87,Fierstein and Long 1980 Fig. 4
+w-c1,?,Unlabelled cabinet cell,-7.19,-3.0,Fierstein and Long 1980 Fig. 4
+w-c2,?,Unlabelled cabinet cell,-7.29,-0.09,Fierstein and Long 1980 Fig. 4
+w-SB1,SB,Small sub-bass horn,-6.58,-3.65,Fierstein and Long 1980 Fig. 4
+w-SB2,SB,Small sub-bass horn,-5.76,-4.4,Fierstein and Long 1980 Fig. 4
+e-W1,W,Waldorf bass speaker,8.06,-2.1,Fierstein and Long 1980 Fig. 4
+e-K,K,Pseudo-Klipsch corner horn,7.68,-1.55,Fierstein and Long 1980 Fig. 4
+e-W2,W,Waldorf bass speaker,8.12,-0.82,Fierstein and Long 1980 Fig. 4
+e-c1,?,Unlabelled cabinet cell,7.43,-3.0,Fierstein and Long 1980 Fig. 4
+e-c2,?,Unlabelled cabinet cell,7.43,-0.15,Fierstein and Long 1980 Fig. 4
+e-SB,SB,Small sub-bass horn,5.49,-1.6,Fierstein and Long 1980 Fig. 4
+x-w,X,Crossed square,-2.53,-1.69,Fierstein and Long 1980 Fig. 4
+x-e,X,Crossed square,6.2,-1.6,Fierstein and Long 1980 Fig. 4
+T1,T,JBL tweeter array,-0.01,-9.62,Fierstein and Long 1980 Fig. 4
+T2,T,JBL tweeter array,-4.48,-5.77,Fierstein and Long 1980 Fig. 4
+T3,T,JBL tweeter array,4.56,-5.63,Fierstein and Long 1980 Fig. 4
+T4,T,JBL tweeter array,-4.48,0.7,Fierstein and Long 1980 Fig. 4
+T5,T,JBL tweeter array,4.53,0.76,Fierstein and Long 1980 Fig. 4
+T6,T,JBL tweeter array,-0.04,4.61,Fierstein and Long 1980 Fig. 4

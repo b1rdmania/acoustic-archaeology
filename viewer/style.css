@@ -133,14 +133,12 @@ dl>div { display:grid; grid-template-columns: minmax(92px,26%) 1fr; padding-bloc
 dt { color:var(--muted); }
 dd { color:var(--soft); }
 caption { text-align:start; margin-block-end:5px; }
-.bands :is(th,td) { inline-size:auto; padding-inline-end:3px; font-size:12px; }
 .bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-block:14px; }
 .bar h2 { margin-inline-end:auto; }
 main { block-size:clamp(500px,72svh,790px); border:1px solid var(--rule); }
 #stage,aside { min-inline-size:0; }
 #c { position:absolute; inset:0; }
 aside { overflow-wrap:anywhere; }
-aside table:has(td:nth-child(9)) :is(th,td) { inline-size:auto; padding-inline-end:3px; font-size:11px; }
 .speaker { display:flex; inline-size:100%; font:inherit; text-align:start; border:0; border-block-end:1px solid var(--rule); background:transparent; color:var(--ink); padding-block:8px; cursor:pointer; }
 .speaker b { inline-size:3em; color:var(--inferred); }
 .legend[hidden] { display:none; }
@@ -175,7 +173,6 @@ footer { padding-block-end:50px; }
   .study figure { justify-self:center; }
   .study img { max-inline-size:100%; }
   .study table { font-variant-numeric:tabular-nums; }
-  .study .bands :is(th,td) { padding-inline-end:2px; }
   .study dd,footer dd { min-inline-size:0; overflow-wrap:anywhere; }
   .bibliography a { display:inline-block; padding-block:6px; }
   aside { border-inline-start:0; border-block-start:1px solid var(--rule); max-block-size:42svh; }
@@ -198,3 +195,5 @@ footer { padding-block-end:50px; }
   .contents a { font-size:12px; }
   .seg button { padding-inline:5px; }
 }
+
+.model-note { color:var(--soft); padding-block:14px; border-block-end:1px solid var(--rule); }
