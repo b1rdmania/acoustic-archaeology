@@ -521,6 +521,7 @@ function render() {
 render();
 
 night = makeNight(renderer, canvas, M);
+setView("plan");
 resize();
 let last = performance.now();
 renderer.setAnimationLoop(now => {
