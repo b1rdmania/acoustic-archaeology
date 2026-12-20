@@ -57,7 +57,7 @@ new IntersectionObserver(([entry]) => {
   else viewer?.stop();
 }).observe(stage);
 try {
-  viewer = await import('./app.js?v=5');
+  viewer = await import('./app.js?v=7');
   if (visible && !paper.hidden) viewer.show(view);
 } catch (error) {
   console.error(error);

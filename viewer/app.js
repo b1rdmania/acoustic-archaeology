@@ -41,7 +41,6 @@ const paramRow = (k, p) => `<tr><th>${esc(label(k))}</th><td>${badge(p.state)}${
 
 // ---------- scene ----------
 const canvas = document.getElementById('c');
-const stageEl = document.getElementById('stage');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x0f0f0f);
@@ -237,7 +236,7 @@ for (const inst of M.instances) {
 
 // ---------- view + layers ----------
 function fitOrtho() {
-  const { clientWidth: cw, clientHeight: ch } = stageEl;
+  const { clientWidth: cw, clientHeight: ch } = canvas;
   const aspect = cw / ch;
   const needW = W + 9, needH = L + 10;
   let hh = needH / 2;
@@ -246,7 +245,7 @@ function fitOrtho() {
   ortho.updateProjectionMatrix();
 }
 function resize() {
-  const { clientWidth: cw, clientHeight: ch } = stageEl;
+  const { clientWidth: cw, clientHeight: ch } = canvas;
   if (!cw || !ch) return;
   renderer.setSize(cw, ch, false);
   persp.aspect = cw / ch;
@@ -254,7 +253,7 @@ function resize() {
   fitOrtho();
   night?.resize(cw,ch);
 }
-new ResizeObserver(resize).observe(stageEl);
+new ResizeObserver(resize).observe(canvas);
 
 const layerOn = { volumes: true, labels: true, unidentified: true, field: false };
 layers.field = [heat];
