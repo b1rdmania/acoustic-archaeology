@@ -197,3 +197,24 @@ footer { padding-block-end:50px; }
 }
 
 .model-note { color:var(--soft); padding-block:14px; border-block-end:1px solid var(--rule); }
+
+#future-scope { border-block-start:1px solid var(--rule); }
+#future-scope > p { max-inline-size:78ch; color:var(--soft); margin-block-end:6px; }
+.venues { margin-block-start:20px; list-style:decimal-leading-zero; padding-inline-start:2.3em; }
+.venues li { display:list-item; border-block-start:1px solid var(--rule); padding-block:14px; }
+.venues li::marker { color:var(--muted); font-variant-numeric:tabular-nums; }
+.venues h3 { font-size:14px; }
+.venues h3 span { display:block; font-size:13px; font-weight:400; color:var(--muted); }
+.venues p { color:var(--soft); margin-block-start:6px; }
+.venues p + p { color:var(--muted); }
+#future-scope dl { border-block-start:1px solid var(--rule); }
+@media(min-width:861px) {
+  .venues li { display:grid; grid-template-columns:22% 1.35fr 1fr; gap:24px; position:relative; }
+  .venues { counter-reset:venue; }
+  .venues li::before {
+    counter-increment:venue; content:counter(venue,decimal-leading-zero);
+    position:absolute; inset-inline-start:-2.3em; inset-block-start:14px;
+    color:var(--muted); font-variant-numeric:tabular-nums;
+  }
+  .venues p { margin:0; }
+}
