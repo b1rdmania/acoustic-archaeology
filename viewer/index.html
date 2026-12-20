@@ -6,43 +6,52 @@
 <meta property="og:image" content="https://b1rdmania.github.io/acoustic-archaeology/poster.jpg">
 <title>Paradise Garage, 1980 — Acoustic Archaeology</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=4">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="stylesheet" href="style.css?v=5">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 <body>
 <header>
-  <div class="title">
-    <h1>Paradise Garage</h1>
-    <p>84 King Street, New York · Dance floor · AES paper, October 1980</p>
-  </div>
-  <nav aria-label="View" class="seg">
-    <a href="#perspective">Perspective</a>
-    <a href="#plan">Plan</a>
-    <a href="#research">Research</a>
+  <a class="brand" href="#paper">Acoustic Archaeology</a>
+  <nav aria-label="Publication" class="seg">
+    <a href="#paper" aria-current="page">Paper</a>
     <a href="#video">Video</a>
   </nav>
 </header>
-<main>
-  <div id="stage">
-    <canvas id="c" aria-label="Interactive model of the Paradise Garage dance floor"></canvas>
-    <ul class="legend" id="legend"></ul>
+<div id="paper">
+<article>
+<div class="intro">
+  <div>
+    <h1>Paradise Garage · Sound system and room acoustics</h1>
+    <p class="meta">84 King Street, New York · Main dance floor · 1980</p>
+    <p>We reconstructed the Paradise Garage dance floor from <a href="https://www.acoustilog.com/disco1.html">Alan Fierstein and Richard Long’s 1980 AES paper</a>. We transcribed the room dimensions and measured decay times, mapped 31 marks from the speaker plan and traced the crossover feeds to the cabinets.</p>
+    <p>We used the model to test the authors’ account of a reversed sub-bass horn. With one horn per corner, the predicted average level rose. A loss close to the one they described appeared only when we placed the horns in pairs.</p>
+    <p class="model-links"><a href="#perspective">Perspective</a> · <a href="#plan">Plan</a> · <a href="#field">Bass map</a> · <a href="#night">Night sound experiment</a></p>
   </div>
-  <aside id="inspector" aria-live="polite"></aside>
-</main>
-<article hidden>
-<section class="grid" id="layout">
-<div><div class="label">01 &nbsp; / &nbsp; The layout</div>
-<h2>Four corners, six overheads</h2>
-<p>Richard Long designed the system around the dance floor. Each corner had a Levan horn with two 18-inch, 500 W drivers firing into a folded path. The extension opened out to an eight-foot mouth.</p>
-<p>Halfway down each long wall, a pair of Waldorfs carried bass into the middle of the room. Above the dancers, six arrays hung about nine feet up. Each had four JBL tweeters facing out at right angles.</p>
-<p>The drawing gives us the arrangement. The scale comes from a printout of Fierstein’s reverb calculations, which puts the room at <strong>59 × 84.2 ft</strong> with a <strong>16.5 ft</strong> ceiling.</p>
-<p><a href="#plan">Explore the interactive speaker plan ↗</a></p>
+  <nav aria-label="Contents" class="contents">
+    <a href="#layout">01 &nbsp; Floor plan</a>
+    <a href="#feeds">02 &nbsp; Signal path</a>
+    <a href="#decay">03 &nbsp; Room treatment</a>
+    <a href="#model">04 &nbsp; Room model</a>
+    <a href="#polarity">05 &nbsp; Polarity test</a>
+    <a href="#sources">06 &nbsp; Sources and data</a>
+  </nav>
 </div>
-<figure><img src="https://www.acoustilog.com/disco5a.gif" alt="Plan with an L at each corner, W pairs on the long walls and six T marks across the floor"><figcaption>Fig. 4 · Fierstein &amp; Long, 1980. The proposed layout. The stage is at the bottom.</figcaption></figure>
+<section class="study" id="layout">
+<div><div class="label">01 &nbsp; / &nbsp; The layout</div>
+<h3>Loudspeaker positions</h3>
+<table><tr><th>Floor</th><td>59 × 84.2 ft</td><td>4,968 sq ft</td></tr>
+<tr><th>Ceiling</th><td>16.5 ft</td><td>5.03 m</td></tr>
+<tr><th>Volume</th><td>81,969 cu ft</td><td>2,321 m³</td></tr></table>
+<p>The plan shows a Levan horn in each corner. Each had two 18-inch, 500 W drivers firing into a folded path. The extension opened out to an eight-foot mouth.</p>
+<p>Halfway down each long wall, a pair of Waldorfs carried bass into the middle of the room. Above the dancers, six arrays hung about nine feet up. Each had four JBL tweeters facing out at right angles.</p>
+<p>We scaled the two axes of Fig. 4 separately using the dimensions printed in Fig. 7. Fig. 4 shows a proposed layout. The text describes four Ultimas, while the plan has six U marks. We retained all six marks and linked each position to its source figure. Where the paper gives no cabinet depth or height, the model uses a dashed outline.</p>
+<p><a href="#plan">Plan view of the reconstruction ↓</a></p>
+</div>
+<figure><a href="https://www.acoustilog.com/disco5a.gif" target="_blank" rel="noopener"><img loading="lazy" width="700" height="1075" src="https://www.acoustilog.com/disco5a.gif" alt="Plan with an L at each corner, W pairs on the long walls and six T marks across the floor"></a><figcaption>Fig. 4 · Fierstein &amp; Long, 1980. The proposed layout. The stage is at the bottom.</figcaption></figure>
 </section>
-<section class="grid">
-<figure><img src="https://www.acoustilog.com/disco4a.jpg" alt="Original photos of the Waldorf, the Ultima stacked above a Levan and a suspended JBL array"><figcaption>Figs. 1–3 · The photograph at upper right puts the Ultima on top of the Levan. The plan draws them side by side.</figcaption></figure>
+<section class="study" id="feeds">
+<figure><a href="https://www.acoustilog.com/disco4a.jpg" target="_blank" rel="noopener"><img loading="lazy" width="700" height="959" src="https://www.acoustilog.com/disco4a.jpg" alt="Original photos of the Waldorf, the Ultima stacked above a Levan and a suspended JBL array"></a><figcaption>Figs. 1–3 · The photograph at upper right puts the Ultima on top of the Levan. The plan draws them side by side.</figcaption></figure>
 <div><div class="label">02 &nbsp; / &nbsp; Signal path</div>
-<h2>Where the bands overlap</h2>
+<h3>Crossover and amplifier feeds</h3>
 <p>From the Bozak mixer, the house signal ran through EQ to a custom four-way crossover. Larry Levan could adjust the bottom and top bands by as much as 16 dB from the booth.</p>
 <dl>
 <div><dt>20–100 Hz</dt><dd>Sub-bass horns. A dbx Boom Box could synthesise content at 25–50 Hz.</dd></div>
@@ -50,60 +59,68 @@
 <div><dt>800 Hz–20 kHz</dt><dd>Mid and high horns. On the Waldorf, a slatted lens spread the highs across the floor.</dd></div>
 <div><dt>7–20 kHz</dt><dd>Overhead tweeters, overlapping the horns below them.</dd></div>
 </dl>
-<p>The crossover used 18 dB/octave Butterworth filters. Those ranges describe the electrical feeds. The paper leaves the acoustic sum at ear height open.</p></div>
+<p>The crossover used 18 dB/octave Butterworth filters. Those ranges describe the electrical feeds. The authors did not report the combined response at ear height.</p></div>
 </section>
-<section class="grid">
+<section class="study" id="decay">
 <div><div class="label">03 &nbsp; / &nbsp; Room treatment</div>
-<h2>Getting down to one second</h2>
+<h3>Reverberation time</h3>
+<table class="bands"><caption>Empty room · 1 December 1977 · Fig. 7</caption><tr><th>Hz</th><td>63</td><td>125</td><td>250</td><td>500</td><td>1k</td><td>2k</td><td>4k</td><td>8k</td></tr>
+<tr><th>T60 (s)</th><td>2.5</td><td>2.5</td><td>3.0</td><td>3.2</td><td>3.4</td><td>3.0</td><td>2.2</td><td>1.4</td></tr></table>
 <p>In December 1977, the empty room took 3.4 seconds to decay by 60 dB at 1 kHz. At 63 and 125 Hz it took 2.5 seconds. Fierstein wanted one second across the room’s working range.</p>
-<p>The crew lined the upper walls with an inch of fibreglass and hung V-shaped panels from the concrete ceiling. The next measurements showed bass still hanging around at 63 and 125 Hz. They increased the thickness in parts of the walls and used deeper absorption in the skylights.</p>
+<p>The crew lined the upper walls with an inch of fibreglass and hung V-shaped panels from the concrete ceiling. Decay times at 63 and 125 Hz still exceeded the target. They increased the thickness in parts of the walls and used deeper absorption in the skylights.</p>
 <p>By the third session the authors reported <strong>0.95–1.05 seconds from 250 Hz to 2 kHz</strong>. They didn’t publish a final figure for 63 Hz.</p></div>
-<figure><img src="https://www.acoustilog.com/disco4b.jpg" alt="The equipment rack, angled fibreglass ceiling panels and the DJ console"><figcaption>Figs. 5, 8 &amp; 9 · The rack, ceiling treatment and booth. More than a thousand hooks held the panels overhead.</figcaption></figure>
+<figure><a href="https://www.acoustilog.com/disco4b.jpg" target="_blank" rel="noopener"><img loading="lazy" width="700" height="895" src="https://www.acoustilog.com/disco4b.jpg" alt="The equipment rack, angled fibreglass ceiling panels and the DJ console"></a><figcaption>Figs. 5, 8 &amp; 9 · The rack, ceiling treatment and booth. More than a thousand hooks held the panels overhead.</figcaption></figure>
 </section>
-<section class="grid">
-<div><div class="label">04 &nbsp; / &nbsp; Polarity</div>
-<h2>Were the subs in pairs?</h2>
-<p>About two years after installation, an impulse test exposed the reversed horn. We took the four Levan positions from the plan, flipped one in a room model and averaged the energy across the floor.</p>
-<p>With a horn in each corner, the average went <em>up</em>. Reversing one changed which room modes the four excited together. Put two horns close together and they can cancel each other much more effectively.</p></div>
+<div class="bar" id="model">
+  <h2>04 &nbsp; Room model</h2>
+  <div class="seg" role="group" aria-label="Camera">
+    <button data-view="perspective" aria-pressed="true">Perspective</button>
+    <button data-view="plan" aria-pressed="false">Plan</button>
+    <button data-view="field" aria-pressed="false">Bass map</button>
+    <button data-view="night" aria-pressed="false">Night</button>
+  </div>
+  <div class="seg" role="group" aria-label="Zoom">
+    <button data-zoom="out" aria-label="Zoom out">−</button>
+    <button data-zoom="reset">Reset</button>
+    <button data-zoom="in" aria-label="Zoom in">+</button>
+  </div>
+</div>
+<main aria-label="Interactive floor model">
+  <div id="stage">
+    <canvas id="c" aria-label="Drag to rotate the room. Select a speaker to inspect it."></canvas>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <aside id="inspector" aria-live="polite"></aside>
+</main>
+<section class="study" id="polarity">
+<div><div class="label">05 &nbsp; / &nbsp; Polarity</div>
+<h3>Effect of reversing one horn</h3>
+<p>About two years after installation, an impulse test exposed the reversed horn. The authors estimated that four horns then gave the output of two. We tested three layouts, reversing one of four equal sources in each.</p>
+<p>We sampled pressure at 1.6 m above the floor on a 0.5 m grid. For each of nine frequencies from 25 to 63 Hz we compared the spatial mean of squared pressure before and after reversal. We averaged the ratios and converted the result to decibels.</p></div>
 <div><strong>Change in mean level, 25–63 Hz</strong>
 <dl>
 <div><dt>+1.3 dB</dt><dd>One horn in each corner, as drawn</dd></div>
 <div><dt>−1.8 dB</dt><dd>Two horns in each of the far corners</dd></div>
-<div><dt>−2.8 dB</dt><dd>Two close pairs, 1.3 m apart within each pair</dd></div>
+<div><dt>−2.8 dB</dt><dd>One pair at each end of the same long wall, 1.3 m within each pair</dd></div>
 </dl>
-<p>These are predictions for a rectangular room with a one-second decay and four equal sources. The result for the close pairs matches the roughly 3 dB loss you’d expect from halving the power. A dated photo of the corners at the time of the test could settle it.</p></div>
+<p>These are predictions for a rectangular room with a one-second decay and four equal sources. The close pairs give nearly the 3 dB loss you’d expect from halving the power. We have no dated photograph that confirms this arrangement.</p><p><a href="#field">Inspect the predicted bass field ↑</a></p></div>
 </section>
-<footer><span>Photographs, plan and measurements · A. Fierstein &amp; R. Long, AES preprint 1694, October 1980</span><a href="https://www.acoustilog.com/disco1.html" target="_blank" rel="noopener">Read the original paper ↗</a></footer>
+
 </article>
-<video hidden src="film.mp4" playsinline controls preload="none" poster="poster.jpg" aria-label="Paradise Garage, a 65-second reconstruction with on-screen descriptions"></video>
-<script type="module">
-const model = document.querySelector('main');
-const article = document.querySelector('article');
-const video = document.querySelector('video');
-const links = [...document.querySelectorAll('nav a')];
-let viewer;
-function navigate() {
-  const current = links.find(a => a.hash === location.hash) || links[0];
-  for (const a of links) {
-    if (a === current) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  }
-  const view = current.hash.slice(1);
-  video.hidden = view !== 'video';
-  if (video.hidden) video.pause();
-  article.hidden = view !== 'research';
-  model.hidden = !article.hidden || !video.hidden;
-  if (!model.hidden) {
-    viewer ??= import('./app.js?v=4');
-    viewer.then(app => app.show(view)).catch(error => {
-      console.error(error);
-      model.innerHTML = '<p class="error">The 3D model could not load. <a href="#research">View the original plan and photographs</a></p>';
-    });
-  } else if (viewer) viewer.then(app => app.stop(), () => {});
-  window.scrollTo(0,0);
-}
-addEventListener('hashchange', navigate);
-navigate();
-</script>
-</body>
-</html>
+<footer id="sources">
+  <div class="bar"><h2>06 &nbsp; Sources and data</h2><a href="#paper">Back to paper ↑</a></div>
+  <dl class="bibliography">
+    <div><dt>Engineering paper</dt><dd><a href="https://www.acoustilog.com/disco1.html">A. Fierstein &amp; R. Long, State-of-the-Art Discotheque Sound Systems ↗</a><br>67th AES Convention, October 1980 · Preprint 1694. Figs. 1–4 show the cabinets and floor plan. Figs. 6–8 document room measurements and treatment.</dd></div>
+    <div><dt>System design</dt><dd><a href="https://www.acoustilog.com/mobile/garage.html">Acoustilog · The Paradise Garage ↗</a></dd></div>
+    <div><dt>Club history</dt><dd><a href="https://www.nyclgbtsites.org/site/paradise-garage/">NYC LGBT Historic Sites Project · Paradise Garage ↗</a></dd></div>
+    <div><dt>Archive</dt><dd><a href="https://sites.google.com/view/nycdisco/paradise-garage-collection">NYU NYC Disco Archive · Paradise Garage Collection ↗</a></dd></div>
+    <div><dt>Reconstruction</dt><dd><a href="https://github.com/b1rdmania/acoustic-archaeology">Model data, acoustic calculations and research notes on GitHub ↗</a></dd></div>
+    <div><dt>Data files</dt><dd><a href="model.json">Room and equipment (JSON)</a> · <a href="acoustics.json">Acoustic results (JSON)</a></dd></div>
+  </dl>
+</footer>
+</div>
+<section id="video" hidden>
+  <video src="film.mp4" playsinline controls preload="none" poster="poster.jpg" aria-label="Paradise Garage, a 65-second reconstruction with on-screen descriptions"></video>
+</section>
+<script type="module" src="page.js?v=6"></script>
+</body></html>

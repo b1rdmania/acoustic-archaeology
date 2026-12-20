@@ -115,20 +115,20 @@ export function makeNight(renderer, canvas, M) {
   const BPM = 120;
   return {
     camera, controls,
-    resize(w, h) { size = [w, h]; camera.aspect = w / h; camera.updateProjectionMatrix(); composer?.setSize(w, h); },
+    resize(w, h) { size = [w, h]; camera.aspect = w / h; camera.zoom = Math.min(1, .87 * camera.aspect); camera.updateProjectionMatrix(); composer?.setSize(w, h); },
     enter() {
       ensureComposer();
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
       controls.enabled = true; t0 = performance.now();
     },
     exit() { renderer.toneMapping = THREE.NoToneMapping; renderer.toneMappingExposure = 1; controls.enabled = false; },
-    render(now) {
+    render(now, energy) {
       const t = (now - t0) / 1000;
-      const u = Math.min(1, t / 4);
+      const u = Math.min(1, .25 + t / 1.5);
       for (const Lns of all) Lns.material.opacity = Math.min(1, Math.max(0, (u - Lns.userData.rank * 0.85) / 0.15));
       const beat = ((t * BPM) / 60) % 1;
-      const kick = Math.exp(-beat * 7);
-      const hat = Math.exp(-((beat + 0.5) % 1) * 12);
+      const kick = energy ? energy[0] ** 3 : Math.exp(-beat * 7);
+      const hat = energy ? energy[1] ** 2 : Math.exp(-((beat + 0.5) % 1) * 12);
       for (const Lns of levans) Lns.material.color.copy(Lns.userData.base).multiplyScalar(1 + 2.2 * kick * u);
       for (const Lns of tweeters) Lns.material.color.copy(Lns.userData.base).multiplyScalar(1 + 1.8 * hat * u);
       controls.update();

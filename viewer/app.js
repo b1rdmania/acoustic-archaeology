@@ -1,3 +1,5 @@
+import {makeNight} from './night.js?v=6';
+import * as loop from './loop.js';
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
 const M = await (await fetch('model.json', { cache: 'no-cache' })).json();
@@ -52,6 +54,10 @@ ortho.position.set(0, 60, 0);
 ortho.up.set(0, 0, -1);
 ortho.lookAt(0, 0, 0);
 
+// Leave ordinary wheel scrolling to the document.
+canvas.addEventListener('wheel', event => {
+  if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation();
+}, {capture: true});
 const orbit = new OrbitControls(persp, canvas);
 orbit.target.set(0, 1, 0);
 orbit.maxPolarAngle = Math.PI * 0.495;
@@ -61,6 +67,10 @@ pan.enableRotate = false;
 pan.screenSpacePanning = true;
 pan.enabled = false;
 let camera = persp;
+let mode = 'perspective';
+let night;
+orbit.saveState();
+pan.saveState();
 const layers = { volumes: [], labels: [], unidentified: [] };
 const line = (pts, color, opacity = 1) => {
   const g = new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p)));
@@ -242,6 +252,7 @@ function resize() {
   persp.aspect = cw / ch;
   persp.zoom = Math.min(1.06, persp.aspect * 0.92); persp.updateProjectionMatrix();
   fitOrtho();
+  night?.resize(cw,ch);
 }
 new ResizeObserver(resize).observe(stageEl);
 
@@ -263,7 +274,7 @@ const ray = new THREE.Raycaster();
 let down = null, selected = null;
 canvas.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
 canvas.addEventListener('pointerup', e => {
-  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  if (mode === 'night' || mode === 'field' || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
   const r = canvas.getBoundingClientRect();
   ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
   const hit = ray.intersectObjects(pickables.filter(o => o.visible && (o.parent?.visible ?? true)), false)[0];
@@ -312,22 +323,17 @@ const aside = document.getElementById('inspector');
 function overview() {
   const speakers = ['levan','ultima','waldorf','klipsch','small-sub','tweeter-array'];
   return `
-  <h2>Main dance floor</h2>
-  <p class="lede">Richard Long put a Levan sub-bass horn in each corner of the proposed layout. Waldorfs covered the long walls and six JBL arrays hung above the dancers.</p>
-  <p>We scaled the speaker positions in Fig. 4 to the room dimensions in Fig. 7. The drawing predates installation, so the final positions remain uncertain.</p>
-  <p>${refs([{source:'aes1980',loc:'fig4'},{source:'aes1980',loc:'fig7'}])}</p>
-  <h3>Room dimensions</h3>
-  <p class="num">59 × 84.2 ft · 16.5 ft ceiling<br>17.98 × 25.66 m · 5.03 m ceiling</p>
-  <h3>Speaker key</h3>
-  <p class="ref">Select a speaker here or in the room to inspect it.</p>
+  <h2>Speaker key</h2>
+  <p>Pick a cabinet in the drawing or select a type below to see its specification, placement and signal path.</p>
   ${speakers.map(type => {
     const e = eqById[type], i = M.instances.find(i => i.equipment === type);
     return `<button class="speaker" data-id="${i.id}"><b>${esc(e.glyph)}</b>${esc(e.name)}</button>`;
   }).join('')}
-  <h3>One horn wired backwards</h3>
-  <p>Long and Fierstein reported a loss of bass. In our model of the corner layout, reversing one horn raised the average level across the floor. Did the crew move the horns into pairs?</p>
-  <p><a href="#research">Read the research and see the photographs ↗</a></p>
-  ${acousticsHtml()}
+  <h3>Reading the model</h3>
+  <p>We scaled the positions in Fig. 4 to the dimensions in Fig. 7. Orange marks estimates. Dashed outlines show where cabinet dimensions are missing.</p>
+  <p>${refs([{source:'aes1980',loc:'fig4'},{source:'aes1980',loc:'fig7'}])}</p>
+  <p><a href="#polarity">Compare the sub-bass layouts ↓</a></p>
+
   <h3>Drawing layers</h3>
   <div class="seg">${[['volumes','Volumes'],['labels','Labels'],['unidentified','Unknowns']].map(([key,name]) =>
     `<button data-layer="${key}" aria-pressed="${layerOn[key]}">${name}</button>`).join('')}</div>`;
@@ -343,14 +349,13 @@ function acousticsHtml() {
       `<option value="${k}"${k === heatState.reversed ? ' selected' : ''}>${k === 'all' ? 'None' : k}</option>`).join('')}</select></label></p>
     <p class="ref"><span class="num">${HEAT_LO} dB</span> <span class="sw" style="inline-size:120px;block-size:8px;vertical-align:middle;background:linear-gradient(90deg,${RAMP.map(c => `rgb(${c})`).join(',')})"></span> <span class="num">+${HEAT_HI} dB</span></p>` : '';
   return `
+  <h2>Sub-bass field</h2>
+  ${fieldCtl}
+  <p>Predicted relative level at ear height, 1.6 m above the floor. The model uses the empty room’s measured decay. Above 72 Hz the map is indicative only.</p>
   <h3>Reverb after treatment, predicted</h3>
   <table><tr><th>Hz</th>${t.bands_hz.map(b => `<td class="num">${b >= 1000 ? b / 1000 + 'k' : b}</td>`).join('')}</tr>
   ${row('Empty, measured', t.measured_empty_s)}${row('Treated, on wall', t.mountings.A.t60_s)}${row('Treated, hung', t.mountings.E405.t60_s)}</table>
   <p>${badge('inferred')}1 in fibreglass sized to bring 1 kHz to the 1 s target leaves 125 Hz at 1.7–2.5 s. The paper found T60 still too high at 63 and 125 Hz after the first installation. <a class="ref" href="${esc(AC.absorber_source.url)}" target="_blank" rel="noopener">Owens Corning 703 data</a></p>
-  <h3>Sub-bass field</h3>
-  <p>${badge('inferred')}${esc(SF.condition)} ${esc(SF.method)}</p>
-  <div class="seg" style="inline-size:max-content"><button id="fieldBtn" aria-pressed="${layerOn.field}">Show on floor</button></div>
-  ${fieldCtl}
   <h3>Polarity test, ${lt.band_hz[0]}–${lt.band_hz[1]} Hz</h3>
   <table><tr><th>Levan layout</th><td>Empty</td><td>Treated</td></tr>
   ${lt.layouts.map(r => `<tr><th>${esc(r.label)}</th><td class="num">${r['empty_2.5s'] > 0 ? '+' : ''}${r['empty_2.5s']} dB</td><td class="num">${r.treated_1s > 0 ? '+' : ''}${r.treated_1s} dB</td></tr>`).join('')}</table>
@@ -361,7 +366,7 @@ function instancePanel(id) {
   const o = objects.get(id);
   if (o.feature) {
     const f = o.feature;
-    return `<button class="back">← Overview</button><h2>${esc(f.name)}</h2>
+    return `<button class="back">← Speaker key</button><h2>${esc(f.name)}</h2>
       <table>${paramRow('outline', { value: 'Digitised from Fig. 4', state: f.state, refs: f.refs, note: f.note })}${paramRow('height', f.height)}</table>`;
   }
   const i = o.inst, e = eqById[i.equipment];
@@ -374,7 +379,7 @@ function instancePanel(id) {
     i.equipment !== 'tweeter-array' ? paramRow('height', { value: i.states.height === 'unknown' ? null : `${fmt(h)} m`, state: i.states.height, si: i.states.height === 'unknown' ? { value: h, unit: 'm' } : undefined }) : '',
   ].join('');
   const qs = M.questions.filter(q => (q.about || []).includes(i.equipment));
-  return `<button class="back">← Overview</button>
+  return `<button class="back">← Speaker key</button>
   <h2>${esc(e.name)} <span class="ref">${esc(e.glyph)} · ${esc(i.id)}</span></h2>
   <p class="lede">${esc(e.description)}</p>
   ${i.note ? `<p>${esc(i.note)}</p>` : ''}
@@ -386,7 +391,27 @@ function instancePanel(id) {
 }
 
 function render() {
-  aside.innerHTML = selected ? instancePanel(selected) : overview();
+  if (mode === 'night') {
+    aside.innerHTML = `<h2>Night · Sound experiment</h2>
+      <p>King Street · 120 BPM · 16 s loop</p>
+      <div class="seg"><button id="play" aria-pressed="false">Play loop</button></div>
+      <p>The red lines trace the Levan horns. During playback, the bass and treble in the loop drive the brightness of the horns and overhead arrays.</p>
+      <p class="ref">Dry audio. The light intensity shows relative input energy, not measured sound pressure.</p>`;
+    const button = aside.querySelector('#play');
+    button.onclick = async () => {
+      const playing = button.getAttribute('aria-pressed') === 'true';
+      if (playing) loop.pause();
+      else {
+        try { await loop.play(); }
+        catch { button.textContent = 'Retry playback'; return; }
+        if (!button.isConnected || !running) { loop.pause(); return; }
+      }
+      button.textContent = playing ? 'Play loop' : 'Stop loop';
+      button.setAttribute('aria-pressed', String(!playing));
+    };
+    return;
+  }
+  aside.innerHTML = mode === 'field' ? acousticsHtml() : selected ? instancePanel(selected) : overview();
   aside.scrollTop = 0;
   aside.querySelectorAll('[data-id]').forEach(b => b.onclick = () => select(b.dataset.id));
   aside.querySelectorAll('[data-layer]').forEach(b => b.onclick = () => {
@@ -396,7 +421,6 @@ function render() {
     aside.scrollTop = y;
   });
   aside.querySelector('.back')?.addEventListener('click', () => select(null));
-  aside.querySelector('#fieldBtn')?.addEventListener('click', () => { const y = aside.scrollTop; layerOn.field = !layerOn.field; applyLayers(); aside.scrollTop = y; });
   aside.querySelector('#freq')?.addEventListener('input', e => {
     heatState.fi = +e.target.value; paintHeat();
     aside.querySelector('#fval').textContent = SF.freqs_hz[heatState.fi] + ' Hz';
@@ -405,17 +429,57 @@ function render() {
 }
 render();
 
+let running = false;
 export function show(view) {
-  camera = view === 'plan' ? ortho : persp;
+  if (running && mode === view) return;
+  stop();
+  mode = view;
+  running = true;
+  if (mode === 'night' && !night) {
+    night = makeNight(renderer, canvas, M);
+    night.controls.saveState();
+  }
+  camera = mode === 'night' ? night.camera : mode === 'perspective' ? persp : ortho;
   orbit.enabled = camera === persp;
   pan.enabled = camera === ortho;
+  document.querySelector('#legend').hidden = mode === 'night';
+  layerOn.field = mode === 'field';
+  if (layerOn.field || mode === 'night') select(null);
+  applyLayers();
   resize();
-  renderer.setAnimationLoop(() => {
+  if (mode === 'night') night.enter();
+  renderer.setAnimationLoop(now => {
+    if (mode === 'night') return night.render(now, loop.energy());
     (orbit.enabled ? orbit : pan).update();
     renderer.render(scene, camera);
   });
 }
 
+export function zoom(action) {
+  const controls = mode === 'night' ? night.controls : orbit.enabled ? orbit : pan;
+  if (action === 'reset') {
+    controls.reset();
+    resize();
+    return;
+  }
+  const factor = action === 'in' ? 1.25 : .8;
+  if (camera === ortho) {
+    camera.zoom = THREE.MathUtils.clamp(camera.zoom * factor, .35, 12);
+    camera.updateProjectionMatrix();
+  } else {
+    const offset = camera.position.clone().sub(controls.target);
+    offset.setLength(THREE.MathUtils.clamp(offset.length()/factor, 1, 120));
+    camera.position.copy(controls.target).add(offset);
+  }
+  controls.update();
+}
+
 export function stop() {
+  if (!running) return;
+  running = false;
+  if (mode === 'night') {
+    night.exit();
+    loop.pause();
+  }
   renderer.setAnimationLoop(null);
 }
