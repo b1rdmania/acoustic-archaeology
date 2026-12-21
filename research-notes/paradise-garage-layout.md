@@ -109,3 +109,11 @@ Copies in `sources/_private/garage-layout/photos/` (README lists credits).
   - Amps were "in the balcony area DJ booth" (AES); Curtis calls it the "control room above".
 - **Munuera (Thresholds 2020).** Text is readable on docslib. His figures are Bernstein photos plus three Acoustilog drawings: Fig. 11, Fierstein's drawing of Levan's mixing desk (1980); Fig. 12, system diagram; Fig. 13, speaker layout. He prints no floor plan, so this lead is closed for the plan. Fig. 11, the desk drawing, is new to us and worth asking Fierstein for.
 - **Video:** Boiler Room's "The Final Night in Paradise" (2017, 1 hour) uses Josell Ramos's footage of the closing weekend in 1987. The Tube (1983/84) also has Garage footage. Footage rights: Maestro documentary (Red Atmosphere).
+- **"The Final Night in Paradise" checked (stills every 20 s, frame sheets in private `video-frames/`).** It is a 3 × 3 CCTV-style split screen, so each tile is only about 160 px. It shows:
+  - the stage shows (Gwen Guthrie, Liz Torres, ESG);
+  - the crowd on the floor;
+  - lounges with Haring murals;
+  - the rooftop terrace (lit tent or pyramid structure and plants);
+  - the queue in the street.
+
+  It is no good for measuring. The full-frame source is Josell Ramos's tapes and the 22-min "Inside: Paradise Garage" (Boiler Room 4:3, with commentary by videographer Michael Sampson). Watch that next.
