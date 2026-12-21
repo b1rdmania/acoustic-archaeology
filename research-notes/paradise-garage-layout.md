@@ -1,0 +1,83 @@
+# Paradise Garage: layout of the club (research, 21 December 2026)
+
+Purpose: place the rooms, the booth, the entrance and the lights. Two dance rooms: the first floor (Grey Room, later Crystal Room) and the main floor (1978 on). Copies of all sources are in `sources/_private/garage-layout/` (git-ignored; mirrored to the private sources repo). Ralph Curtis's blog (tail-end-boomer.blogspot.com) was deleted; the copies came from the Wayback Machine.
+
+States: D = documented, C = corroborated (two or more independent sources), I = inferred, U = unknown.
+
+## Main dance floor (59 × 84.2 × 16.5 ft, AES 1980)
+
+| Item | Position | State | Sources |
+|---|---|---|---|
+| Stage | One short wall | C | AES Fig. 4; Washimi 1987; Curtis lighting plot |
+| DJ booth | Short wall opposite the stage, raised (balcony) | C | Washimi 1987 ("stage on one side, DJ booth on the opposite side"); AES ("balcony… overlooked the entire dance floor"); Curtis ("above the dancefloor like an observation tower") |
+| Booth access | Ladder | D | Danny Tenaglia, NPR 2011 |
+| Booth position along the wall; height | — | U | — |
+| Amp racks | "Control room above" the booth | D | Curtis |
+| Booth contents | Bose 901 monitors; lighting console about 3 × 5 ft, 15 boards | D | Curtis (photo `img_lighting.jpg`) |
+| Speaker stacks | 3 per long wall (corner, middle, corner), about 2.5 m high; tweeters hung from the ceiling | C | Washimi 1987; AES Fig. 4; Curtis plot shows corner stacks. Supports "built as designed" for q-designed-vs-built |
+| Exits | 4, one near each corner on the long walls, strip lights over the exit signs | D | Curtis plot |
+| Entrance from the foyer | "Wide low ceiling passageway", a dark tunnel; small doorway compared with the room | C | Curtis; Krivit |
+| Which wall the tunnel enters | — | U | — |
+| Floor | Sprung, on 3 in risers; walls on 2 in tracks | D | David DePino, Reverb 2020 |
+| Ceiling | Concrete; over 1,000 shot-in hooks for the V panels; skylights with thickened fibreglass | D | Curtis; AES |
+
+## Lighting plot, 1983–87 (Curtis, `img_full_rig.jpg`)
+
+Drawn from memory by Ralph Curtis (lighting crew 1983–87). Stage on the right-hand short wall.
+
+- 9 light rings: 8 in an oval and 1 in the centre. Each outer ring has a blue cross (follow-spot or pin-spot bars, U).
+- 32 Altman scoops at 16 ft, in a star pattern.
+- 12 super strobes around the centre ring; 20 egg strobes.
+- 12 gobo rotators on the centre ring.
+- 4 × 30 in mirror balls (Kevin Lewis says six: conflict kept).
+- 8 house lights; follow spots house left and right.
+- Speaker stacks drawn at the four corners; yellow cells at mid-sides (positions of the mid stacks, I).
+- Photo `img_image-8.png` shows the rig over the crowd with a mirror ball and scoops. It matches the plot.
+
+State: D for the 1983–87 rig. It is not the 1980 rig.
+
+## First dance floor (Grey Room, later Crystal Room)
+
+| Item | Value | State | Sources |
+|---|---|---|---|
+| Use | Dance floor for the construction parties, 1977–78; later the front lounge | C | AES; Cheren; DJ History |
+| Names | Grey Room → Crystal Room / glass lounge / front lounge | C | Krivit (Tidal); Owen (Vibe 1993); Wikipedia |
+| Walls | Glass blocks | D | Frank Owen, Vibe 1993 |
+| Position | Between the foyer and the main floor; it "would eventually become the entrance area" | C | DJ History; Owen ("took a right at the Crystal Room… into the main space") |
+| Main floor screened off | Plastic sheets during construction | D | Cheren (via Migliorino 2025) |
+| Area | 2,000 sq ft (AES) or about 900 sq ft (Cheren) | U (conflict) | — |
+| Capacity | 750 (CO 76327, 7 Jan 1976); 800–1,000 on the old system (AES) | C | Wikipedia (CO); AES |
+| System in this room | "The old system" before the RLA main floor | D | AES |
+
+## Route from the street
+
+1. Garage door on King St → small concrete entry or office (door host Noel). C
+2. Turn left up the long ramp. It runs the length of the building, painted black, with chaser lights at the base of the walls. C (Curtis; photo `agt_rampa2jq.jpg`)
+3. Ticket window at the top. C
+4. Doors into the foyer: coat check to the left, changing room or lockers to the right, lounge straight ahead with grey-carpeted boxes. C (JL in Time Out; Tenaglia; Washimi gives the entrance door on the right and a counter with punch bowls on the right)
+5. Main floor through the tunnel, to the left of the foyer entrance. C (Curtis)
+6. Behind the lounge: "ROOFTOP IS OPEN" neon → movie room (30 seats, Vice says 80) → back stairs → roof garden. Roof added 1984 (CO 85964); "half the size of the club" (DJ History). C
+7. Also present, positions unknown: back lounge, kitchen, offices, tech shop, star dressing room, backstage. U
+
+## Building
+
+84 King St, block 580 lot 52, old lot 100.83 × 201.42 ft. Two storeys, concrete, ran through to the next street. CO 9391 (1925, architect Victor Mayper). Demolished 2018. No published floor plan of the whole building found.
+
+## Leads to close the gaps
+
+1. DOB BIS certificates of occupancy CO 76327 (1976) and CO 85964 (1984). Need the US VPN (BIS returned 403 without it).
+2. Ivan Munuera, "HIV and AIDS Kin: The Discotecture of Paradise Garage", Thresholds 48 (2020), doi 10.1162/thld_a_00717. Layout from NYC Municipal Archives, DOB and interviews; 11 figures. Paywalled.
+3. Ralph Curtis (crew 1983–87). Drew the rig from memory; could sketch the room layout and the booth. Contact is Andy's to make.
+4. Mel Cheren, Keep On Dancin' (2000).
+5. Fales MSS.483 folder 4 (booth negatives); Bernstein 1979 photos; 1980s NYC tax photo.
+
+## Photos checked against the model (21 December)
+
+Copies in `sources/_private/garage-layout/photos/` (README lists credits).
+
+- Room size: 59 × 84.2 ft = 4,968 sq ft. Every secondary source says "5,000 sq ft dance floor". Agrees. Height 16.5 ft agrees with Curtis's scoops "at 16 ft".
+- Stacks: Washimi's 6 stacks at about 2.5 m match Fig. 4. The model's Levan (3.5 ft) plus Ultima (at least 73 in) gives about 2.9 m. Close for an eyewitness estimate.
+- Hung speakers: Bernstein's 1979 floor photo shows a four-sided speaker cluster hung under the mirror ball. Supports the hung tweeter arrays (AES: about 9 ft over the floor). C.
+- NEW: the same photo shows a square structural column standing on the dance floor. The two "crossed squares" on Fig. 4 (question in the venue file) are probably columns. I.
+- Booth: Bernstein's 1979 contact sheet shows the decks with racks labelled "Richard Long and Associates" beside them, so some amps sat in the booth itself in 1979. Tina Paul's 1986–87 booth photos show the same layout later.
+- Closing party, Sept 1987: the Haring-painted punch-bowl room was used as a second dance floor (Tina Paul).
