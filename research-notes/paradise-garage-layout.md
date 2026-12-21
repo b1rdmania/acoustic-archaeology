@@ -165,3 +165,19 @@ What the frames show:
   - a white handrail curving up on the right (a stair or ramp, I);
   - carpet; torchiere lamps; a fireplace, which is set dressing.
 - **First count:** the back wall shows at least 14 block rows above the floor, about 9 ft, and it runs out of the top of the frame, so the wall is taller. About 30 blocks (about 20 ft) are visible across, which is not the whole wall. The resolution is too low to confirm 30 × 30 ft; a sharper source is needed.
+
+## Radio Days production records (checked 21 December)
+
+- **Dates:** principal photography ran from 5 Nov 1985 to early May 1986 (AFI Catalog; Wikipedia). So the glass room went in during winter 1985–86 and was used by the club for about 18 months before it closed in Sept 1987.
+- **The 84 King St location is now C.** Besides movie-locations.com, the IMDb-derived location lists (Kinoafisha, CineTvLocations) give "Roger and Irene's townhouse — 84 King Street".
+- **Crew who would know what was built:**
+  - production designer Santo Loquasto; art director Speed Hopkins;
+  - set decorators Carol Joffe and Les Bloom; set designer Leslie Bloom;
+  - construction coordinator Ron Petagna; chief construction grip Arne Olsen;
+  - master scenic artist James Sorice;
+  - unit stills photographer Brian Hamill, so set stills exist.
+- **Best record:** Thierry de Navacelle, *Woody Allen on Location* (1987), a day-by-day diary of the Radio Days shoot with full set access. It is on the Internet Archive as a lending book (woodyallenonloca00nava, woodyallenonloca0000nava, woodyallenonloca00dena). Full-text search needs a logged-in loan, so it was not searched. Look for the King St days: what was built, and whether it stayed.
+- **Other holdings:**
+  - University of Delaware Special Collections lists a Radio Days (Orion 1987) item, probably press material.
+  - Orion's records went to MGM.
+  - The Library of Congress Stiga collection has Loquasto designs, but none for Radio Days.
