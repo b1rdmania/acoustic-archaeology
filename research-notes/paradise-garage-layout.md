@@ -81,3 +81,31 @@ Copies in `sources/_private/garage-layout/photos/` (README lists credits).
 - NEW: the same photo shows a square structural column standing on the dance floor. The two "crossed squares" on Fig. 4 (question in the venue file) are probably columns. I.
 - Booth: Bernstein's 1979 contact sheet shows the decks with racks labelled "Richard Long and Associates" beside them, so some amps sat in the booth itself in 1979. Tina Paul's 1986–87 booth photos show the same layout later.
 - Closing party, Sept 1987: the Haring-painted punch-bowl room was used as a second dance floor (Tina Paul).
+
+## More sources (21 December, second pass)
+
+- **NYC LGBT Historic Sites** media library (wp-json). Saved:
+  - 1981 colour dance-floor photo (photographer unknown);
+  - Paul McKee's 1986 colour ramp photo (queue on the ramp, logo at the top);
+  - Municipal Archives tax photos, c.1939 and 1980s;
+  - P. L. Sperr's 1927 street photo;
+  - flyers and the 1987 closing card.
+- **Tim Lawrence, Love Saves the Day (2003), pp. 343–346.** Extract saved.
+  - Chameleon had laid extra concrete and a parquet floor; Brody's crew broke it out.
+  - Walls went up in stages.
+  - The ground floor stayed a car park.
+  - After opening in January 1978 the main room still needed sound reinforcement, acoustic treatment and floor work. Parties moved back to the small room until "more speakers were built and the room got treated" (DePino). The work was finished by the "Tut, Tut, Tut" party, September 1978.
+  - The small room ran the Reade Street system.
+  - Ramp lit by "purple runway lights"; small doorway into the main room (Krivit).
+  - Decks: Thorens TD125 belt-drive. Mixer: Urei 1620 (Lawrence); the 1983 interview says Bozak (conflict, probably different years).
+- **Total floor area: C.** The AES text says the disco floor "contains approximately 20,000 square feet". The lot is 100.83 × 201.42 ft = 20,309 sq ft, so the whole second floor was the club. NYC LGBT's "10,000 sq ft" is wrong or means something else.
+- **Booth, from the people who worked it:**
+  - "Huge. Like another club in itself… right above the dancefloor" (Krivit, DJ History 1998).
+  - A door to the booth was staffed (DePino worked it from about 1979).
+  - Console front tilted by motor (AES).
+  - Lighting console about 3 × 5 ft beside the DJ, on a "lighting pedestal".
+  - Larry's master light board slid on a traveller track.
+  - A foot pedal for the sunlight; Larry controlled the confetti cannon.
+  - Amps were "in the balcony area DJ booth" (AES); Curtis calls it the "control room above".
+- **Munuera (Thresholds 2020).** Text is readable on docslib. His figures are Bernstein photos plus three Acoustilog drawings: Fig. 11, Fierstein's drawing of Levan's mixing desk (1980); Fig. 12, system diagram; Fig. 13, speaker layout. He prints no floor plan, so this lead is closed for the plan. Fig. 11, the desk drawing, is new to us and worth asking Fierstein for.
+- **Video:** Boiler Room's "The Final Night in Paradise" (2017, 1 hour) uses Josell Ramos's footage of the closing weekend in 1987. The Tube (1983/84) also has Garage footage. Footage rights: Maestro documentary (Red Atmosphere).
