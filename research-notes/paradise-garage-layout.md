@@ -158,3 +158,10 @@ What the frames show:
 - **Why it matters:** if the room is in *Radio Days*, there is professionally lit 35 mm colour footage of the Crystal Room set. It is the best chance of measuring that room. Next step: find the Roger and Irene townhouse scenes and pull frames.
 - **Confirmed by Andy (21 December):** the room appears in *Radio Days* about 6 minutes in, as one room with glass walls. This is the Crystal Room (the earlier Grey Room and first dance floor), not the DJ booth. The booth was a raised balcony over the main floor, full of decks, racks and the lighting console.
 - **Measuring idea:** glass blocks are a standard size (8 in nominal, 7¾ in actual). Counting blocks along a wall in a frame gives the wall's length and height directly, a check on Sampson's "30 by 30".
+- **Frames pulled (YouTube "Woody Allen's Radio Days Clip II", 0:50–1:18, only 528 × 296 px; private `video-frames/radio-days-1987/`).** What the room shows:
+  - glass-block walls lit from behind, brightest at floor level;
+  - at least one curved wall;
+  - a long bar faced in glass block, with stools;
+  - a white handrail curving up on the right (a stair or ramp, I);
+  - carpet; torchiere lamps; a fireplace, which is set dressing.
+- **First count:** the back wall shows at least 14 block rows above the floor, about 9 ft, and it runs out of the top of the frame, so the wall is taller. About 30 blocks (about 20 ft) are visible across, which is not the whole wall. The resolution is too low to confirm 30 × 30 ft; a sharper source is needed.
