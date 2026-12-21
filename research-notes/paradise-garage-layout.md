@@ -150,3 +150,9 @@ What the frames show:
 - **Empty floor (t545):** strip-wood floor with a rail along the wall.
 - **Mirror ball over the crowd (t775).**
 - **Roof:** tent and plants (t485).
+
+## Crystal Room: which film? (checked 21 December)
+
+- **Claim checked and rejected:** that Ridley Scott's *Someone to Watch Over Me* (1987) filmed at 84 King St. Its nightclub interiors were shot on the RMS Queen Mary in Long Beach, CA. Its New York locations were Bergdorf Goodman, Central Park, the Guggenheim and Upper East Side streets, and it filmed from 8 Dec 1986 to Mar 1987. No source puts it at King St. (IMDb locations; Wikipedia; BFI programme notes.)
+- **Woody Allen is right, but the film is *Radio Days* (1987).** Movie-locations.com: "Roger and Irene's chic chrome-and-glass townhouse was… the Paradise Garage, 84 King Street." With Sampson's account (a Woody Allen crew built the room as a set, "all lights behind it"), this is C for a Woody Allen production building the glass room. That *Radio Days* is the film rests on one location site plus Sampson naming Allen (I).
+- **Why it matters:** if the room is in *Radio Days*, there is professionally lit 35 mm colour footage of the Crystal Room set. It is the best chance of measuring that room. Next step: find the Roger and Irene townhouse scenes and pull frames.
