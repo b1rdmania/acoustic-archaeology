@@ -11,9 +11,12 @@ Handover for the listening model: `HANDOVER.md`. White paper: `docs/white-paper.
 ```sh
 python3 tools/build.py                      # validate data, write viewer/model.json
 uv run --with numpy python3 tools/acoustics.py   # acoustic checks, writes viewer/acoustics.json
-uv run --with numpy python3 -m unittest discover -s tests -v   # 35 tests (6 need numpy)
+uv run --with numpy python3 -m unittest discover -s tests -v   # 42 tests (6 need numpy)
+python3 tools/export.py --pdf               # drawings (DXF, SVG, PDF), acoustic model (OBJ), 1:100 print (STL)
 cd viewer && python3 -m http.server 8731    # open http://127.0.0.1:8731
 ```
+
+`python3 tools/export.py --check` fails if `exports/` is stale. See `exports/paradise-garage-1980/README.md`.
 
 `python3 tools/build.py --check` fails if the data is invalid or `model.json` is stale. `build.py` uses only the Python standard library; `acoustics.py` needs numpy. Three.js r186 is vendored in `viewer/vendor/` (same version as glow-robots).
 
@@ -27,6 +30,8 @@ cd viewer && python3 -m http.server 8731    # open http://127.0.0.1:8731
 | `data/venues/paradise-garage-1980.json` | Room, plan calibration, placed marks, acoustics, open questions. |
 | `data/signal/paradise-garage-1980.json` | Signal graph from the block diagram. |
 | `tools/build.py` | Validator and model builder. |
+| `tools/export.py` | Plan and section drawings (DXF R12, SVG, PDF), acoustic model (OBJ + per-band absorption), 1:100 print model (STL). Standard library only. |
+| `exports/` | Generated files from `tools/export.py`. Do not edit by hand. |
 | `tools/acoustics.py` | Treated-T60 prediction and modal sub-bass field, checked against the paper. Needs numpy. |
 | `tests/` | Provenance, units, room arithmetic, plan, signal graph, reproducibility. |
 | `viewer/` | Static Three.js viewer. |

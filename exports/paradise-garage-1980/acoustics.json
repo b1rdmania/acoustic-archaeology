@@ -1,0 +1,100 @@
+{
+ "generated_by": "tools/export.py",
+ "condition": "Empty room, before treatment",
+ "date": "1977-12-01",
+ "state": "documented",
+ "refs": [
+  {
+   "loc": "fig6",
+   "source": "aes1980"
+  },
+  {
+   "loc": "fig7",
+   "source": "aes1980"
+  }
+ ],
+ "room_box_m": [
+  17.9832,
+  5.0292,
+  25.6642
+ ],
+ "volume_ft3": 81968.7,
+ "surface_area_ft2": 14661.2,
+ "bands": [
+  {
+   "hz": 63,
+   "t60_s": 2.5,
+   "absorption_sabins_ft2": 1606.59,
+   "absorption_m2": 149.257,
+   "mean_alpha": 0.1096
+  },
+  {
+   "hz": 125,
+   "t60_s": 2.5,
+   "absorption_sabins_ft2": 1606.59,
+   "absorption_m2": 149.257,
+   "mean_alpha": 0.1096
+  },
+  {
+   "hz": 250,
+   "t60_s": 3.0,
+   "absorption_sabins_ft2": 1338.82,
+   "absorption_m2": 124.38,
+   "mean_alpha": 0.0913
+  },
+  {
+   "hz": 500,
+   "t60_s": 3.2,
+   "absorption_sabins_ft2": 1255.15,
+   "absorption_m2": 116.607,
+   "mean_alpha": 0.0856
+  },
+  {
+   "hz": 1000,
+   "t60_s": 3.4,
+   "absorption_sabins_ft2": 1181.31,
+   "absorption_m2": 109.747,
+   "mean_alpha": 0.0806
+  },
+  {
+   "hz": 2000,
+   "t60_s": 3.0,
+   "absorption_sabins_ft2": 1338.82,
+   "absorption_m2": 124.38,
+   "mean_alpha": 0.0913
+  },
+  {
+   "hz": 4000,
+   "t60_s": 2.2,
+   "absorption_sabins_ft2": 1825.67,
+   "absorption_m2": 169.61,
+   "mean_alpha": 0.1245
+  },
+  {
+   "hz": 8000,
+   "t60_s": 1.4,
+   "absorption_sabins_ft2": 2868.9,
+   "absorption_m2": 266.53,
+   "mean_alpha": 0.1957
+  }
+ ],
+ "how_to_use": "Assign mean_alpha per band to every room_* group in room.obj. It reproduces the measured empty-room T60 by Sabine's formula (0.049 V / A, imperial). It is a room average, not a per-surface value: the paper gives no surface breakdown.",
+ "treatment": {
+  "total_added_sabins_ft2": 3000,
+  "state": "documented",
+  "positions": "unknown",
+  "refs": [
+   {
+    "loc": "p3",
+    "source": "aes1980"
+   },
+   {
+    "loc": "fig8",
+    "source": "aes1980"
+   }
+  ],
+  "note": "About 3,000 sabins of broadband absorption were added for a 1 s target T60. Panel positions are not given, so the model carries no treatment geometry."
+ },
+ "t60_target_s": 1,
+ "objects": "src_* groups are the placed cabinets (positions inferred from Fig. 4). stage_placeholder uses a 0.9 m placeholder height (unknown)."
+}

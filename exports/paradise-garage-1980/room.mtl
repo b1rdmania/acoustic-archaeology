@@ -1,0 +1,30 @@
+# Display colours by evidence state. Acoustic data: acoustics.json.
+newmtl crossed-square_unknown
+Kd 0.5412 0.5412 0.5412
+
+newmtl klipsch_unknown
+Kd 0.5412 0.5412 0.5412
+
+newmtl levan_inferred
+Kd 0.7843 0.3922 0.1176
+
+newmtl room_surface
+Kd 0.1020 0.1020 0.1020
+
+newmtl small-sub_unknown
+Kd 0.5412 0.5412 0.5412
+
+newmtl stage_unknown_height
+Kd 0.5412 0.5412 0.5412
+
+newmtl tweeter-array_unknown
+Kd 0.5412 0.5412 0.5412
+
+newmtl ultima_inferred
+Kd 0.7843 0.3922 0.1176
+
+newmtl unlabelled-cell_unknown
+Kd 0.5412 0.5412 0.5412
+
+newmtl waldorf_unknown
+Kd 0.5412 0.5412 0.5412
