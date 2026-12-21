@@ -117,3 +117,36 @@ Copies in `sources/_private/garage-layout/photos/` (README lists credits).
   - the queue in the street.
 
   It is no good for measuring. The full-frame source is Josell Ramos's tapes and the 22-min "Inside: Paradise Garage" (Boiler Room 4:3, with commentary by videographer Michael Sampson). Watch that next.
+
+## "Inside: Paradise Garage" (Boiler Room 4:3, 21 min, vimeo 297712721), watched 21 December
+
+The footage is Michael Sampson's, shot in August and September 1987. He was a light technician at the Garage in the early 1980s. The film has his commentary; a Whisper transcript and key frames are in the private `video-frames/inside-paradise-garage/`.
+
+What Sampson says:
+- **Crystal Room: "maybe 1,000 square feet… maybe 30 by 30."**
+  - A Woody Allen film crew built it as a set, he thinks for Hannah and Her Sisters; he isn't sure, and says it may have been cut from the film.
+  - It had glass with lights behind it. "A lot of people hated it because it was so cold."
+  - Before that it was black indoor-outdoor carpet with banquettes, a quiet room.
+  - His size fits Cheren's about 900 sq ft for the Grey Room, not the AES 2,000 sq ft. So the first dance floor is probably about 30 × 30 ft (I). The AES 2,000 sq ft "lounge" may be a different, larger room.
+- **Dance floor: "sitting on six inches of sand… built on a frame. The sand was laid, and then the boards were put on top."** This conflicts with DePino (3 in risers, springs, 2 × 4s in a pattern). Keep both. The film shows a floor of narrow wood strips (frame t545).
+- **Level: "110 decibels every night… for at least four hours."** Fibreglass treatment and 1,000 bodies absorbed it.
+- **Building: cracks "in the upper, around the roof"**, which Sampson puts down to the bass.
+- **Tuning: Larry had crew unscrew speakers and move them "six inches" for phasing.** This matches JL in Time Out.
+- **Mirror balls: four**, "the very largest in New York". This agrees with Curtis's plot (4), not Kevin Lewis (6).
+- **Booth.**
+  - The lighting sub-master hung on a pulley track running "from one side of the booth to the other", so the booth was wide.
+  - Larry had a lit record carousel he designed.
+  - Monitors were used, not headphones.
+- **Entry sequence:**
+  1. Members' ID at the street door (Noel).
+  2. Pay at the top of the ramp and get a ticket.
+  3. Hand the ticket to the doorman upstairs.
+- **Roof terrace:** tent-shaped roofs with Bose 901s inside, a fountain and plants. The speakers were switched off after neighbours complained.
+- **House lights:** normally on at 9 am; the club closed at noon.
+
+What the frames show:
+- **Stage (t70–t80, t1085):** wide and deep, carpeted, with floor wedges at the front and people sitting at the back of it. The deck is about head height of the standing crowd from the camera's view (rough, I).
+- **Booth (t205, t595, t945):** decks in an angled console, racks to the left, and the overhead light board on its arm.
+- **Empty floor (t545):** strip-wood floor with a rail along the wall.
+- **Mirror ball over the crowd (t775).**
+- **Roof:** tent and plants (t485).
