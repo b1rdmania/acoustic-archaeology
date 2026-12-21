@@ -65,6 +65,13 @@ class Exports(unittest.TestCase):
             t60 = 0.049 * a["volume_ft3"] / (b["mean_alpha"] * a["surface_area_ft2"])
             self.assertAlmostEqual(t60, b["t60_s"], delta=0.02 * b["t60_s"])
 
+    def test_3d_dxf_inside_room(self):
+        rows = FILES["model3d.dxf"].split("\n")
+        self.assertGreater(dxf_entities(FILES["model3d.dxf"], "3DFACE"), 6 + 6 * len(M["instances"]) - 1)
+        zs = [float(rows[i + 1]) for i in range(0, len(rows) - 1, 2) if rows[i] in ("30", "31", "32", "33")]
+        self.assertAlmostEqual(min(zs), 0.0, places=3)
+        self.assertAlmostEqual(max(zs), H, places=3)
+
     def test_stl_size_and_scale(self):
         data = FILES["print-1to100.stl"]
         n = struct.unpack("<I", data[80:84])[0]

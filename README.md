@@ -12,7 +12,8 @@ Handover for the listening model: `HANDOVER.md`. White paper: `docs/white-paper.
 python3 tools/build.py                      # validate data, write viewer/model.json
 uv run --with numpy python3 tools/acoustics.py   # acoustic checks, writes viewer/acoustics.json
 uv run --with numpy python3 -m unittest discover -s tests -v   # 42 tests (6 need numpy)
-python3 tools/export.py --pdf               # drawings (DXF, SVG, PDF), acoustic model (OBJ), 1:100 print (STL)
+python3 tools/export.py --pdf               # drawings (DXF, SVG, PDF), 3D DXF, acoustic model (OBJ), 1:100 print (STL)
+uv run --python 3.12 --with cadquery python3 tools/export_step.py   # STEP solids + glTF
 cd viewer && python3 -m http.server 8731    # open http://127.0.0.1:8731
 ```
 
@@ -31,6 +32,7 @@ cd viewer && python3 -m http.server 8731    # open http://127.0.0.1:8731
 | `data/signal/paradise-garage-1980.json` | Signal graph from the block diagram. |
 | `tools/build.py` | Validator and model builder. |
 | `tools/export.py` | Plan and section drawings (DXF R12, SVG, PDF), acoustic model (OBJ + per-band absorption), 1:100 print model (STL). Standard library only. |
+| `tools/export_step.py` | STEP assembly of solids and glTF, from the same model. Needs CadQuery. |
 | `exports/` | Generated files from `tools/export.py`. Do not edit by hand. |
 | `tools/acoustics.py` | Treated-T60 prediction and modal sub-bass field, checked against the paper. Needs numpy. |
 | `tests/` | Provenance, units, room arithmetic, plan, signal graph, reproducibility. |
