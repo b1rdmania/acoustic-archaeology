@@ -1,0 +1,1645 @@
+{
+  "id": "saint-1980",
+  "venue": "The Saint",
+  "address": "105 Second Avenue, New York (auditorium on East 6th Street)",
+  "status": "DRAFT measurement pass, 21 Dec 2026. Not built into the viewer. tools/build.py does not load this file.",
+  "space": "Dance floor under the dome, on a platform built inside the auditorium of the 1926 Commodore Theater (later Fillmore East); lounge below",
+  "configuration": "Room as drawn by Charles Terrell for the 1980 opening. Two sound configurations are recorded separately: 'early' (figures retold by Tim Smith) and '1987' (Sound & Communications). They are not reconciled.",
+  "date_range": {
+    "from": "1980-09",
+    "to": "1988-05",
+    "note": "The drawings are design drawings printed before the opening on 20 Sep 1980. Nothing here is a survey of the built room."
+  },
+  "refs": [
+    {
+      "source": "saint-poster-1980",
+      "loc": "xsec"
+    },
+    {
+      "source": "saint-poster-1980",
+      "loc": "longsec"
+    },
+    {
+      "source": "saint-poster-1980",
+      "loc": "plan-dance"
+    },
+    {
+      "source": "sc1987",
+      "loc": "p73"
+    }
+  ],
+  "frame": {
+    "origin": "Centre of the dome, on the dance-floor surface",
+    "axes": "x = east, toward Second Avenue (plan right). y = up. z = south, toward East 6th Street (plan down). The long axis of the theatre is x: stage at -x, balcony at +x.",
+    "unit": "m",
+    "orientation": {
+      "value": "Stage at the west end, balcony and entrance at the east end; East 6th Street on the south side",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        },
+        {
+          "source": "nyclgbt-saint"
+        }
+      ],
+      "note": "The section label gives a station 'west of CL', so the long axis runs east-west. The lobby at 105 Second Avenue survives and the auditorium behind it was demolished; a theatre lobby leads to the rear of the house, so the balcony end is the Second Avenue end. No sheet shows a north point that can be read. The gap between the auditorium's east wall and Second Avenue is not on any sheet seen."
+    }
+  },
+  "scale_basis": {
+    "adopted": {
+      "value": "Dome 76 ft in diameter spans the auditorium from side wall to side wall. The cross-section is cut 21 ft west of the dome centre, so it shows a 63.3 ft chord.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "sc1987",
+          "loc": "p26-caption"
+        }
+      ],
+      "note": "Three sheets agree. (1) Cross-section: arc width / wall spacing = 569/685 = 0.831; a 21 ft offset in a 76 ft sphere predicts 0.833. (2) Plan: the outer circle (516 px) touches both side walls (524 px apart). (3) Plan and longitudinal section are printed at one scale (dome centre to east wall: 625 px and 638 px in the same film frame), and the section's dome arc (525 px) equals the plan's outer circle, not its inner ring (440 px). Guard rails in the cross-section scale to 3.3 ft at this scale."
+    },
+    "rejected": {
+      "value": "Cross-section cut through the dome centre (arc = 76 ft, so 7.49 px/ft and a room about 91.5 ft wide)",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-upper"
+        }
+      ],
+      "note": "Kept on record because two checks favour it: the roof line in the longitudinal section is 58 to 64 ft above the deck against 55 ft in the cross-section at the adopted scale, and the low-resolution upper-level plan shows a ring 0.83 of the wall spacing. If this reading were right, every cross-section figure below would grow by 20 percent. One legible dimension string or the tax-lot width would settle it."
+    },
+    "anchor_check": {
+      "dome_76_by_38": {
+        "value": "Consistent. The cut arc is a semicircle: 284 px high (y 231 to 515) against a half-width of 284.5 px, so the sphere's equator is at dance-floor level (y 512 +/- 3).",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "xsec"
+          }
+        ],
+        "note": "This confirms the shape (hemisphere springing from the floor). It cannot confirm 76 ft itself, because 76 ft sets the scale. The longitudinal section gives 35 to 41 ft for the height, depending on which line is the floor."
+      },
+      "floor_4800_sqft": {
+        "value": "Not consistent. 4,800 sq ft needs a 78.2 ft circle; 5,000 sq ft needs 79.8 ft. The whole footprint under a 76 ft dome is 4,536 sq ft, and the room is about 76.5 ft wide.",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "plan-dance"
+          },
+          {
+            "source": "smith-testpressing-2013"
+          },
+          {
+            "source": "wikipedia-saint"
+          }
+        ],
+        "note": "The flat floor inside the perimeter tiers measures about 64.8 ft across (about 3,300 sq ft). 4,800 is a round publicity figure 6 percent above the largest circle the drawings allow."
+      }
+    }
+  },
+  "building": {
+    "interior_width": {
+      "value": 76.5,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ],
+      "uncertainty": {
+        "value": 2.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          60,
+          745
+        ],
+        "what": "x of inside wall faces at y 300-700",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Between the inside faces of the north and south walls. Cross-section: 76.3 ft. Plan: 77.2 ft (wall spacing 524 px against outer circle 516 px)."
+    },
+    "interior_length": {
+      "value": 180.2,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 4.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px (private: video/saint-virtual-tour-zhou-herrera-2020.mp4)",
+        "px": [
+          2460,
+          3705
+        ],
+        "what": "x of wall faces",
+        "scale": "6.91 px/ft: dome arc 525 px = 76 ft"
+      },
+      "note": "Rear wall of the stage house to the east (balcony) wall. The hires poster copy gives 177 ft."
+    },
+    "stage_depth": {
+      "value": 29.7,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 2.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px (private: video/saint-virtual-tour-zhou-herrera-2020.mp4)",
+        "px": [
+          2460,
+          2665
+        ],
+        "what": "x",
+        "scale": "6.91 px/ft: dome arc 525 px = 76 ft"
+      },
+      "note": "Stage rear wall to proscenium wall."
+    },
+    "auditorium_length": {
+      "value": 150.6,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 4.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px (private: video/saint-virtual-tour-zhou-herrera-2020.mp4)",
+        "px": [
+          2665,
+          3705
+        ],
+        "what": "x",
+        "scale": "6.91 px/ft: dome arc 525 px = 76 ft"
+      },
+      "note": "Proscenium wall to east wall."
+    },
+    "truss_bearing_above_dance_floor": {
+      "value": 40.1,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 2.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          152,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Top of side walls, where the roof trusses sit. 48.1 ft at the rejected scale."
+    },
+    "roof_ridge_above_dance_floor": {
+      "value": 54.8,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 5.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          20,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Top chord of the roof truss at mid-span. The longitudinal section puts a roof line 64.0 ft above its deck line. The two sheets disagree by 4 to 9 ft; unresolved."
+    },
+    "pilaster_capital_above_dance_floor": {
+      "value": 12.5,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          400,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Top of the capitals of the old side-wall pilasters, seen beyond the cut."
+    },
+    "pilaster_projection": {
+      "value": 4.5,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          60,
+          100,
+          695,
+          745
+        ],
+        "what": "x",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Pilaster face to wall face. Clear width between pilaster faces 66.2 ft."
+    },
+    "old_ceiling_crown_above_dance_floor": {
+      "value": 32.3,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.5,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          222,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Thin arc springing from the pilaster capitals, read as the existing auditorium ceiling at the cut. It is 1 ft above the dome at this station. The dome's apex (38 ft) would stand above it, so the old ceiling was either higher at the dome centre or cut away; the longitudinal section draws a ceiling line above the apex."
+    },
+    "facade": {
+      "storey_heights": {
+        "value": "1st to 2nd floor 15'-0\"; 2nd to 3rd 10'-6\"; 3rd to 4th 10'-6\"; 4th to roof illegible (scales to 9.6 ft); roof to top of gable illegible (scales to 13.1 ft)",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "elevation"
+          }
+        ],
+        "note": "Dimension strings on the Second Avenue elevation, each with a +/- sign. The first three are legible and agree with each other to 3 percent (8.83, 9.10, 8.90 px/ft). The last two are scaled at 8.9 px/ft."
+      },
+      "height_to_gable": {
+        "value": 58.7,
+        "unit": "ft",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "elevation"
+          }
+        ],
+        "uncertainty": {
+          "value": 1.5,
+          "unit": "ft"
+        },
+        "measurement": {
+          "image": "images/11-AA-Fifth-Detail-of-Main-Entrance-Facade.jpg (510 x 800 px)",
+          "px": [
+            622.5,
+            490,
+            394.5,
+            301,
+            215.8,
+            98.8
+          ],
+          "what": "y of level marks 1st, 2nd, 3rd, 4th, roof, top",
+          "scale": "8.9 px/ft from the three legible strings"
+        },
+        "note": "Sum of the five intervals."
+      },
+      "width": {
+        "value": 24.3,
+        "unit": "ft",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "elevation"
+          }
+        ],
+        "uncertainty": {
+          "value": 1.0,
+          "unit": "ft"
+        },
+        "measurement": {
+          "image": "images/11-AA-Fifth-Detail-of-Main-Entrance-Facade.jpg",
+          "px": [
+            127,
+            343
+          ],
+          "what": "x of facade edges",
+          "scale": "8.9 px/ft"
+        },
+        "note": "Width of the Second Avenue front."
+      },
+      "position_relative_to_auditorium": {
+        "value": null,
+        "state": "unknown",
+        "note": "No sheet seen shows the lobby building and the auditorium together. The distance from the east wall of the auditorium to Second Avenue is unknown."
+      }
+    },
+    "lot": {
+      "value": null,
+      "state": "unknown",
+      "note": "Tax-lot dimensions were not in any saved source. They would give an independent check of the 76.5 ft width."
+    },
+    "seats_1926": {
+      "value": "2,830 (Cinema Treasures); 2,654 (Wikipedia, Fillmore East)",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "cinematreasures-commodore"
+        }
+      ],
+      "note": "Contradiction kept. Capacity of the old theatre, not of the club."
+    }
+  },
+  "room": {
+    "shape": {
+      "value": "Hemispherical dome on a circular platform. The dome shell is perforated aluminium and acoustically open; the acoustic volume is the theatre around and above it.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "leslie-rbma-2018"
+        }
+      ],
+      "note": "No source gives the perforation ratio or any absorption or reverberation figure."
+    },
+    "dome_diameter": {
+      "value": 76,
+      "unit": "ft",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "sc1987",
+          "loc": "p26-caption"
+        },
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        },
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "rbma-saint-2015"
+        }
+      ],
+      "note": "Stated, not measured: it is the scale anchor. Sound & Communications prints it twice in 1987."
+    },
+    "dome_height": {
+      "value": 38,
+      "unit": "ft",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "rbma-saint-2015"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "note": "Stated by Smith and RBMA. The cross-section draws a true semicircle, which agrees."
+    },
+    "dome_springing_height": {
+      "value": 0.0,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 0.5,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          231,
+          515.5,
+          512
+        ],
+        "what": "y of arc apex, computed equator, deck",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Height of the sphere's equator above the dance floor. Below about 5 ft the drawing shows a vertical skirt with the lighting cove on top."
+    },
+    "dome_skirt_height": {
+      "value": 5.2,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 0.7,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          465,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Top of the vertical wall at the dome base, labelled LIGHTING COVE."
+    },
+    "dome_centre_from_proscenium": {
+      "value": 58.3,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 3.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px (private: video/saint-virtual-tour-zhou-herrera-2020.mp4)",
+        "px": [
+          2665,
+          2805,
+          3330
+        ],
+        "what": "x of proscenium wall and dome edges",
+        "scale": "6.91 px/ft: dome arc 525 px = 76 ft"
+      },
+      "note": "Dome centre is this far east of the proscenium wall, on the long axis."
+    },
+    "dome_centre_from_east_wall": {
+      "value": 92.3,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ],
+      "uncertainty": {
+        "value": 3.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px (private: video/saint-virtual-tour-zhou-herrera-2020.mp4)",
+        "px": [
+          2805,
+          3330,
+          3705
+        ],
+        "what": "x",
+        "scale": "6.91 px/ft: dome arc 525 px = 76 ft"
+      },
+      "note": "Plan gives 91.5 ft (625 px against the 516 px circle)."
+    },
+    "dome_centre_from_side_walls": {
+      "value": 38.2,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px, sheet at top left",
+        "px": [
+          78,
+          340,
+          602
+        ],
+        "what": "y of north wall, circle centre, south wall",
+        "scale": "516 px circle = 76 ft"
+      },
+      "note": "The circle touches both side walls, so the centre is on the long axis of the room to within 1 ft."
+    },
+    "dance_floor_flat_diameter": {
+      "value": 64.8,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ],
+      "uncertainty": {
+        "value": 3.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "Film title sequence, frame at t = 8.0 s, 3840 x 2160 px, sheet at top left",
+        "px": [
+          220,
+          258
+        ],
+        "what": "radius of inner ring and outer circle from the centre mark at (75, 340)",
+        "scale": "outer circle 516 px = 76 ft"
+      },
+      "note": "Inner ring of the plan: the edge of the flat floor inside the perimeter tiers. About 3,300 sq ft."
+    },
+    "dance_floor_area_stated": {
+      "value": 4800,
+      "unit": "ft2",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "nyclgbt-saint"
+        },
+        {
+          "source": "fales-mss418"
+        },
+        {
+          "source": "rbma-saint-2015"
+        }
+      ],
+      "note": "Wikipedia gives 5,000 sq ft. Neither fits the drawings; see scale_basis.anchor_check."
+    },
+    "perimeter_tiers": {
+      "value": "Stepped seating about 5.5 ft deep between the flat floor and the dome skirt, broken by four stair blocks on the diagonals",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "note": "Cross-section labels at the dome base: LIGHTING COVE, SEATING, RETURN AIR and one more (probably PLATFORM FLOOR)."
+    }
+  },
+  "levels": {
+    "datum": "Dance-floor surface = 0. Heights in ft, + up.",
+    "dance_floor": {
+      "value": 0.0,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 0.3,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          512,
+          530
+        ],
+        "what": "y of deck top and underside",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Wood floor on a deck on steel beams, about 2 ft deep in the drawing. The star-machine sheet labels the build-up (three lines, the last two read CONCRETE and STEEL). Leslie: the floor was parquet."
+    },
+    "surrounding_floor": {
+      "value": -3.7,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 0.5,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          545,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Floor line that runs from the platform edge to the side walls."
+    },
+    "lounge_floor": {
+      "value": -21.3,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "nyclgbt-saint"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.5,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          703,
+          512
+        ],
+        "what": "y",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Slab under the platform. The longitudinal section gives -22.4 ft and shows the old raked orchestra floor. NYC LGBT Sites: the table's supports were 'set twenty feet into the ground'."
+    },
+    "lounge_platforms": {
+      "value": "Raised platforms about 2.5 and 4.5 ft above the lounge floor, with a double stair rising through a mezzanine landing to dance-floor level",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-booklet",
+          "loc": "plan-lounge"
+        }
+      ],
+      "note": "Read from the section; the booklet plan labels MEZZ and two flights UP."
+    },
+    "catwalk_floor": {
+      "value": 23.6,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ],
+      "uncertainty": {
+        "value": 1.0,
+        "unit": "ft"
+      },
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          300,
+          260,
+          200,
+          590
+        ],
+        "what": "y floor, y top, x inner edges",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "Two cut boxes hung from the roof steel, 21.7 ft either side of the long axis at the cut, so about 30 ft from the dome's vertical axis. The dome skin at this height is 29.8 ft out: the catwalk runs just outside the dome. Top rail at +28.1 ft."
+    },
+    "balcony": {
+      "value": "Old theatre balcony kept east of the dome. Its front is about 41 ft east of the dome centre, 3 ft outside the dome edge, and it rises to the east wall.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "nyclgbt-saint"
+        },
+        {
+          "source": "saint-cutaway-1980",
+          "loc": "whole"
+        }
+      ],
+      "note": "Heights not measured: the longitudinal section's vertical readings disagree with the cross-section by up to 9 ft."
+    },
+    "star_machine_height": {
+      "value": null,
+      "state": "unknown",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "star"
+        }
+      ],
+      "note": "The tower sheet carries four dimension strings; none is legible in any copy. The sheet shows the projector sphere on a lattice mast with a truss system carrying the light rings, and the mast continuing below the floor."
+    }
+  },
+  "registration": {
+    "method": "One frame for all sheets: origin at the dome centre on the dance floor, x east, z south.",
+    "sheets": [
+      {
+        "sheet": "xsec",
+        "plane": "x = -21 ft (21 ft west of the dome centre), looking along the long axis",
+        "origin_px": [
+          395.5,
+          512
+        ],
+        "px_per_ft": 8.983,
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "xsec"
+          }
+        ],
+        "note": "Which way the section looks (east or west) is not known, so north and south in this sheet cannot be told apart. The drawing is symmetrical to within 2 ft."
+      },
+      {
+        "sheet": "longsec",
+        "plane": "z = 0 assumed (on the long axis)",
+        "origin_px": [
+          3067.5,
+          990
+        ],
+        "px_per_ft": 6.908,
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "longsec"
+          },
+          {
+            "source": "zhou-herrera-2020",
+            "loc": "title-8s"
+          }
+        ],
+        "note": "Film frame coordinates. West is at the left. The floor line is uncertain: y 948 or y 990."
+      },
+      {
+        "sheet": "plan-dance",
+        "plane": "y = 0",
+        "origin_px": [
+          75,
+          340
+        ],
+        "px_per_ft": 6.789,
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-poster-1980",
+            "loc": "plan-dance"
+          },
+          {
+            "source": "zhou-herrera-2020",
+            "loc": "title-8s"
+          }
+        ],
+        "note": "Film frame coordinates; the frame cuts the sheet at the dome centre, so only the east half is measured here. West is at the left, north at the top (assumed: the sheet has no legible north point; structures outside the top wall suggest the lot interior)."
+      },
+      {
+        "sheet": "booklet plan-lounge",
+        "plane": "y = -21 ft",
+        "origin_px": [
+          1672,
+          1060
+        ],
+        "px_per_ft": 15.0,
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "saint-booklet",
+            "loc": "plan-lounge"
+          }
+        ],
+        "note": "Photograph, not rectified by homography: the bar's inner square measures 123 x 116 x 127 x 118 px, so perspective changes lengths by about 5 percent across it. Plan axes are turned 22 to 27 degrees clockwise in the photo. Page up = west (BACK BAR on a curve like the stage front), page down = east (ENTRANCE, COAT CHECK). Scale from the thick side walls, 1,155 px apart, taken as the 76.5 ft room width. Origin tied to the centre of the square BAR, taken as the star-machine shaft at the dome centre (the dance-floor plan draws a small square there). With this tie the MEZZ stairs lie 29 to 54 ft west of the dome centre; the cross-section cuts stairs at 21 ft west. The east-west tie is good to about 10 ft only."
+      }
+    ],
+    "second_avenue": {
+      "value": null,
+      "state": "unknown",
+      "note": "The lobby building at 105 Second Avenue (24.3 ft front) is east of the auditorium. Its offset from the origin in x and z is not on any sheet seen."
+    },
+    "theatre_footprint": {
+      "value": "Interior box about 180.2 ft (x) by 76.5 ft (z). West wall at x = -87.9 ft, proscenium at x = -58.3 ft, east wall at x = +92.3 ft, side walls at z = +/-38.2 ft.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ],
+      "note": "Wall thickness and the exit passages outside the walls are not measured."
+    }
+  },
+  "hvac": {
+    "ducts_under_platform": {
+      "value": "Four round ducts about 3 ft in diameter under the dance floor, centres 6.3 ft below the floor, at about 13.7 and 8.9 ft on one side of the long axis and 8.6 and 13.4 ft on the other. Labels read, outer to inner on each side: DOME RETURN, LOUNGE SUPPLY.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          272,
+          315,
+          472,
+          515,
+          569
+        ],
+        "what": "x of duct centres, y of centres",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      },
+      "note": "They appear as circles in the cross-section, so they run east-west. Labels read at 800 px; the two inner labels are less sure than the outer two."
+    },
+    "ducts_at_side_walls": {
+      "value": "Two round ducts about 3.6 ft in diameter labelled LOUNGE RETURN, against the side walls just under the surrounding floor, 35.6 ft either side of the long axis",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "measurement": {
+        "image": "images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800 px)",
+        "px": [
+          76,
+          715,
+          569
+        ],
+        "what": "x centres, y centre",
+        "scale": "8.98 px/ft: dome arc 569 px wide at the cut = chord of a 76 ft sphere 21 ft off centre (63.34 ft)"
+      }
+    },
+    "dome_return_air": {
+      "value": "RETURN AIR is labelled at the base of the dome, under the perimeter seating",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "note": "A label on the drawing. Opening sizes are not drawn."
+    },
+    "dome_supply": {
+      "value": null,
+      "state": "unknown",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "note": "No dome supply duct or outlet can be identified in the copies seen. An earlier note lists a DOME SUPPLY label; this pass could not confirm it."
+    }
+  },
+  "acoustics": {
+    "measured": {
+      "value": null,
+      "state": "unknown",
+      "note": "No reverberation time, absorption figure or measured frequency response was found for any date."
+    },
+    "spl_claim": {
+      "value": "146 dB at the dome's centre",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "smith-testpressing-2013"
+        }
+      ],
+      "note": "A retold publicity figure. No measurement conditions. Not usable as a calibration."
+    },
+    "delays": {
+      "value": "'Normally we don't employ delays' (Brian LaCoss, technical director, 1987)",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        }
+      ]
+    }
+  },
+  "sound_systems": {
+    "rule": "Two configurations, kept apart. Counts are not reconciled.",
+    "early": {
+      "date": {
+        "value": "Not established. Printed in 2013 by a member who first attended in February 1982; the figures read like opening-era club literature.",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ],
+        "note": "The project's earlier note calls the source 'the 1980 member pack'. No saved image of the pack carries the text."
+      },
+      "designer": {
+        "value": "Graebar Productions (Barry Lederer; Peter Spar technical)",
+        "state": "corroborated",
+        "refs": [
+          {
+            "source": "lederer-interviews"
+          },
+          {
+            "source": "leslie-rbma-2018"
+          },
+          {
+            "source": "fales-mss418"
+          }
+        ]
+      },
+      "speakers": {
+        "value": 336,
+        "unit": "count",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ],
+        "note": "'336 speakers in 96 groups'."
+      },
+      "groups": {
+        "value": 96,
+        "unit": "count",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ]
+      },
+      "format": {
+        "value": "Quadraphonic: an Audionics Space and Image Composer split the signal into the dome's four quadrants",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ]
+      },
+      "amp_channels": {
+        "value": 56,
+        "unit": "count",
+        "state": "inferred",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ],
+        "note": "'14 channels of amplification in each' quadrant; 4 x 14 = 56 is our arithmetic."
+      },
+      "power": {
+        "value": "'26,000 watts per channel' as printed",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          },
+          {
+            "source": "rbma-saint-2015"
+          }
+        ],
+        "note": "Almost certainly 26,000 W in total: RBMA 2015 and Wikipedia give 26,000 watts for the system."
+      },
+      "sources": {
+        "value": "Three turntables on a 1,500 lb concrete slab on pneumatic isolators",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "smith-testpressing-2013"
+          }
+        ]
+      },
+      "positions": {
+        "value": null,
+        "state": "unknown",
+        "note": "No source seen gives the position of any of the 336 speakers or 96 groups."
+      }
+    },
+    "y1987": {
+      "date": {
+        "value": "1987-10",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "Publication date; the article says the club 'has been going loud and strong for eight years'."
+      },
+      "designer": {
+        "value": "'Peter Sparrs of Entertech Associates designed the sound system and built the speakers' (as printed; Peter Spar)",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "speakers_in_dome": {
+        "value": 630,
+        "unit": "count",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "'630 speakers in the dome'. RBMA 2015 turns this into '630 drivers ... nearly 500 speakers'; that wording is not in the 1987 article."
+      },
+      "floor_systems": {
+        "value": "'four-speaker systems on the floor'",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "Ambiguous: four systems, or systems of four speakers. Positions not given."
+      },
+      "amp_channels": {
+        "value": 52,
+        "unit": "count",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "amplifiers_text": {
+        "value": 32,
+        "unit": "count",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "'32 separate BGW amps'."
+      },
+      "amplifiers_caption": {
+        "value": "23 BGW 750B, 5 BGW 750C (28 BGW in all), 4 UREI 539 equalisers, 4 Pioneer D-23 crossovers",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p26-caption"
+          }
+        ],
+        "note": "Contradiction kept: the caption lists 28 BGW amplifiers, the text says 32."
+      },
+      "power": {
+        "value": 32000,
+        "unit": "W",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "'(32,000 rms)'."
+      },
+      "format": {
+        "value": "Quadraphonic ('quadriphonic'), from sources that are not quad-encoded",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "drivers": {
+        "value": "Eminence, Philips and JBL components; no compression drivers or horns from 100 Hz to beyond 20 kHz",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "bass": {
+        "value": "Below 100 Hz: 16 ft exponential folded horns",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "Count and position not given."
+      },
+      "bass_horn_length": {
+        "value": 16,
+        "unit": "ft",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "crossover_low": {
+        "value": 100,
+        "unit": "Hz",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ]
+      },
+      "positions": {
+        "value": null,
+        "state": "unknown",
+        "note": "The article gives no position. 'not one speaker is seen'."
+      }
+    },
+    "zones_without_position": [
+      {
+        "zone": "Behind the dome skin, all round the dance floor",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "leslie-rbma-2018"
+          },
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          },
+          {
+            "source": "nyclgbt-saint"
+          }
+        ],
+        "note": "Leslie: 'hidden behind the scrim work of the dome and it totally encircled the dancefloor'. Config: undated (Leslie played from 1980s; interview 2018). Height, spacing and count per ring unknown."
+      },
+      {
+        "zone": "'Coffin' cabinets, 12-14 ft long and 2 ft tall, outside the dome",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "leslie-rbma-2018"
+          }
+        ],
+        "note": "'circling the booth on the outside of the dome'. A recollection; the length is close to the 16 ft horns of 1987 but the two are not shown to be the same thing."
+      },
+      {
+        "zone": "Bass cabinets in the bottom rows of seating",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "lederer-interviews"
+          }
+        ],
+        "note": "Lederer says this of Graebar clubs in general. The drawings do show perimeter SEATING at the dome base, 5.5 ft deep, with RETURN AIR under it; no cabinet is drawn there."
+      },
+      {
+        "zone": "Tweeter arrays over the dance floor",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "lederer-interviews"
+          }
+        ],
+        "note": "General Graebar practice per Lederer. Not confirmed for the Saint by any source seen."
+      },
+      {
+        "zone": "Amplifier room in the old organ loft",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "leslie-rbma-2018"
+          }
+        ],
+        "note": "The organ loft is not identified on any sheet seen."
+      },
+      {
+        "zone": "Speakers on the floor (1987)",
+        "state": "documented",
+        "refs": [
+          {
+            "source": "sc1987",
+            "loc": "p73"
+          }
+        ],
+        "note": "'four-speaker systems on the floor'."
+      }
+    ],
+    "on_drawings": {
+      "value": "No speaker, bass horn or amplifier room is drawn or labelled on any sheet that can be read. The poster's notes panel says only 'thousands of watts drive hundreds of speakers surrounding the dance floor'.",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "notes"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ]
+    }
+  },
+  "features": [],
+  "instances": [],
+  "not_modelled": [
+    {
+      "item": "Every loudspeaker (both configurations)",
+      "refs": [
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        },
+        {
+          "source": "smith-testpressing-2013"
+        }
+      ],
+      "reason": "Counts and zones are documented; no position is. Nothing is placed."
+    },
+    {
+      "item": "DJ booth",
+      "refs": [
+        {
+          "source": "leslie-rbma-2018"
+        }
+      ],
+      "reason": "Leslie says the coffin speakers circled 'the booth on the outside of the dome'. The cross-section shows a raised box at the east side of the platform edge at the cut (x 600-660 px); it is not labelled."
+    },
+    {
+      "item": "Roof steel that hangs the catwalks, and the ties drawn from the wall tops to the dome",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        }
+      ],
+      "reason": "Drawn, but members sit about 1 ft inside the dome arc at the cut, so they are not all in the cut plane. Not resolved."
+    },
+    {
+      "item": "Light rings, star machine, lighting towers",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "star"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "rings"
+        }
+      ],
+      "reason": "No legible dimensions."
+    },
+    {
+      "item": "Balcony seating, lobby, coat rooms, upper-level rooms",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-balcony"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-upper"
+        },
+        {
+          "source": "saint-booklet",
+          "loc": "plan-lounge"
+        }
+      ],
+      "reason": "Sheets too small to measure, or only partly photographed."
+    }
+  ],
+  "model_comparison": {
+    "source": {
+      "source": "zhou-herrera-2020",
+      "loc": "model"
+    },
+    "status": "Visual check only. The model is not evidence and no value above comes from it.",
+    "agrees": [
+      "Triangulated dome standing on a steel table above the lounge",
+      "Old pilasters, capitals and ceiling arch kept around the dome",
+      "Dark skirt wall with a glowing cove at the dome base, then dome skin above",
+      "Stairs through portals in the dome base",
+      "Central lift with a ring of lights and a projector above it",
+      "Catwalk and steel outside the dome skin"
+    ],
+    "differs_or_unsupported": [
+      "Lighting towers on poles inside the perimeter: not found on the sheets that can be read",
+      "Finishes, colours and the lounge furniture layout",
+      "The film gives no way to measure the model, so its dome-to-wall clearance and floor levels cannot be compared with the drawings"
+    ],
+    "silent": [
+      "No speakers, bass horns or amplifier room are modelled"
+    ]
+  },
+  "questions": [
+    {
+      "id": "q-scale",
+      "text": "Is the cross-section cut 21 ft off the dome centre (room 76.5 ft wide, adopted) or through it (room 91.5 ft wide)? One legible dimension string, or the tax-lot width, decides. The roof height disagrees between the two sections under the adopted reading.",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "xsec"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "longsec"
+        }
+      ]
+    },
+    {
+      "id": "q-336-630",
+      "text": "336 speakers in 96 groups (Smith) against 630 speakers in the dome (1987). A rebuild between 1980 and 1987, or drivers counted against cabinets? No source seen says.",
+      "refs": [
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        },
+        {
+          "source": "rbma-saint-2015"
+        }
+      ]
+    },
+    {
+      "id": "q-amps",
+      "text": "1987: 32 BGW amps in the text, 28 in the caption. 52 channels in 1987 against 4 x 14 = 56 in Smith.",
+      "refs": [
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        },
+        {
+          "source": "sc1987",
+          "loc": "p26-caption"
+        },
+        {
+          "source": "smith-testpressing-2013"
+        }
+      ]
+    },
+    {
+      "id": "q-floor-area",
+      "text": "What does 4,800 sq ft count? The drawings allow at most 4,536 sq ft under the dome and about 3,300 sq ft of flat floor.",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        },
+        {
+          "source": "smith-testpressing-2013"
+        }
+      ]
+    },
+    {
+      "id": "q-bass-horns",
+      "text": "Where were the 16 ft folded horns, and how many? Candidates from recollection: the perimeter seating; 'coffins' outside the dome.",
+      "refs": [
+        {
+          "source": "sc1987",
+          "loc": "p73"
+        },
+        {
+          "source": "leslie-rbma-2018"
+        },
+        {
+          "source": "lederer-interviews"
+        }
+      ]
+    },
+    {
+      "id": "q-smith-source",
+      "text": "Where do Smith's figures come from? If from the 1980 membership pack, find the page.",
+      "refs": [
+        {
+          "source": "smith-testpressing-2013"
+        },
+        {
+          "source": "fales-mss418"
+        }
+      ]
+    },
+    {
+      "id": "q-second-avenue",
+      "text": "Where does the lobby building meet the auditorium, and which way does the cross-section look?",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        },
+        {
+          "source": "saint-poster-1980",
+          "loc": "plan-dance"
+        }
+      ]
+    }
+  ],
+  "history": {
+    "building": {
+      "value": "Commodore Theater, 1925-26, architect Harrison G. Wiseman; later Village Theater and Fillmore East (1968-71)",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-saint"
+        },
+        {
+          "source": "cinematreasures-commodore"
+        }
+      ]
+    },
+    "opened": {
+      "value": "1980-09-20",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-saint"
+        },
+        {
+          "source": "saint-booklet",
+          "loc": "plan-lounge"
+        },
+        {
+          "source": "zhou-herrera-2020",
+          "loc": "model"
+        }
+      ],
+      "note": "The booklet page beside the plan and the film's end card both give 20 September 1980."
+    },
+    "closed": {
+      "value": "1988-05-02",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyclgbt-saint"
+        },
+        {
+          "source": "zhou-herrera-2020",
+          "loc": "model"
+        }
+      ]
+    },
+    "auditorium_demolished": {
+      "value": "1996",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "nyclgbt-saint"
+        }
+      ],
+      "note": "Facade and lobby survive."
+    }
+  }
+}

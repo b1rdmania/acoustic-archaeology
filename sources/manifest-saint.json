@@ -1,0 +1,181 @@
+{
+  "note": "DRAFT. Sources for data/venues/saint-1980.json. Kept apart from manifest.json so the built Paradise Garage viewer model does not change. Merge when the Saint is built into the viewer.",
+  "sources": [
+    {
+      "id": "saint-poster-1980",
+      "short": "Terrell drawings, 1980 poster",
+      "kind": "primary",
+      "title": "The Saint, 1980-81 opening-season poster: reduced copies of Charles Terrell's working drawings",
+      "authors": [
+        "Charles Terrell (architectural designer)",
+        "Bruce Mailman (owner)"
+      ],
+      "published": "Printed 1980 as the invitation to the first season. Copies: Saint Foundation Archives; Stonewall National Museum.",
+      "date": "1980",
+      "url": "https://pressroom.arkdes.se/media/76418/",
+      "reviewed": "2026-12-21",
+      "review_note": "Measured on 21 Dec 2026 from four reproductions, none full resolution: (a) Saint At Large scan, 2400 x 1300 px, bottom row cropped; (b) ArkDes press image, 1000 x 675 px, whole poster; (c) NYC LGBT Sites close-ups, 800 px (the cross-section and the facade are sharpest here); (d) the title sequence of the 2020 Zhou/Herrera film, which pans over the same sheets at about 3.6 times the size of (a) (soft, probably upscaled). Legible: the label 'SECTION - 21'0 WEST OF CL', duct labels, 'LIGHTING COVE / SEATING / RETURN AIR', storey heights on the facade. No other dimension string can be read.",
+      "locators": {
+        "xsec": "Sheet: building cross-section, 'SECTION - 21'0 WEST OF CL'. Best copy: images/9-AA-1-Forth-Detail-of-Done-of-Invite.jpg (800 x 800)",
+        "longsec": "Sheet: longitudinal section through stage house, dome and balcony. Best copy: film frame at t = 8.0 s (4K), then hires poster x 1205-1790, y 415-690",
+        "plan-dance": "Sheet: plan at dance-floor level (circle, diagonal square, stage at left). Hires poster x 505-885, y 245-525; east half in film frame t = 8.0 s",
+        "plan-upper": "Sheet: plan with 16-sided ring and balcony seating (bottom row, right). ArkDes image x 550-760, y 530-665 only",
+        "plan-balcony": "Sheet: plan with curved seating rows and a text block (hires poster x 70-480, y 250-510). Not measured",
+        "framing": "Sheet: framing plan on a diagonal grid inside a circle (hires poster x 1210-1790, y 0-385)",
+        "elevation": "Sheet: 'ELEVATION FACING SECOND AVENUE', title block 'FRONT ELEVATION ... 105 SECOND AVENUE'. Best copy: images/11-AA-Fifth-Detail-of-Main-Entrance-Facade.jpg",
+        "star": "Sheet: section of the projector tower ('planetarium projector', lift, truss system carrying rings). Hires poster x 770-1290, y 700-1300",
+        "rings": "Six small sheets of ring plans and one sheet of ring details. Not measured",
+        "bottom-left": "Two sheets, bottom row left (geometry of an arc; a stair or platform detail). ArkDes image only. Not measured",
+        "notes": "Hand-lettered notes panel ('thousands of watts drive hundreds of speakers surrounding the dance floor')"
+      },
+      "rights": "Copyright the Saint Foundation / estate of the designers. Cite only. Local copies in sources/_private/saint/ (git-ignored); do not republish."
+    },
+    {
+      "id": "saint-cutaway-1980",
+      "short": "Cutaway poster, 1980",
+      "kind": "primary",
+      "title": "The Saint, cutaway axonometric poster (dome lifted off; dance floor; lounge; Second Avenue)",
+      "date": "1980",
+      "url": "https://www.nyclgbtsites.org/site/the-saint/",
+      "reviewed": "2026-12-21",
+      "review_note": "Viewed at 800 px (images/10-AA-Drawing-of-Entire-Perspective-of-Dome.jpg). An artist's projection with no scale. Used only for the stacking order: lounge at the bottom, dance floor above it, dome over the dance floor, the old balcony beside the dome.",
+      "locators": {
+        "whole": "Whole image"
+      },
+      "rights": "As the 1980 poster. Cite only."
+    },
+    {
+      "id": "saint-booklet",
+      "short": "Architectural booklet",
+      "kind": "primary",
+      "title": "The Saint: architectural booklet (early 1980s)",
+      "url": "https://waxpoetics.com/products/the-saint-architectural-booklet-early-1980s",
+      "reviewed": "2026-12-21",
+      "review_note": "Only the four listing photographs were seen (cover, title page, one plan spread, 'The Concept'). The plan spread is photographed at an angle and cropped on the right and at the bottom. Labels read: BAR BACK AREA, BACK BAR, SERVICE BAR, CATERER'S ENT, RIGGING CONTROLS, MEZZ, UP (twice), BAR, ENTRANCE, CIGARETTES, COAT CHECK. The listing says the booklet also has plans of the second level and the balcony, elevations, and diagrams of the dome and lighting; these were not seen.",
+      "locators": {
+        "plan-lounge": "Listing photo 3: plan of the lounge level (images/waxpoetics-booklet-2.png, 2160 x 2160)",
+        "concept": "Listing photo 4: 'The Concept' page"
+      },
+      "rights": "Copyright the Saint / Saint Foundation. Photographs by Wax Poetics. Cite only."
+    },
+    {
+      "id": "sc1987",
+      "short": "Sound & Communications, Oct 1987",
+      "kind": "primary",
+      "title": "Greg Prince, 'The Sounds of New York's Nightlife', Sound & Communications, October 1987",
+      "date": "1987-10",
+      "url": "https://www.worldradiohistory.com/",
+      "archive_ref": "World Radio History scan; local PDF pages 24-28 and 69",
+      "reviewed": "2026-12-21",
+      "review_note": "Page images read on 21 Dec 2026 (not only the OCR). Caption, printed p. 26: 'People can dance and stargaze underneath a 76-foot dome at the Saint. The sound system includes 23 BGW 750B Amps, five BGW 750C Amps, four UREI 539 EQs, and four Pioneer D-23 Crossover.' Text, printed p. 73: 'With 630 speakers in the dome, four-speaker systems on the floor, and 52 separate channels of amplification in 32 separate BGW amps'; 'Peter Sparrs of Entertech Associates designed the sound system and built the speakers'; 'The sound system is quadriphonic'; 'All 630 speakers (32,000 rms) in the dome use Eminence, Philips and JBL components'; 'not one speaker is seen'; 'We use no compression drivers or horns from 100 Hz to beyond 20,000 Hz. Below 100 Hz, we use specifically designed 16 foot expotential folded horns.' Technical director Brian LaCoss: 'Normally we don't employ delays'. Spellings are the magazine's. The exact URL of the scan was not recorded; the url field is the host only.",
+      "locators": {
+        "p26-caption": "Printed p. 26 (PDF p. 24): photo caption",
+        "p73": "Printed p. 73 (PDF p. 69): 'Stargazing at the Saint'"
+      },
+      "rights": "Copyright the publisher. Cite only."
+    },
+    {
+      "id": "smith-testpressing-2013",
+      "short": "Tim Smith, Test Pressing 2013",
+      "kind": "first-person",
+      "title": "The Saint Membership Cards (text by Timothy Hartley Smith)",
+      "authors": [
+        "Timothy Hartley Smith",
+        "Apiento (Test Pressing)"
+      ],
+      "date": "2013-10-06",
+      "url": "https://testpressing.org/",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshot read in full. Smith first went on 6 Feb 1982 and writes in 2013. 'a 38-foot high by 76-foot wide perforated aluminum dome ... hovered over a 4,800 square foot dance floor'; 'quadraphonic sound system of 336 speakers in 96 groups. At 26,000 watts per channel'; '146 decibels of sound at the dome's center'; 'an Audionics Space and Image Composer that separated the music signal into the dome's quadrants, with 14 channels of amplification in each'; 'three turntables were set on a 1,500-pound concrete slab suspended by pneumatic isolators'; 'legal capacity of 1,200'. The figures read like club literature, but the page does not name its source, and none of the eight membership-pack images saved locally carries this text. The earlier note that calls it 'the 1980 member pack' is not confirmed. The exact page URL was not recorded; the url field is the host only.",
+      "rights": "Cite and link only."
+    },
+    {
+      "id": "leslie-rbma-2018",
+      "short": "Robbie Leslie, RBMA 2018",
+      "kind": "first-person",
+      "title": "Robbie Leslie interview, Red Bull Music Academy Daily",
+      "date": "2018-01-17",
+      "url": "https://daily.redbullmusicacademy.com/2018/01/robbie-leslie-interview",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshot; the Saint passages read. 'it was all hidden behind the scrim work of the dome and it totally encircled the dancefloor. And these coffin speakers ... long, rectangular, maybe 12-14 feet long and two feet tall, and were circling the booth on the outside of the dome'. Amp room 'placed inside the old organ loft'. The dance floor was parquet. Warning: the passage about sub-bass columns in two corners and a corner DJ booth describes 12 West, not the Saint.",
+      "rights": "Cite and link only."
+    },
+    {
+      "id": "lederer-interviews",
+      "short": "Barry Lederer interviews",
+      "kind": "first-person",
+      "title": "Barry Lederer (Graebar) interviews: hotdiscomix; disco-disco.com",
+      "url": "https://www.disco-disco.com/",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshots; sound passages read. General statements about Graebar systems, not about the Saint alone: 'Bass cabinets were always part of the bottom rows of seats. We also used tweeter arrays placed over the dance floor'; 'special made tweeter arrays and bass bottoms hidden as part of the seating'. Lederer says Peter Spar was the technical partner. Exact page URLs were not recorded.",
+      "rights": "Cite and link only."
+    },
+    {
+      "id": "nyclgbt-saint",
+      "short": "NYC LGBT Historic Sites",
+      "kind": "tertiary",
+      "title": "NYC LGBT Historic Sites Project: The Saint",
+      "url": "https://www.nyclgbtsites.org/site/the-saint/",
+      "date": "2019-12",
+      "reviewed": "2026-12-21",
+      "review_note": "Local text snapshot read in full. 'elevated, 4,800-square-foot circular dance floor topped by an aluminum domed ceiling ... hiding nearly 500 speakers'; 'The dance floor was located on an independent table with its own support system that was set twenty feet into the ground on rubber pads'; 'Above the dome was the original balcony'; building 1925-26, Harrison G. Wiseman; auditorium demolished 1996, facade and lobby extant. Cites After Dark (Jan and May 1981), Blueboy (Dec 1981), StarDust (Nov 1982), Mandate (Nov 1987).",
+      "rights": "Cite only."
+    },
+    {
+      "id": "rbma-saint-2015",
+      "short": "RBMA 2015",
+      "kind": "secondary",
+      "title": "Barry Walters, 'Nightclubbing: New York City's The Saint', RBMA Daily",
+      "date": "2015-07-22",
+      "url": "https://daily.redbullmusicacademy.com/2015/07/nightclubbing-the-saint",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshot; the figures passage read. 'a circular, 4,800 square foot dancefloor topped by an aluminum dome 76 ft. by 38 ft.'; 'Powered by 630 drivers and 32 amplifiers, nearly 500 speakers generated 26,000 watts'. Mixes figures from different dates.",
+      "rights": "Cite and link only."
+    },
+    {
+      "id": "wikipedia-saint",
+      "short": "Wikipedia: The Saint",
+      "kind": "tertiary",
+      "title": "Wikipedia: The Saint (New York City)",
+      "url": "https://en.wikipedia.org/wiki/The_Saint_(New_York_City)",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshot. 'circular dance floor (5,000 square feet ...)'; dome '76 feet ... in diameter and 38 feet ... high'; '500 speakers generating 26,000 watts'. Used only for the 5,000 sq ft contradiction.",
+      "rights": "CC BY-SA. Cite only."
+    },
+    {
+      "id": "cinematreasures-commodore",
+      "short": "Cinema Treasures",
+      "kind": "tertiary",
+      "title": "Cinema Treasures: Loew's Commodore Theater, 105 2nd Avenue",
+      "url": "https://cinematreasures.org/",
+      "reviewed": "2026-12-21",
+      "review_note": "Local snapshot. 2,830 seats; architect Harrison G. Wiseman. Wikipedia (Fillmore East) gives a capacity of 2,654. No building dimensions in either. Exact page URL not recorded.",
+      "rights": "Cite only."
+    },
+    {
+      "id": "zhou-herrera-2020",
+      "short": "Zhou / Herrera film, 2020",
+      "kind": "reconstruction",
+      "title": "The Saint: A Virtual Tour (3D rendering by Xuri Zhou, film by Leo Herrera)",
+      "date": "2020-09-19",
+      "url": "https://player.vimeo.com/video/459778283",
+      "reviewed": "2026-12-21",
+      "review_note": "All 120 one-second frames viewed. Two parts. (1) Seconds 1-13: a pan over the 1980 poster drawings. This is a reproduction of the primary source and is cited under saint-poster-1980. (2) Seconds 30-105: the 3D model. The model is a modern reconstruction and is NOT evidence; it is cited only in the comparison notes. No speaker appears anywhere in the model.",
+      "locators": {
+        "title-8s": "Frame at t = 8.0 s, 3840 x 2160 (poster sheets: dance-floor plan east half, facade, longitudinal section)",
+        "model": "3D model footage, about 0:30 to 1:45"
+      },
+      "rights": "Copyright the Saint Foundation. Cite only; local copy is private."
+    },
+    {
+      "id": "fales-mss418",
+      "short": "NYU Fales MSS.418",
+      "kind": "archive",
+      "title": "Tim Smith Collection on The Saint, MSS.418, NYU Fales Library",
+      "url": "https://findingaids.library.nyu.edu/fales/mss_418/all/",
+      "reviewed": "2026-12-21",
+      "review_note": "Finding aid snapshot skimmed. 21 linear feet, 1980-2014. Calls the dance floor '4800 square foot, circular' with 'a Graebar sound system'. A lead for the booklet, press cuttings and photographs; not visited.",
+      "rights": "NYU is not the copyright owner."
+    }
+  ]
+}

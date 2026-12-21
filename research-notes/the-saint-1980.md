@@ -1,0 +1,210 @@
+# The Saint, 1980: measurement pass
+
+21 December 2026. Draft. Data: `data/venues/saint-1980.json`. Sources: `sources/manifest-saint.json`. Private scans and annotated crops: `sources/_private/saint/` and `sources/_private/saint/measure/` (git-ignored).
+
+This pass measures Charles Terrell's working drawings as they are reproduced on the 1980 opening-season poster. Every copy we hold is a reduction. Only one sheet has dimension strings that can be read (the Second Avenue elevation). All other sizes come from scaling against the 76 ft dome. Nothing here is a survey of the built room.
+
+## Result in one paragraph
+
+The dome is a true hemisphere that springs from the dance floor and spans the old auditorium from side wall to side wall. The room is therefore about 76.5 ft wide inside and about 180 ft long. The dance floor is a platform 21 ft above the lounge floor. The dome centre is 58 ft east of the proscenium wall. No drawing we can read shows a loudspeaker, a bass horn or the amplifier room. The sound system is recorded as two separate sets of figures with no positions.
+
+## Method
+
+1. Each sheet was cropped from the best copy, enlarged, and overlaid with a pixel grid (`measure/grid.py`). Coordinates were read by eye from the grid. Reading error is about 2 px.
+2. Copies used:
+   - `images/9-…jpg` (800 px): the cross-section. Sharpest copy of that sheet.
+   - `images/11-…jpg` (510 x 800): the elevation.
+   - `images/saintatlarge-poster-architectural-hires.jpg` (2400 x 1300): all sheets but the bottom row.
+   - `images/arkdes-…1000px.jpg`: the bottom row only.
+   - The title sequence of the 2020 film pans over the same poster. A 4K frame at t = 8.0 s shows the longitudinal section and the east half of the dance-floor plan about 3.6 times larger than the hires scan. It is soft (probably upscaled) but lines are clean. It is a copy of the poster, so it counts as the same primary source. The 3D model later in the film is not evidence.
+3. Scale for each sheet comes from the dome (76 ft), as described below. The elevation uses its own dimension strings.
+4. Python was run with `-I`. No new web sources were fetched.
+
+## The scale question
+
+The cross-section is labelled "SECTION - 21'0 WEST OF ℄". Two readings are possible.
+
+| | Adopted | Rejected |
+|---|---|---|
+| Meaning | The cut is 21 ft west of the dome centre. The arc is a 63.3 ft chord of the 76 ft dome. | The cut is through the dome centre. The arc is the full 76 ft. |
+| Cross-section scale | 8.98 px/ft | 7.49 px/ft |
+| Room width | 76.3 ft | 91.5 ft |
+
+Checks for the adopted reading:
+
+- Arc width over wall spacing is 569 / 685 = 0.831. A 21 ft offset in a 76 ft sphere gives 0.833.
+- On the dance-floor plan the outer circle (516 px) touches both side walls (524 px apart).
+- The plan and the longitudinal section are printed at one scale: dome centre to east wall is 625 px on the plan and 638 px on the section, in the same film frame. The section's dome arc is 525 px. That equals the plan's outer circle, not its inner ring (440 px).
+- Guard rails in the cross-section come to 3.3 ft.
+
+Checks against it:
+
+- The longitudinal section draws a roof line 58 to 64 ft above the dance floor. The cross-section gives 54.8 ft at the adopted scale and 65.7 ft at the rejected one.
+- The low-resolution plan in the bottom row shows a ring 0.83 of the wall spacing. It may be a plan at a higher level, where the dome is narrower.
+
+If the rejected reading were right, every cross-section figure below would be 20 percent larger. One legible dimension string or the tax-lot width would settle this.
+
+## Anchor consistency
+
+- **76 ft by 38 ft: consistent.** The arc at the cut is a semicircle: 284 px high against a half-width of 284.5 px. So the dome is a hemisphere with its equator at dance-floor level. This confirms the shape. It cannot confirm the 76 ft, because 76 ft sets the scale. The longitudinal section gives a height of 35 to 41 ft, depending on which line is the floor.
+- **4,800 sq ft: not consistent.** It needs a 78.2 ft circle (5,000 sq ft needs 79.8 ft). The whole footprint under a 76 ft dome is 4,536 sq ft. The flat floor inside the perimeter tiers measures about 65 ft across, about 3,300 sq ft.
+
+## Sheets
+
+| Sheet | What it is | Used |
+|---|---|---|
+| Cross-section | North-south section, 21 ft west of the dome centre. Roof trusses, old ceiling arch and pilasters, dome arc, two catwalks, platform, ducts, double stair to the lounge, footings. | Yes |
+| Longitudinal section | East-west section. Stage house at the west, dome, balcony at the east, raked floor under the platform. | Yes |
+| Plan at dance-floor level | Circle with perimeter tiers, a square on the diagonal, stage at the left, rooms at the right. | Yes |
+| Elevation | "ELEVATION FACING SECOND AVENUE", with storey heights. | Yes |
+| Framing plan | Diagonal grid of members inside a circle that touches two parallel lines 296 px apart. Probably the platform or dome support steel. | Circle-to-wall check only |
+| Projector tower | Section of the star machine: sphere on a lattice mast, truss arms for the light rings, mast continues below the floor. Four dimension strings, none legible. | No |
+| Plan, bottom row right | 16-sided ring and balcony seating. 1000 px copy only. | No |
+| Plan with seating rows and text block | Balcony-level plan. Too faint. | No |
+| Six ring plans, ring details, two bottom-left sheets | Light rings and geometry. | No |
+| Cutaway poster (separate) | Artist's projection. | Stacking order only |
+
+## Measurement table
+
+Heights are above the dance-floor surface. "±" combines reading error and scale error for the adopted scale. It does not include the 20 percent risk described above.
+
+### Cross-section (`images/9-…jpg`, 8.98 px/ft)
+
+| Value | px | Result | ± | State |
+|---|---|---|---|---|
+| Dome arc width at the cut | x 111 to 680 | 63.3 ft (the scale) | | inferred |
+| Arc apex / computed equator / deck top | y 231 / 515.5 / 512 | springing at 0.0 ft | 0.5 | inferred |
+| Inside wall faces | x 60 to 745 | width 76.3 ft | 2 | inferred |
+| Pilaster faces | x 100 to 695 | 66.2 ft clear; projection 4.5 ft | 1 | inferred |
+| Lounge floor | y 703 | −21.3 ft | 1.5 | inferred |
+| Floor around the platform | y 545 | −3.7 ft | 0.5 | inferred |
+| Deck depth | y 512 to 530 | 2.0 ft | 0.3 | inferred |
+| Dome skirt, top of lighting cove | y 465 | +5.2 ft | 0.7 | inferred |
+| Pilaster capital | y 400 | +12.5 ft | 1 | inferred |
+| Catwalk floor / top rail | y 300 / 260 | +23.6 / +28.1 ft | 1 | inferred |
+| Catwalk inner edges | x 200, 590 | 21.7 ft from the long axis; 30 ft from the dome axis | 1 | inferred |
+| Old ceiling crown at the cut | y 222 | +32.3 ft | 1.5 | inferred |
+| Truss bearing (wall top) | y 152 | +40.1 ft | 2 | inferred |
+| Roof ridge (truss top) | y 20 | +54.8 ft | 5 | inferred |
+| Ducts under the platform | x 272, 315, 472, 515; y 569 | 3 ft dia., 6.3 ft below the floor, 8.5 to 13.7 ft either side of the axis | 1 | inferred |
+| Ducts at the side walls | x 76, 715; y 569 | 3.6 ft dia., 35.6 ft either side | 1 | inferred |
+
+Labels read on this sheet: LIGHTING COVE, SEATING, RETURN AIR (at the dome base); DOME RETURN, LOUNGE SUPPLY (under the platform); LOUNGE RETURN (at the walls). A DOME SUPPLY label could not be confirmed.
+
+### Longitudinal section (film frame t = 8.0 s, 4K, 6.91 px/ft from the 525 px dome arc)
+
+| Value | px | Result | ± | State |
+|---|---|---|---|---|
+| Stage rear wall to east wall | x 2460 to 3705 | 180.2 ft | 4 | inferred |
+| Stage depth | x 2460 to 2665 | 29.7 ft | 2 | inferred |
+| Proscenium to east wall | x 2665 to 3705 | 150.6 ft | 4 | inferred |
+| Dome edges | x 2805, 3330 | centre at x 3067.5 | | inferred |
+| Dome centre from proscenium | | 58.3 ft | 3 | inferred |
+| Dome centre from east wall | | 92.3 ft (plan: 91.5) | 3 | inferred |
+| Balcony front from dome centre | x 3350 | 40.9 ft east | 2 | inferred |
+| Dome apex above floor line / deck line | y 707; 948 / 990 | 34.9 / 41.0 ft | 3 | inferred |
+| Lounge floor below deck line | y 1145 | 22.4 ft | 2 | inferred |
+| Roof line above deck line | y 548 | 64.0 ft | 4 | inferred |
+
+The same sheet on the hires poster gives 177 ft for the length (343 px at 1.93 px/ft).
+
+### Dance-floor plan (same film frame, 6.79 px/ft from the 516 px outer circle)
+
+| Value | px | Result | ± | State |
+|---|---|---|---|---|
+| Centre mark (small square) | (75, 340) | origin | | inferred |
+| Outer circle radius | 257 to 260 | 38 ft (the scale) | | inferred |
+| North and south walls | y 78, 602 | 77.2 ft apart; circle centred to 1 ft | 2 | inferred |
+| Inner ring radius | 220 | flat floor 64.8 ft across | 3 | inferred |
+| Perimeter tiers | 220 to 258 | 5.6 ft deep | 1.5 | inferred |
+| East wall | x 700 | 92 ft from the centre | 3 | inferred |
+| Stair blocks through the tiers | hatched, at NE and SE | on the diagonals | | inferred |
+
+### Elevation (`images/11-…jpg`)
+
+Dimension strings, each marked ±: 1st to 2nd floor **15'-0"**, 2nd to 3rd **10'-6"**, 3rd to 4th **10'-6"**. These three are legible and give 8.83, 9.10 and 8.90 px/ft. The 4th-to-roof and roof-to-gable strings cannot be read; they scale to 9.6 ft and 13.1 ft. Height to the top of the gable 58.7 ft ± 1.5. Width of the front 24.3 ft ± 1 (x 127 to 343).
+
+## Registration
+
+One frame: origin at the dome centre on the dance-floor surface. x = east (toward Second Avenue), y = up, z = south (toward East 6th Street).
+
+- **Theatre footprint:** interior box about 180 ft (x) by 76.5 ft (z). West wall at x = −87.9 ft, proscenium at x = −58.3 ft, east wall at x = +92.3 ft, side walls at z = ±38.2 ft.
+- **Cross-section:** the plane x = −21 ft. We do not know which way it looks, so north and south on that sheet cannot be told apart.
+- **Longitudinal section:** the plane z = 0 (assumed).
+- **Dance-floor plan:** y = 0. West at the left. North at the top is assumed.
+- **Booklet lounge plan:** y = −21 ft. Page up is west (BACK BAR on a curve like the stage front), page down is east (ENTRANCE, COAT CHECK). The photo is not rectified: the bar's inner square measures 123, 116, 127 and 118 px on its four sides, so perspective is about 5 percent there. Scale from the thick side walls, 1,155 px apart, taken as the room width: 15 px/ft. Origin tied to the square BAR, taken as the star-machine shaft. With this tie the MEZZ stairs are 29 to 54 ft west of the dome centre, but the cross-section cuts stairs at 21 ft west. The east-west tie is good to about 10 ft only.
+- **Orientation** is inferred: the section label says "west of ℄", so the long axis runs east-west; the lobby at 105 Second Avenue leads to the rear of the house, so the balcony end is the east end.
+- **Second Avenue:** not tied. No sheet seen shows the lobby building and the auditorium together.
+
+## Sound system
+
+Two configurations. They are not reconciled.
+
+**Early (date not established).** Tim Smith, writing in 2013 (first visit February 1982): 336 speakers in 96 groups; quadraphonic through an Audionics Space and Image Composer; 14 amplifier channels per quadrant; "26,000 watts per channel" (almost certainly the total); 146 dB at the dome centre (a claim); three turntables on a 1,500 lb isolated slab. The earlier project note calls this "the 1980 member pack". None of the saved pack images carries the text, so that is not confirmed.
+
+**1987.** Sound & Communications, October 1987, page images read: 630 speakers in the dome; "four-speaker systems on the floor"; 52 channels in 32 BGW amplifiers (text) but 23 BGW 750B plus 5 BGW 750C in the caption (28); 4 UREI 539 equalisers; 4 Pioneer D-23 crossovers; 32,000 W rms; Eminence, Philips and JBL components; no compression drivers or horns from 100 Hz to 20 kHz; 16 ft exponential folded horns below 100 Hz; quadraphonic; no delays in normal use.
+
+**Positions.** None. Zones recorded without position:
+
+- behind the dome skin, all round the floor (Leslie; the 1987 article);
+- "coffin" cabinets 12 to 14 ft long and 2 ft tall, outside the dome (Leslie);
+- bass cabinets in the bottom rows of seating (Lederer, of Graebar clubs in general; the drawings do show perimeter seating with return air under it);
+- tweeter arrays over the floor (Lederer, general);
+- amplifier room in the old organ loft (Leslie);
+- speakers on the floor (1987).
+
+Leslie's passage about sub-bass columns in two corners and a corner DJ booth describes 12 West, not the Saint. Do not use it here.
+
+## Zhou model comparison
+
+All 120 one-second frames were viewed (`/private/tmp/claude-501/s/204312490967/scratchpad/saint-frames/`, temporary). The model is a check, not a source.
+
+- **Agrees with the drawings:** triangulated dome on a steel table above the lounge; old pilasters and ceiling arch kept; dark skirt with a glowing cove at the dome base; stairs through portals in the base; central lift with light ring and projector; catwalk and steel outside the dome skin.
+- **Not supported by the sheets we can read:** lighting towers on poles inside the perimeter; finishes and furniture.
+- **Cannot be compared:** the film gives no way to measure the model, so its wall clearance and floor levels are unknown. The model file would be needed.
+- **Silent:** no loudspeaker, bass horn or amplifier room is modelled.
+
+## Contradictions kept
+
+- 336 speakers (Smith) against 630 (1987) against "nearly 500" (NYC LGBT Sites, RBMA).
+- 32 BGW amplifiers (1987 text) against 28 (1987 caption).
+- 52 channels (1987) against 4 x 14 = 56 (Smith).
+- 26,000 W (Smith, RBMA) against 32,000 W rms (1987).
+- 4,800 sq ft (most sources) against 5,000 sq ft (Wikipedia) against 4,536 sq ft maximum from the drawings.
+- Roof height: 54.8 ft (cross-section) against 58 to 64 ft (longitudinal section).
+- Stair position: 21 ft west of centre (cross-section) against 29 to 54 ft (booklet plan as registered).
+- The roof steel drawn in the cross-section sits about 1 ft inside the dome arc, so not all of it is in the cut plane.
+- The old ceiling crown at the cut (+32.3 ft) is below the dome apex (+38 ft).
+- Theatre seats: 2,830 (Cinema Treasures) against 2,654 (Wikipedia).
+
+## Missing
+
+- Every loudspeaker position, the number and place of the bass horns, the DJ booth, the organ loft.
+- Any acoustic measurement.
+- The dome's perforation pattern and open area.
+- Star-machine height and travel; light-ring sizes.
+- Balcony levels; lobby position; which way the cross-section looks.
+- Tax-lot dimensions.
+
+## Documents that would most reduce uncertainty
+
+1. **A full-resolution copy of the poster or the architectural booklet** (Saint Foundation; Victor Simonelli archive; Stonewall National Museum; NYU Fales MSS.418). One legible dimension string on the cross-section or plan settles the scale question and turns most "inferred" rows into "documented". The booklet also has the second-level and balcony plans.
+2. **Peter Spar's sound drawings, or the press that described the system at opening:** After Dark (January and May 1981) and Blueboy, "Power Behind the Dome" (December 1981). These are the only leads for speaker positions and for the source of the 336 figure. Barry Lederer is the contact for Spar's papers.
+3. **A building record for the 1926 theatre:** the tax-lot dimensions and the Department of Buildings file, or Xuri Zhou's model file with his sources. Either gives the room width without the dome.
+
+## Validation
+
+`tools/build.py` loads only the Paradise Garage snapshot, so it does not read `saint-1980.json`. The Saint sources are in their own file because `build.py` copies `sources/manifest.json` into `viewer/model.json`; adding to it would make the built viewer model stale. `measure/check_saint.py` runs the unchanged `build.walk` and `build.check_refs` rules over the Saint file: 75 parameters, every non-unknown value has a source and a valid locator.
+
+## Addendum, 21 Dec 2026: lot dimensions resolve the scale ambiguity
+
+NYC MapPLUTO (open data, dataset 64uk-42ks), Manhattan Block 462:
+- Lot 35, 223 East 6th Street: the 1996 apartment building on the demolished auditorium site. Lot front **191.17 ft** on East 6th Street, lot depth **90.88 ft**.
+- Lot 29, 105 Second Avenue: the front building. 24 ft front, 100 ft deep. This matches the 1926 certificate of occupancy ("24' front").
+- Lots 15–17 on East 7th Street have a depth of 90.83 ft, so the block's mid-line falls at about 90.9 ft from 6th Street. The auditorium lot's depth is therefore the full half-block and has not been altered.
+
+What it shows:
+- The auditorium's outer north–south dimension cannot exceed about 90.9 ft. **That rules out the alternative reading (cut through the centre, room 91.5 ft wide inside)** and supports the adopted reading: cut 21 ft west of the centre line, room 76.5 ft wide. The remaining ~14 ft would be walls plus side exit passages.
+- The adopted 180 ft interior length fits inside the 191 ft lot front.
+- Caveat: these are 1996 merged-lot figures. Confirm them against the 1926 tax map, or Lots 31–37 before the merger.
+- Evidence state for room width: inferred, now consistent with the lot. It is no longer ambiguous.
