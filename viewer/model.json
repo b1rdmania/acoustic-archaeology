@@ -980,15 +980,19 @@
   {
    "equipment": "levan",
    "id": "nw-L",
-   "note": "Plan top-left corner group.",
+   "note": "Plan top-left corner group. Drawn with the 8 ft extension fitted (as in Fig. 3) so that both Ultimas can stand on it. Moved 0.52 m from its Fig. 4 glyph centre (plan px 55, 50) so the cabinet, drawn with its 8 ft extension, stays inside the room.",
    "position": [
-    -8.0883,
+    -7.6695,
     0.0,
-    -11.8113
+    -11.511
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -996,7 +1000,7 @@
    "size": [
     1.3003,
     1.0668,
-    1.1307
+    2.4384
    ],
    "state": "inferred",
    "states": {
@@ -1008,14 +1012,20 @@
   {
    "equipment": "ultima",
    "id": "nw-U1",
+   "note": "Stands on nw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (93, 57).",
+   "on": "nw-L",
    "position": [
-    -7.0482,
-    0.0,
-    -11.6072
+    -7.2897,
+    1.0668,
+    -11.8908
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1027,6 +1037,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1035,14 +1046,20 @@
   {
    "equipment": "ultima",
    "id": "nw-U2",
+   "note": "Stands on nw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (68, 82).",
+   "on": "nw-L",
    "position": [
-    -7.7325,
-    0.0,
-    -10.8781
+    -8.0493,
+    1.0668,
+    -11.1312
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1054,6 +1071,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1062,15 +1080,19 @@
   {
    "equipment": "levan",
    "id": "ne-L",
-   "note": "Plan top-right corner group.",
+   "note": "Plan top-right corner group. Drawn with the 8 ft extension fitted (as in Fig. 3) so that both Ultimas can stand on it. Moved 0.55 m from its Fig. 4 glyph centre (plan px 650, 55) so the cabinet, drawn with its 8 ft extension, stays inside the room.",
    "position": [
-    8.1978,
+    7.6695,
     0.0,
-    -11.6655
+    -11.511
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1078,7 +1100,7 @@
    "size": [
     1.3003,
     1.0668,
-    1.1307
+    2.4384
    ],
    "state": "inferred",
    "states": {
@@ -1090,14 +1112,20 @@
   {
    "equipment": "ultima",
    "id": "ne-U1",
+   "note": "Stands on ne-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (609, 60).",
+   "on": "ne-L",
    "position": [
-    7.0756,
-    0.0,
-    -11.5197
+    7.2897,
+    1.0668,
+    -11.8908
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1109,6 +1137,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1117,14 +1146,20 @@
   {
    "equipment": "ultima",
    "id": "ne-U2",
+   "note": "Stands on ne-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (632, 85).",
+   "on": "ne-L",
    "position": [
-    7.7051,
-    0.0,
-    -10.7906
+    8.0493,
+    1.0668,
+    -11.1312
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1136,6 +1171,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1172,14 +1208,20 @@
   {
    "equipment": "ultima",
    "id": "sw-U",
+   "note": "Stands on sw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (78, 722).",
+   "on": "sw-L",
    "position": [
-    -7.4588,
-    0.0,
-    7.7867
+    -7.9241,
+    1.0668,
+    8.4575
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1191,6 +1233,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1227,14 +1270,20 @@
   {
    "equipment": "ultima",
    "id": "se-U",
+   "note": "Stands on se-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (615, 730).",
+   "on": "se-L",
    "position": [
-    7.2398,
-    0.0,
-    8.0201
+    7.7325,
+    1.0668,
+    8.7491
    ],
    "refs": [
     {
      "loc": "fig4",
+     "source": "aes1980"
+    },
+    {
+     "loc": "fig3",
      "source": "aes1980"
     }
    ],
@@ -1246,6 +1295,7 @@
    ],
    "state": "inferred",
    "states": {
+    "elevation": "inferred",
     "footprint": "inferred",
     "height": "inferred",
     "position": "inferred"
@@ -1254,10 +1304,11 @@
   {
    "equipment": "waldorf",
    "id": "w-W1",
+   "note": "Moved 0.27 m from its Fig. 4 glyph centre (plan px 60, 372) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -7.9515,
+    -8.2197,
     0.0,
-    -2.4206
+    -2.4352
    ],
    "refs": [
     {
@@ -1281,8 +1332,9 @@
   {
    "equipment": "klipsch",
    "id": "w-K",
+   "note": "Moved 0.22 m from its Fig. 4 glyph centre (plan px 72, 400) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -7.623,
+    -7.404,
     0.0,
     -1.604
    ],
@@ -1308,10 +1360,11 @@
   {
    "equipment": "waldorf",
    "id": "w-W2",
+   "note": "Moved 0.18 m from its Fig. 4 glyph centre (plan px 54, 425) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -8.1157,
+    -8.2197,
     0.0,
-    -0.8749
+    -0.732
    ],
    "refs": [
     {
@@ -1335,10 +1388,11 @@
   {
    "equipment": "unlabelled-cell",
    "id": "w-c1",
+   "note": "Moved 0.11 m from its Fig. 4 glyph centre (plan px 88, 352) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -7.1851,
+    -7.0783,
     0.0,
-    -3.0039
+    -2.963
    ],
    "refs": [
     {
@@ -1362,10 +1416,11 @@
   {
    "equipment": "unlabelled-cell",
    "id": "w-c2",
+   "note": "Moved 0.02 m from its Fig. 4 glyph centre (plan px 84, 452) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -7.2946,
+    -7.2781,
     0.0,
-    -0.0875
+    -0.0758
    ],
    "refs": [
     {
@@ -1389,10 +1444,11 @@
   {
    "equipment": "small-sub",
    "id": "w-SB1",
+   "note": "Moved 0.22 m from its Fig. 4 glyph centre (plan px 110, 330) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -6.5829,
+    -6.4406,
     0.0,
-    -3.6455
+    -3.8146
    ],
    "refs": [
     {
@@ -1416,10 +1472,11 @@
   {
    "equipment": "small-sub",
    "id": "w-SB2",
+   "note": "Moved 0.02 m from its Fig. 4 glyph centre (plan px 140, 304) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    -5.7617,
+    -5.7453,
     0.0,
-    -4.4037
+    -4.4183
    ],
    "refs": [
     {
@@ -1443,10 +1500,11 @@
   {
    "equipment": "waldorf",
    "id": "e-W1",
+   "note": "Moved 0.27 m from its Fig. 4 glyph centre (plan px 645, 383) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    8.061,
+    8.2197,
     0.0,
-    -2.0998
+    -2.3156
    ],
    "refs": [
     {
@@ -1470,10 +1528,11 @@
   {
    "equipment": "klipsch",
    "id": "e-K",
+   "note": "Moved 0.30 m from its Fig. 4 glyph centre (plan px 631, 402) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    7.6778,
+    7.3821,
     0.0,
-    -1.5457
+    -1.5107
    ],
    "refs": [
     {
@@ -1497,10 +1556,11 @@
   {
    "equipment": "waldorf",
    "id": "e-W2",
+   "note": "Moved 0.16 m from its Fig. 4 glyph centre (plan px 647, 427) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    8.1157,
+    8.2197,
     0.0,
-    -0.8166
+    -0.6999
    ],
    "refs": [
     {
@@ -1524,10 +1584,11 @@
   {
    "equipment": "unlabelled-cell",
    "id": "e-c1",
+   "note": "Moved 0.08 m from its Fig. 4 glyph centre (plan px 622, 352) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    7.4314,
+    7.3767,
     0.0,
-    -3.0039
+    -3.0622
    ],
    "refs": [
     {
@@ -1551,10 +1612,11 @@
   {
    "equipment": "unlabelled-cell",
    "id": "e-c2",
+   "note": "Moved 0.20 m from its Fig. 4 glyph centre (plan px 622, 450) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit.",
    "position": [
-    7.4314,
+    7.2699,
     0.0,
-    -0.1458
+    -0.0262
    ],
    "refs": [
     {
@@ -1594,60 +1656,6 @@
     0.6784,
     0.9,
     0.6219
-   ],
-   "state": "unknown",
-   "states": {
-    "footprint": "inferred",
-    "height": "unknown",
-    "position": "inferred"
-   }
-  },
-  {
-   "equipment": "crossed-square",
-   "id": "x-w",
-   "position": [
-    -2.5319,
-    0.0,
-    -1.6915
-   ],
-   "refs": [
-    {
-     "loc": "fig4",
-     "source": "aes1980"
-    }
-   ],
-   "rot_deg": 0,
-   "size": [
-    0.6219,
-    5.0,
-    0.6784
-   ],
-   "state": "unknown",
-   "states": {
-    "footprint": "inferred",
-    "height": "unknown",
-    "position": "inferred"
-   }
-  },
-  {
-   "equipment": "crossed-square",
-   "id": "x-e",
-   "position": [
-    6.1997,
-    0.0,
-    -1.604
-   ],
-   "refs": [
-    {
-     "loc": "fig4",
-     "source": "aes1980"
-    }
-   ],
-   "rot_deg": 0,
-   "size": [
-    0.6219,
-    5.0,
-    0.6784
    ],
    "state": "unknown",
    "states": {
@@ -1913,6 +1921,16 @@
   {
    "item": "Horn flares drawn as triangles beside the corner U cells",
    "reason": "Purpose not stated; shown as part of the corner group only.",
+   "refs": [
+    {
+     "loc": "fig4",
+     "source": "aes1980"
+    }
+   ]
+  },
+  {
+   "item": "Two crossed squares near the centre line of Fig. 4",
+   "reason": "Not in the legend. Bernstein's 1979 dance-floor photo shows a square column on the floor, so they are probably structural columns (inferred). Left out of the model so they are not read as speakers. Fig. 4 positions: plan px (258, 397) and (577, 400).",
    "refs": [
     {
      "loc": "fig4",

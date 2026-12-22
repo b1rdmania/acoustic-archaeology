@@ -411,6 +411,16 @@
         }
       ],
       "reason": "Purpose not stated; shown as part of the corner group only."
+    },
+    {
+      "item": "Two crossed squares near the centre line of Fig. 4",
+      "refs": [
+        {
+          "source": "aes1980",
+          "loc": "fig4"
+        }
+      ],
+      "reason": "Not in the legend. Bernstein's 1979 dance-floor photo shows a square column on the floor, so they are probably structural columns (inferred). Left out of the model so they are not read as speakers. Fig. 4 positions: plan px (258, 397) and (577, 400)."
     }
   ],
   "instances": [
@@ -418,15 +428,16 @@
       "id": "nw-L",
       "equipment": "levan",
       "plan_px": [
-        55,
-        50
+        70.3,
+        60.3
       ],
       "rot_deg": 45,
       "footprint_px": [
         46,
         40
       ],
-      "note": "Plan top-left corner group."
+      "note": "Plan top-left corner group. Drawn with the 8 ft extension fitted (as in Fig. 3) so that both Ultimas can stand on it. Moved 0.52 m from its Fig. 4 glyph centre (plan px 55, 50) so the cabinet, drawn with its 8 ft extension, stays inside the room.",
+      "extension": true
     },
     {
       "id": "nw-U1",
@@ -439,7 +450,10 @@
       "footprint_px": [
         38,
         38
-      ]
+      ],
+      "on": "nw-L",
+      "slot": -1,
+      "note": "Stands on nw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (93, 57)."
     },
     {
       "id": "nw-U2",
@@ -452,21 +466,25 @@
       "footprint_px": [
         38,
         38
-      ]
+      ],
+      "on": "nw-L",
+      "slot": 1,
+      "note": "Stands on nw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (68, 82)."
     },
     {
       "id": "ne-L",
       "equipment": "levan",
       "plan_px": [
-        650,
-        55
+        630.7,
+        60.3
       ],
       "rot_deg": -45,
       "footprint_px": [
         46,
         40
       ],
-      "note": "Plan top-right corner group."
+      "note": "Plan top-right corner group. Drawn with the 8 ft extension fitted (as in Fig. 3) so that both Ultimas can stand on it. Moved 0.55 m from its Fig. 4 glyph centre (plan px 650, 55) so the cabinet, drawn with its 8 ft extension, stays inside the room.",
+      "extension": true
     },
     {
       "id": "ne-U1",
@@ -479,7 +497,10 @@
       "footprint_px": [
         38,
         38
-      ]
+      ],
+      "on": "ne-L",
+      "slot": -1,
+      "note": "Stands on ne-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (609, 60)."
     },
     {
       "id": "ne-U2",
@@ -492,7 +513,10 @@
       "footprint_px": [
         38,
         38
-      ]
+      ],
+      "on": "ne-L",
+      "slot": 1,
+      "note": "Stands on ne-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (632, 85)."
     },
     {
       "id": "sw-L",
@@ -519,7 +543,10 @@
       "footprint_px": [
         40,
         30
-      ]
+      ],
+      "on": "sw-L",
+      "slot": 0,
+      "note": "Stands on sw-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (78, 722)."
     },
     {
       "id": "se-L",
@@ -546,163 +573,178 @@
       "footprint_px": [
         40,
         30
-      ]
+      ],
+      "on": "se-L",
+      "slot": 0,
+      "note": "Stands on se-L, as the Ultima stands on the Levan in Fig. 3. Fig. 4 draws U beside L; its glyph centre was plan px (615, 730)."
     },
     {
       "id": "w-W1",
       "equipment": "waldorf",
       "plan_px": [
-        60,
-        372
+        50.2,
+        371.5
       ],
       "rot_deg": 35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.27 m from its Fig. 4 glyph centre (plan px 60, 372) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-K",
       "equipment": "klipsch",
       "plan_px": [
-        72,
-        400
+        80.0,
+        400.0
       ],
       "rot_deg": 0,
       "footprint_px": [
         20,
         44
-      ]
+      ],
+      "note": "Moved 0.22 m from its Fig. 4 glyph centre (plan px 72, 400) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-W2",
       "equipment": "waldorf",
       "plan_px": [
-        54,
-        425
+        50.2,
+        429.9
       ],
       "rot_deg": -35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.18 m from its Fig. 4 glyph centre (plan px 54, 425) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-c1",
       "equipment": "unlabelled-cell",
       "plan_px": [
-        88,
-        352
+        91.9,
+        353.4
       ],
       "rot_deg": 35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.11 m from its Fig. 4 glyph centre (plan px 88, 352) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-c2",
       "equipment": "unlabelled-cell",
       "plan_px": [
-        84,
-        452
+        84.6,
+        452.4
       ],
       "rot_deg": -35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.02 m from its Fig. 4 glyph centre (plan px 84, 452) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-SB1",
       "equipment": "small-sub",
       "plan_px": [
-        110,
-        330
+        115.2,
+        324.2
       ],
       "rot_deg": -40,
       "footprint_px": [
         32,
         24
-      ]
+      ],
+      "note": "Moved 0.22 m from its Fig. 4 glyph centre (plan px 110, 330) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "w-SB2",
       "equipment": "small-sub",
       "plan_px": [
-        140,
-        304
+        140.6,
+        303.5
       ],
       "rot_deg": -40,
       "footprint_px": [
         32,
         24
-      ]
+      ],
+      "note": "Moved 0.02 m from its Fig. 4 glyph centre (plan px 140, 304) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-W1",
       "equipment": "waldorf",
       "plan_px": [
-        645,
-        383
+        650.8,
+        375.6
       ],
       "rot_deg": -35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.27 m from its Fig. 4 glyph centre (plan px 645, 383) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-K",
       "equipment": "klipsch",
       "plan_px": [
-        631,
-        402
+        620.2,
+        403.2
       ],
       "rot_deg": 0,
       "footprint_px": [
         20,
         44
-      ]
+      ],
+      "note": "Moved 0.30 m from its Fig. 4 glyph centre (plan px 631, 402) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-W2",
       "equipment": "waldorf",
       "plan_px": [
-        647,
-        427
+        650.8,
+        431.0
       ],
       "rot_deg": 35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.16 m from its Fig. 4 glyph centre (plan px 647, 427) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-c1",
       "equipment": "unlabelled-cell",
       "plan_px": [
-        622,
-        352
+        620.0,
+        350.0
       ],
       "rot_deg": -35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.08 m from its Fig. 4 glyph centre (plan px 622, 352) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-c2",
       "equipment": "unlabelled-cell",
       "plan_px": [
-        622,
-        450
+        616.1,
+        454.1
       ],
       "rot_deg": 35,
       "footprint_px": [
         40,
         38
-      ]
+      ],
+      "note": "Moved 0.20 m from its Fig. 4 glyph centre (plan px 622, 450) so it does not overlap its neighbours; the glyphs are drawn closer than full-size cabinets fit."
     },
     {
       "id": "e-SB",
@@ -715,32 +757,6 @@
       "footprint_px": [
         24,
         22
-      ]
-    },
-    {
-      "id": "x-w",
-      "equipment": "crossed-square",
-      "plan_px": [
-        258,
-        397
-      ],
-      "rot_deg": 0,
-      "footprint_px": [
-        22,
-        24
-      ]
-    },
-    {
-      "id": "x-e",
-      "equipment": "crossed-square",
-      "plan_px": [
-        577,
-        400
-      ],
-      "rot_deg": 0,
-      "footprint_px": [
-        22,
-        24
       ]
     },
     {

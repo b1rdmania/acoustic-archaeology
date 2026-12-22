@@ -151,13 +151,54 @@ class Model(unittest.TestCase):
         for i in self.model["instances"]:
             if i["equipment"] == "levan":
                 self.assertLess(abs(i["size"][0] - w_in) / w_in, 0.10, i["id"])
+                if "fig3" in [r.get("loc") for r in i["refs"]]:
+                    continue  # drawn with the 8 ft extension, wider than the base bin
                 self.assertLess(abs(i["size"][2] - d_in) / d_in, 0.10, i["id"])
 
     def test_fig4_glyph_counts(self):
         # Pins the transcription of Fig. 4. If a count changes, update the questions too.
         c = Counter(i["equipment"] for i in self.model["instances"])
         self.assertEqual(c, Counter({"levan": 4, "ultima": 6, "waldorf": 4, "klipsch": 2, "small-sub": 3,
-                                     "tweeter-array": 6, "unlabelled-cell": 4, "crossed-square": 2}))
+                                     "tweeter-array": 6, "unlabelled-cell": 4}))
+
+    def test_no_cabinets_overlap(self):
+        # Standing cabinets that share height must not occupy the same floor area.
+        import export
+        floor = [i for i in self.model["instances"] if not export.hung(i)]
+        def area(p):
+            return abs(sum(p[k][0] * p[(k + 1) % len(p)][1] - p[(k + 1) % len(p)][0] * p[k][1] for k in range(len(p)))) / 2
+        def clip(subj, clipper):
+            out = subj
+            for k in range(len(clipper)):
+                a, b = clipper[k], clipper[(k + 1) % len(clipper)]
+                side = lambda p: (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+                inp, out = out, []
+                for j in range(len(inp)):
+                    p, q = inp[j], inp[(j + 1) % len(inp)]
+                    if side(q) >= 0:
+                        if side(p) < 0:
+                            out.append(cut(p, q, a, b))
+                        out.append(q)
+                    elif side(p) >= 0:
+                        out.append(cut(p, q, a, b))
+                if not out:
+                    return []
+            return out
+        def cut(p, q, a, b):
+            x1, y1, x2, y2, x3, y3, x4, y4 = *p, *q, *a, *b
+            den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+            t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / den
+            return (x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+        def ccw(p):
+            return p if sum(p[k][0] * p[(k + 1) % len(p)][1] - p[(k + 1) % len(p)][0] * p[k][1] for k in range(len(p))) > 0 else p[::-1]
+        for a in range(len(floor)):
+            for b in range(a + 1, len(floor)):
+                A, B = floor[a], floor[b]
+                (a0, a1), (b0, b1) = export.y_range(A), export.y_range(B)
+                if min(a1, b1) - max(a0, b0) <= 1e-3:
+                    continue
+                inter = clip(ccw(export.footprint(A)), ccw(export.footprint(B)))
+                self.assertLess(area(inter) if len(inter) > 2 else 0, 1e-3, (A["id"], B["id"]))
 
     def test_count_mismatches_have_questions(self):
         qs = {q["id"] for q in self.model["questions"]}

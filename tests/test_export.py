@@ -31,7 +31,7 @@ class Exports(unittest.TestCase):
     def test_plan_has_room_and_every_floor_mark(self):
         plan = FILES["plan.dxf"]
         self.assertTrue(plan.startswith("0\nSECTION") and plan.endswith("EOF\n"))
-        hung = sum(1 for i in M["instances"] if i["position"][1] > 0)
+        hung = sum(1 for i in M["instances"] if export.hung(i))
         floor = len(M["instances"]) - hung
         self.assertEqual(dxf_entities(plan, "CIRCLE"), hung)
         # 4 room edges + stage edges + 4 per floor cabinet + 2 dimension lines

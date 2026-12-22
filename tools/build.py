@@ -126,6 +126,8 @@ def validate(data):
         x, y = inst["plan_px"]
         if not (cal["x0"] <= x <= cal["x1"] and cal["y0"] <= y <= cal["y1"]):
             errs.append(f"{w}: plan position outside the room outline")
+        if inst.get("on") and inst["on"] not in {i["id"] for i in v["instances"]}:
+            errs.append(f"{w}: stands on unknown instance {inst['on']!r}")
         if inst["equipment"] not in HEIGHT_KEY:
             errs.append(f"{w}: no height rule for {inst['equipment']}")
     s = data["signal"]
@@ -224,7 +226,27 @@ def build(data):
             # footprint px measured along the glyph's own axes; scale by the mean plan scale
             s = (sx + sy) / 2
             out["size"] = [r4(fw * s), r4(h), r4(fd * s)]
+        if inst.get("extension"):
+            # 8 ft mouth extension fitted (Fig. 3): the cabinet is drawn as wide as the mouth, across its depth axis
+            mw = e["params"]["mouth_width"]
+            out["size"][2] = r4(mw["si"]["value"])
+            out["refs"].append({"source": "aes1980", "loc": "fig3"})
         instances.append(out)
+
+    # cabinets standing on another cabinet (Fig. 3: Ultima on Levan), placed side by side across its depth axis
+    by_id = {i["id"]: i for i in instances}
+    for inst, out in zip(v["instances"], instances):
+        if not inst.get("on"):
+            continue
+        base = by_id[inst["on"]]
+        r = math.radians(base["rot_deg"])
+        off = inst.get("slot", 0) * out["size"][0] / 2
+        out["position"] = [r4(base["position"][0] - off * math.sin(r)), r4(base["size"][1]),
+                           r4(base["position"][2] + off * math.cos(r))]
+        out["rot_deg"] = base["rot_deg"]
+        out["on"] = base["id"]
+        out["states"]["elevation"] = "inferred"
+        out["refs"].append({"source": "aes1980", "loc": "fig3"})
 
     features = []
     for f in v["features"]:

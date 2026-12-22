@@ -181,3 +181,9 @@ What the frames show:
   - University of Delaware Special Collections lists a Radio Days (Orion 1987) item, probably press material.
   - Orion's records went to MGM.
   - The Library of Congress Stiga collection has Loquasto designs, but none for Radio Days.
+
+## Model fix, 22 Dec: stacks and columns
+
+- **Columns removed from the model.** The two crossed squares on Fig. 4 are probably columns (Bernstein 1979), but they were drawn as 5 m posts that read like speakers. They are now listed under "not modelled", with their Fig. 4 positions.
+- **Corner stacks stand up.** Each corner Ultima now stands on its Levan, as in Fig. 3. The stacks are about 2.9 m tall, close to the eyewitness "about 2.5 m". The two north corners carry two Ultimas each, so those Levans are drawn with the 8 ft extension (I).
+- **No cabinet overlaps another now.** The Fig. 4 symbols are drawn closer together than full-size cabinets fit. Each wall cabinet was moved apart by 0.02 to 0.30 m, and each move is recorded in its note. A test now fails if any two cabinets overlap.
