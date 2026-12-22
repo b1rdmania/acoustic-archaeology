@@ -228,3 +228,4 @@ The Saint now has a scroll-driven arrival page, `viewer/saint.html`. It reads `v
   - a double stair through a mezzanine landing.
 
   The page now draws the old house floor at lounge level, a deck and steel frame under the dome, the two platforms and the stair. The route goes in at street level through the lounge and up the stair. Column and stair positions are placeholders (U). The red light lines on the frame are scenery after the tour. The tour is a visual reference, not evidence.
+- **Projector tower (22 Dec).** Added to the page. Its form comes from Terrell's projector-tower section: a star-machine sphere on a lattice mast, truss arms carrying a ring of lights, and the mast continuing below the floor to a lift. All sizes are placeholders proportioned after the 2020 tour, because the drawing's four dimension strings are illegible: ring about 20 ft across at 16 ft, sphere at about 23 ft. The moving beams are scenery.

@@ -205,6 +205,47 @@ const lounge = new THREE.PointLight(0xffa060, 35, 26, 1.5); lounge.position.set(
   }
 }
 
+// ---------- the projector tower: star machine and light ring ----------
+// Terrell's projector-tower section shows a sphere on a lattice mast, truss arms carrying the
+// light rings, and the mast running on below the floor (a lift). Its four dimension strings are
+// illegible, so every size here is a placeholder, proportioned after the 2020 virtual tour.
+const rig = new THREE.Group(); dome.add(rig);
+const rigMat = new THREE.MeshStandardMaterial({ color: 0x8c8c94, metalness: 0.9, roughness: 0.3 });
+const RING_Y = 4.9, RING_R = 3.0, SPHERE_Y = 7.0;
+rig.add(tag(boxAt(-0.18, 0.18, ly, RING_Y, -0.18, 0.18, rigMat), 'unknown'));
+for (let k = 0; k < 8; k++) {
+  const a = (k / 8) * Math.PI * 2;
+  const arm = tag(boxAt(0, RING_R, -0.06, 0.06, -0.06, 0.06, rigMat), 'unknown');
+  arm.position.y = RING_Y; arm.rotation.y = -a; rig.add(arm);
+}
+const ring = tag(new THREE.Mesh(new THREE.TorusGeometry(RING_R, 0.09, 10, 96), rigMat), 'unknown');
+ring.rotation.x = Math.PI / 2; ring.position.y = RING_Y; rig.add(ring);
+const fixtures = [];
+for (let k = 0; k < 36; k++) {
+  const a = (k / 36) * Math.PI * 2;
+  const m = new THREE.MeshStandardMaterial({ color: 0x222222, metalness: 0.6, roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0 });
+  const f = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.32, 10), m);
+  f.position.set(RING_R * Math.cos(a), RING_Y + 0.2, RING_R * Math.sin(a)); f.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6);
+  rig.add(f); fixtures.push({ m, a });
+}
+rig.add(tag(boxAt(-0.12, 0.12, RING_Y, SPHERE_Y - 0.6, -0.12, 0.12, rigMat), 'unknown'));
+const starBall = tag(new THREE.Mesh(new THREE.SphereGeometry(0.65, 32, 20), new THREE.MeshStandardMaterial({ color: 0xb0b4c0, metalness: 1, roughness: 0.15, emissive: 0x6a7cff, emissiveIntensity: 0.15 })), 'unknown');
+starBall.position.y = SPHERE_Y; rig.add(starBall);
+for (let k = 0; k < 40; k++) {   // projector lenses
+  const u = Math.acos(1 - 2 * ((k + 0.5) / 40)), v = k * 2.39996;
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff4e0 }));
+  d.position.set(0.66 * Math.sin(u) * Math.cos(v), SPHERE_Y + 0.66 * Math.cos(u), 0.66 * Math.sin(u) * Math.sin(v)); rig.add(d);
+}
+// moving beams from the ring: scenery, a picture of the show
+const beams = [];
+for (let k = 0; k < 8; k++) {
+  const m = new THREE.MeshBasicMaterial({ color: [0xff4d9a, 0x5c8dff, 0xffb34d, 0x4dffd2][k % 4], transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const g = new THREE.ConeGeometry(0.9, 9, 24, 1, true); g.translate(0, -4.5, 0);
+  const beam = new THREE.Mesh(g, m); const holder = new THREE.Group();
+  const a = (k / 8) * Math.PI * 2; holder.position.set(RING_R * Math.cos(a), RING_Y, RING_R * Math.sin(a));
+  holder.add(beam); rig.add(holder); beams.push({ holder, beam, m, a, k });
+}
+
 // ---------- the sound: zones only, no positions ----------
 const zones = [];
 { // behind the dome skin, all round the dance floor (height and spacing unknown)
@@ -311,7 +352,7 @@ const keys = [
   { t: 2.3, p: V(ex, D.lounge_y + 1.7, -F.lot_depth + 3), l: V(D.cx, D.y + 2, D.cz) },
   { t: 2.6, p: V(D.cx + 7, D.lounge_y + 1.7, D.cz + R + 8), l: V(D.cx, D.y + 3, D.cz) },
   { t: 2.82, p: V(D.cx + 2.2, D.y + 1.0, D.cz + R + 2.5), l: V(D.cx, D.y + 3, D.cz) },
-  { t: 3.0, p: V(D.cx + 2.5, D.y + 1.7, D.cz + 5.5), l: V(D.cx - 3, D.y + 8.5, D.cz - 6) },
+  { t: 3.0, p: V(D.cx + 6.5, D.y + 1.7, D.cz + 6.5), l: V(D.cx - 1, D.y + 5.8, D.cz - 1) },
   { t: 4.0, p: V(52, 40, -2), l: V(14, 6, -56) },
 ];
 for (const [t, hold] of [[0, 0.3], [1, 0.25], [2, 0.15], [3, 0.4]]) {
@@ -379,6 +420,13 @@ function frame() {
   } else {
     domeLight.color.setHex(0xffffff); domeLight.intensity = 14; floorLight.intensity = 0; bloom.strength = 0.25;
   }
+  for (const f of fixtures) f.m.emissiveIntensity = showEvidence ? 0 : (Math.sin(f.a * 4 + time * 3) > 0.3 ? 2.5 : 0.2) * (0.4 + 0.6 * kick);
+  for (const b of beams) {
+    b.m.opacity = showEvidence ? 0 : 0.1 + 0.08 * kick;
+    const sw = reduce ? 0 : time * 0.6 + b.k;
+    b.holder.rotation.set(Math.PI + 0.9 * Math.sin(sw) * 0.8 + 0.5, -b.a + Math.sin(sw * 0.7) * 0.6, 0);
+  }
+  rig.rotation.y = reduce ? 0 : time * 0.05;
   starMat.opacity = showEvidence ? 0.15 : 0.75 + 0.2 * Math.sin(time * 0.7);
   dome.children.forEach(c => { if (c.isPoints) c.rotation.y = reduce ? 0 : time * 0.01; });
   for (const p of people) p.rotation.z = reduce ? 0 : Math.sin(time * 1.3 + p.userData.phase) * 0.03;
