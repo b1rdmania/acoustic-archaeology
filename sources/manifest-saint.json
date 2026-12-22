@@ -176,6 +176,16 @@
       "reviewed": "2026-12-21",
       "review_note": "Finding aid snapshot skimmed. 21 linear feet, 1980-2014. Calls the dance floor '4800 square foot, circular' with 'a Graebar sound system'. A lead for the booklet, press cuttings and photographs; not visited.",
       "rights": "NYU is not the copyright owner."
+    },
+    {
+      "id": "nyc-pluto-462",
+      "short": "NYC MapPLUTO, block 462",
+      "kind": "primary",
+      "title": "NYC MapPLUTO open data, Manhattan block 462: lots 29 (105 Second Avenue) and 35 (223 East 6th Street)",
+      "url": "https://data.cityofnewyork.us/City-Government/MapPLUTO/64uk-42ks",
+      "reviewed": "2026-12-21",
+      "review_note": "Lot 29: 24 ft front, 100 ft deep. Lot 35: 191.17 ft front on East 6th Street, 90.88 ft deep (1996 merged lot on the auditorium site).",
+      "rights": "Public data."
     }
   ]
 }

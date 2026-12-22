@@ -1,0 +1,25 @@
+{
+  "id": "saint-building",
+  "venue": "The Saint",
+  "address": "105 Second Avenue, New York; auditorium behind it on East 6th Street",
+  "frame": "Feet. Street-level datum = 0. 'along' runs along Second Avenue, 0 at the East 6th Street building line, + north. 'depth' runs west from the Second Avenue building line into the block.",
+  "front": {
+    "source_image": "sources/_private/saint/images/11-AA-Fifth-Detail-of-Main-Entrance-Facade.jpg (510 x 800 px); facade edges x 127 and 343 px, ground y 622.5 px, 8.9 px/ft",
+    "method": {"value": "Measured from Terrell's 1980 front elevation at 8.9 px/ft, the scale of its three legible storey dimensions.", "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]},
+    "width": {"value": 24.3, "unit": "ft", "state": "corroborated", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}, {"source": "nyc-pluto-462"}], "note": "Drawing 24.3 ft; lot 29 front 24 ft (PLUTO, and the 1926 CO)."},
+    "levels": {"value": [0, 15.0, 25.5, 36.0, 45.6, 53.1], "unit": "ft", "state": "documented", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "Ground, 2nd, 3rd, 4th floor, roof (scaled), shoulder of the gable (scaled). The first three intervals are written on the drawing."},
+    "gable_crown": {"value": 58.7, "unit": "ft", "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]},
+    "entry_arch": {"x0": 2.8, "x1": 21.5, "spring": 9.8, "crown": 12.4, "doors": 4, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "'New canopy, glazing in entry and entry doors' and 'new decorative concrete trim' are noted on the drawing. No marquee is drawn."},
+    "window_bays": {"x": [[5.0, 8.9], [10.2, 14.2], [15.4, 19.3]], "z0": 16.5, "z1": 48.0, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "Three tall glazed bays rising through floors 2-4 under small arches, divided by piers with pinnacles."},
+    "niches": {"x": [[1.8, 3.7], [20.6, 22.5]], "z0": 16.5, "z1": 23.8, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]}
+  },
+  "site": {
+    "front_lot": {"along": 24.0, "depth": 100.0, "state": "documented", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 29, 105 Second Avenue."},
+    "auditorium_lot": {"front_on_6th": 191.17, "depth": 90.88, "state": "documented", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 35, 223 East 6th Street (1996 merged lot on the auditorium site)."},
+    "front_lot_along": {"value": 50.0, "unit": "ft", "state": "unknown", "placeholder": true, "note": "Where lot 29 starts north of the East 6th Street corner is not known. Placed so the lobby lines up with the north half of the auditorium, where a theatre lobby would enter the rear of the house."},
+    "auditorium_east_wall_depth": {"value": 100.0, "unit": "ft", "state": "inferred", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 35's 191 ft front plus lot 29's 100 ft depth suggest the auditorium starts behind the Second Avenue lots."},
+    "auditorium_side_wall_from_6th": {"value": 7.2, "unit": "ft", "state": "unknown", "placeholder": true, "note": "The ~14 ft between the 76.5 ft room and the 90.9 ft lot is split evenly here."},
+    "dance_floor_above_street": {"value": 18.0, "unit": "ft", "state": "unknown", "placeholder": true, "note": "The platform's height above the street is not on any sheet. The lounge, 21.3 ft below the dance floor, is put about street level."}
+  },
+  "compass_note": "Block 462 lies between Second and Third Avenues (223 East 6th Street is west of Second Avenue), so the auditorium runs west from Second Avenue with the stage at the west end. This agrees with saint-1980.json."
+}

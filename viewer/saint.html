@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Arrive at The Saint, 105 Second Avenue, at night: the 1980 front, the old Fillmore East auditorium and the 76 ft dome. Evidence-led reconstruction.">
+<title>Arrival · The Saint, 105 Second Avenue — Acoustic Archaeology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="arrival.css?v=1">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<body class="arrival">
+<canvas id="scene" aria-label="Scroll to walk from Second Avenue up under the dome"></canvas>
+<header class="arr-head">
+  <a class="brand" href="./">Acoustic Archaeology</a>
+  <span class="arr-title">The Saint · Arrival</span>
+  <button id="evidence" aria-pressed="false">Evidence colours</button>
+</header>
+<div class="legend" id="legend" hidden>
+  <span><i style="background:var(--documented)"></i>documented</span>
+  <span><i style="background:var(--corroborated)"></i>corroborated</span>
+  <span><i style="background:var(--inferred)"></i>inferred</span>
+  <span><i style="background:var(--unknown)"></i>unknown</span>
+</div>
+<div class="steps">
+  <section data-at="0">
+    <h2>105 Second Avenue</h2>
+    <p>The old Fillmore East, reopened in September 1980 as The Saint. A narrow front, 24 ft wide, four storeys under a curved gable.</p>
+    <p class="ev"><b>Documented</b> storey heights and lot width. <b>Measured</b> windows and entrance from Charles Terrell's 1980 elevation.</p>
+  </section>
+  <section data-at="1">
+    <h2>The entrance</h2>
+    <p>Terrell drew a new arched entrance with glazed doors and new concrete trim. He drew no marquee.</p>
+    <p class="ev"><b>Inferred</b> from the drawing, which was made before the opening.</p>
+  </section>
+  <section data-at="2">
+    <h2>Into the old theatre</h2>
+    <p>Through the lobby building into the 1926 auditorium, then up onto the platform built over the old seats.</p>
+    <p class="ev"><b>Inferred</b> route; the dotted line is a guess. <b>Unknown</b> height of the dance floor above the street.</p>
+  </section>
+  <section data-at="3">
+    <h2>Under the dome</h2>
+    <p>A 76 ft dome of perforated aluminium, 38 ft high, rising straight from the floor. It was a planetarium: stars were projected on it from inside.</p>
+    <p>The sound was hidden behind the skin all the way round: 336 speakers in 96 groups early on, 630 in the dome by 1987, in four quadrants. Nobody has recorded where each one sat, so they show here as glowing zones.</p>
+    <p class="ev"><b>Corroborated</b> dome size. <b>Documented</b> speaker counts and zones. <b>Unknown</b> speaker positions.</p>
+  </section>
+  <section data-at="4">
+    <h2>Inside the block</h2>
+    <p>The auditorium ran 180 ft back from the avenue, 76.5 ft wide inside, with the dome over the old orchestra seats and the balcony kept behind it. It was demolished in 1995.</p>
+    <p class="ev"><b>Inferred</b> room size from Terrell's drawings, which fit the city's lot records. <b>Unknown</b> where the lobby sat along the avenue. Turn on evidence colours to see what is measured and what is guessed.</p>
+    <p><a href="arrival.html">Paradise Garage arrival</a> · <a href="https://github.com/b1rdmania/acoustic-archaeology">Data and sources</a></p>
+  </section>
+</div>
+<script type="module" src="saint.js?v=1"></script>
+</body>
+</html>

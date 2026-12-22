@@ -208,3 +208,17 @@ What it shows:
 - The adopted 180 ft interior length fits inside the 191 ft lot front.
 - Caveat: these are 1996 merged-lot figures. Confirm them against the 1926 tax map, or Lots 31–37 before the merger.
 - Evidence state for room width: inferred, now consistent with the lot. It is no longer ambiguous.
+
+## Arrival page and street front, 22 Dec 2026
+
+The Saint now has a scroll-driven arrival page, `viewer/saint.html`. It reads `viewer/saint.json`, which `tools/saint_building.py` makes from `saint-1980.json` and the new `data/venues/saint-building.json`.
+
+- **Front.** Built from Terrell's 1980 elevation at 8.9 px/ft. This is the scale of its three legible storey dimensions, so the storey heights are documented. It shows four storeys under a segmental gable 58.7 ft to the crown, a wide arched entrance with four doors, three tall round-headed bays through floors 2–4, and two pointed niches. **No marquee is drawn.**
+- **Site:**
+  - Lot 29 is 24 × 100 ft; lot 35 is 191.17 × 90.88 ft (PLUTO).
+  - The auditorium is placed behind the Second Avenue lots, with its east wall 100 ft in from the avenue (I).
+  - Lot 29 is put 50 ft north of the East 6th Street corner. This is a placeholder (U).
+  - The dance floor is put 18 ft above the street. This is also a placeholder (U): its height is on no sheet.
+- **Compass.** 223 East 6th Street lies between Second and Third Avenues, so the auditorium runs west from Second Avenue. This agrees with the frame in `saint-1980.json`.
+- **Sound.** It is shown only as zones: a band behind the dome skin, four quadrant arcs and a bass ring at the tiers. All are marked unknown, and no cabinet is placed.
+- **Next.** There is a lot of published architectural material on the Fillmore East: the 1926 Commodore Theater and the Bill Graham years. It should fix the lobby depth, the auditorium's position, the balcony and the floor levels.
