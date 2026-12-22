@@ -229,3 +229,32 @@ The Saint now has a scroll-driven arrival page, `viewer/saint.html`. It reads `v
 
   The page now draws the old house floor at lounge level, a deck and steel frame under the dome, the two platforms and the stair. The route goes in at street level through the lounge and up the stair. Column and stair positions are placeholders (U). The red light lines on the frame are scenery after the tour. The tour is a visual reference, not evidence.
 - **Projector tower (22 Dec).** Added to the page. Its form comes from Terrell's projector-tower section: a star-machine sphere on a lattice mast, truss arms carrying a ring of lights, and the mast continuing below the floor to a lift. All sizes are placeholders proportioned after the 2020 tour, because the drawing's four dimension strings are illegible: ring about 20 ft across at 16 ft, sphere at about 23 ft. The moving beams are scenery.
+
+## Fillmore East / Commodore research, 22 Dec 2026
+
+A deep research pass ran with Exa and the archives. Full report: `sources/_private/saint/fillmore/FINDINGS.md` (private repo cbdfcde). The headline: Harrison G. Wiseman's 1925 drawings for the Commodore Theater (Job 152), with written dimensions, survive as copies on Keith Mueller's Fillmore East Reconstructed site, along with a 1988 Salvati survey.
+
+**Now in the model:**
+- Clear width 77'-9" (D). This supersedes Terrell's 76.5 ft, which was inside its stated ±2 ft.
+- Stage 29'-0" (D).
+- Proscenium 38'-0" wide (D), with the arch about 36.5 ft high at the springing and 43 ft at the crown (I).
+- Cornice +62'-0" above the stage floor (D).
+- Roof top 73'-8" above the street (D, 1988).
+- Organ lofts beside the proscenium at balcony level (D). This is where the amp room was, according to Leslie.
+- The lobby enters the middle of the east wall. That puts lot 29 about 33.4 ft north of East 6th Street (I; it had been a placeholder).
+- Dance floor about 8 ft above the street (I). This comes from a visitor's "12 ft above the orchestra floor" plus the 1925 rake. The lounge is then about 13 ft below the street, which fits "set twenty feet into the ground".
+- Dome centre about 85 ft east of the stage back wall, from a separate Saint plan (I). This agrees with Terrell's 87.9 ft.
+
+**Speakers (testimony; no coordinates exist):**
+- Coffin cabinets 12–14 ft × 2 ft ringing the outside of the dome (Leslie; Metro Guys).
+- Bass in the seating ring at the dome base (Metro Guys and Lederer: C).
+- Tweeters on the projector structure (Metro Guys and Lederer: C).
+- Amps in the organ loft (Leslie plus the 1925 plan: C).
+
+Shown on the page as placed zones and cabinets whose positions are unknown.
+
+**Leads that need a person:**
+- NYU University Archives roll "Fillmore East – Plans", drawer RA 5;
+- DOB permit NB 54-1925;
+- full-resolution scans from Mueller, John Chester or the Saint Foundation;
+- *Industrial Design*, January 1981, for the Saint long section.

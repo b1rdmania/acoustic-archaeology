@@ -5,21 +5,373 @@
   "frame": "Feet. Street-level datum = 0. 'along' runs along Second Avenue, 0 at the East 6th Street building line, + north. 'depth' runs west from the Second Avenue building line into the block.",
   "front": {
     "source_image": "sources/_private/saint/images/11-AA-Fifth-Detail-of-Main-Entrance-Facade.jpg (510 x 800 px); facade edges x 127 and 343 px, ground y 622.5 px, 8.9 px/ft",
-    "method": {"value": "Measured from Terrell's 1980 front elevation at 8.9 px/ft, the scale of its three legible storey dimensions.", "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]},
-    "width": {"value": 24.3, "unit": "ft", "state": "corroborated", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}, {"source": "nyc-pluto-462"}], "note": "Drawing 24.3 ft; lot 29 front 24 ft (PLUTO, and the 1926 CO)."},
-    "levels": {"value": [0, 15.0, 25.5, 36.0, 45.6, 53.1], "unit": "ft", "state": "documented", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "Ground, 2nd, 3rd, 4th floor, roof (scaled), shoulder of the gable (scaled). The first three intervals are written on the drawing."},
-    "gable_crown": {"value": 58.7, "unit": "ft", "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]},
-    "entry_arch": {"x0": 2.8, "x1": 21.5, "spring": 9.8, "crown": 12.4, "doors": 4, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "'New canopy, glazing in entry and entry doors' and 'new decorative concrete trim' are noted on the drawing. No marquee is drawn."},
-    "window_bays": {"x": [[5.0, 8.9], [10.2, 14.2], [15.4, 19.3]], "z0": 16.5, "z1": 48.0, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}], "note": "Three tall glazed bays rising through floors 2-4 under small arches, divided by piers with pinnacles."},
-    "niches": {"x": [[1.8, 3.7], [20.6, 22.5]], "z0": 16.5, "z1": 23.8, "state": "inferred", "refs": [{"source": "saint-poster-1980", "loc": "elevation"}]}
+    "method": {
+      "value": "Measured from Terrell's 1980 front elevation at 8.9 px/ft, the scale of its three legible storey dimensions.",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ]
+    },
+    "width": {
+      "value": 24.3,
+      "unit": "ft",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        },
+        {
+          "source": "nyc-pluto-462"
+        }
+      ],
+      "note": "Drawing 24.3 ft; lot 29 front 24 ft (PLUTO, and the 1926 CO)."
+    },
+    "levels": {
+      "value": [
+        0,
+        15.0,
+        25.5,
+        36.0,
+        45.6,
+        53.1
+      ],
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ],
+      "note": "Ground, 2nd, 3rd, 4th floor, roof (scaled), shoulder of the gable (scaled). The first three intervals are written on the drawing."
+    },
+    "gable_crown": {
+      "value": 58.7,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ]
+    },
+    "entry_arch": {
+      "x0": 2.8,
+      "x1": 21.5,
+      "spring": 9.8,
+      "crown": 12.4,
+      "doors": 4,
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ],
+      "note": "'New canopy, glazing in entry and entry doors' and 'new decorative concrete trim' are noted on the drawing. No marquee is drawn."
+    },
+    "window_bays": {
+      "x": [
+        [
+          5.0,
+          8.9
+        ],
+        [
+          10.2,
+          14.2
+        ],
+        [
+          15.4,
+          19.3
+        ]
+      ],
+      "z0": 16.5,
+      "z1": 48.0,
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ],
+      "note": "Three tall glazed bays rising through floors 2-4 under small arches, divided by piers with pinnacles."
+    },
+    "niches": {
+      "x": [
+        [
+          1.8,
+          3.7
+        ],
+        [
+          20.6,
+          22.5
+        ]
+      ],
+      "z0": 16.5,
+      "z1": 23.8,
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "saint-poster-1980",
+          "loc": "elevation"
+        }
+      ]
+    }
   },
   "site": {
-    "front_lot": {"along": 24.0, "depth": 100.0, "state": "documented", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 29, 105 Second Avenue."},
-    "auditorium_lot": {"front_on_6th": 191.17, "depth": 90.88, "state": "documented", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 35, 223 East 6th Street (1996 merged lot on the auditorium site)."},
-    "front_lot_along": {"value": 50.0, "unit": "ft", "state": "unknown", "placeholder": true, "note": "Where lot 29 starts north of the East 6th Street corner is not known. Placed so the lobby lines up with the north half of the auditorium, where a theatre lobby would enter the rear of the house."},
-    "auditorium_east_wall_depth": {"value": 100.0, "unit": "ft", "state": "inferred", "refs": [{"source": "nyc-pluto-462"}], "note": "Lot 35's 191 ft front plus lot 29's 100 ft depth suggest the auditorium starts behind the Second Avenue lots."},
-    "auditorium_side_wall_from_6th": {"value": 7.2, "unit": "ft", "state": "unknown", "placeholder": true, "note": "The ~14 ft between the 76.5 ft room and the 90.9 ft lot is split evenly here."},
-    "dance_floor_above_street": {"value": 18.0, "unit": "ft", "state": "unknown", "placeholder": true, "note": "The platform's height above the street is not on any sheet. The lounge, 21.3 ft below the dance floor, is put about street level."}
+    "front_lot": {
+      "along": 24.0,
+      "depth": 100.0,
+      "state": "documented",
+      "refs": [
+        {
+          "source": "nyc-pluto-462"
+        }
+      ],
+      "note": "Lot 29, 105 Second Avenue."
+    },
+    "auditorium_lot": {
+      "front_on_6th": 191.17,
+      "depth": 90.88,
+      "state": "documented",
+      "refs": [
+        {
+          "source": "nyc-pluto-462"
+        }
+      ],
+      "note": "Lot 35, 223 East 6th Street (1996 merged lot on the auditorium site)."
+    },
+    "front_lot_along": {
+      "value": 33.4,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        },
+        {
+          "source": "mueller-fillmore-recon"
+        },
+        {
+          "source": "nyc-pluto-462"
+        }
+      ],
+      "note": "The lobby enters the auditorium's east wall near the middle (Wiseman orchestra plan, Mueller plan, PopSpots map), with the corner store (lot 30) between it and East 6th Street. Centring the 24 ft lobby on the 77.75 ft room puts its south edge about 33.4 ft north of 6th Street."
+    },
+    "auditorium_east_wall_depth": {
+      "value": 100.0,
+      "unit": "ft",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "nyc-pluto-462"
+        },
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        }
+      ],
+      "note": "Lobby 100 ft deep (PLUTO) entering the rear wall (Wiseman 1925, Mueller); auditorium lot 191 ft along 6th Street."
+    },
+    "auditorium_side_wall_from_6th": {
+      "value": 6.57,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        },
+        {
+          "source": "nyc-pluto-462"
+        }
+      ],
+      "note": "(90.88 ft lot - 77.75 ft clear width) / 2."
+    },
+    "dance_floor_above_street": {
+      "value": 8.0,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "mueller-fillmore-recon",
+          "loc": "memories"
+        },
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg18"
+        }
+      ],
+      "note": "A visitor in the early 1990s put the dance floor about 12 ft above the old orchestra floor (testimony); the raked orchestra under the dome was about 4 ft below the street (1925 section and Mueller's section). With Terrell's 21.3 ft this puts the lounge about 13 ft below the street, which fits 'set twenty feet into the ground' (NYC LGBT Sites)."
+    }
   },
-  "compass_note": "Block 462 lies between Second and Third Avenues (223 East 6th Street is west of Second Avenue), so the auditorium runs west from Second Avenue with the stage at the west end. This agrees with saint-1980.json."
+  "compass_note": "Block 462 lies between Second and Third Avenues (223 East 6th Street is west of Second Avenue), so the auditorium runs west from Second Avenue with the stage at the west end. This agrees with saint-1980.json.",
+  "shell_1925": {
+    "note": "The Commodore Theater as drawn by Harrison G. Wiseman, 1925 (Job 152; sheets 12, 14 and 18, via Keith Mueller). Stage floor = 0 on those sheets.",
+    "clear_width": {
+      "value": 77.75,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        }
+      ],
+      "note": "38'-10 1/2\" each side of the centre line. Terrell's 76.5 ft (inferred) is 1.25 ft less, inside its stated +/-2 ft."
+    },
+    "stage_depth": {
+      "value": 29.0,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        }
+      ],
+      "note": "Terrell's sheets give 29.7 ft (inferred)."
+    },
+    "stage_floor_below_street": {
+      "value": 1.5,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg18"
+        },
+        {
+          "source": "mueller-fillmore-recon"
+        }
+      ],
+      "note": "0 to 3 ft."
+    },
+    "proscenium_width": {
+      "value": 38.0,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg12"
+        }
+      ]
+    },
+    "proscenium_spring": {
+      "value": 36.5,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg18"
+        }
+      ],
+      "note": "Measured at a checked scale, +/-1 ft."
+    },
+    "proscenium_crown": {
+      "value": 43.0,
+      "unit": "ft",
+      "state": "inferred",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg18"
+        }
+      ]
+    },
+    "cornice": {
+      "value": 62.0,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg18"
+        }
+      ],
+      "note": "Side cornice of the auditorium ceiling above the stage floor; the ceiling rises to +65 to +68 ft."
+    },
+    "roof_top_above_street": {
+      "value": 73.67,
+      "unit": "ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "salvati-1988"
+        }
+      ],
+      "note": "'T.O. ROOF EL. 73'-8\"' above the entrance lobby."
+    },
+    "organ_lofts": {
+      "value": "One each side of the proscenium at balcony level, about +18 ft",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg14"
+        }
+      ]
+    }
+  },
+  "sound": {
+    "rule": "No speaker coordinates exist in any source. These are zones and forms from testimony; positions in the model are placeholders.",
+    "coffins": {
+      "value": "Cabinets 12-14 ft long and 2 ft tall ringing the outside of the dome",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "leslie-rbma-2018"
+        }
+      ],
+      "note": "Testimony of a resident DJ. Metro Guys (2019): 'speaker cabinets were on the outer surface of the dome, facing inward'."
+    },
+    "bass": {
+      "value": "Bass all along the base of the dome, forming the seating",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "metroguys-2019"
+        },
+        {
+          "source": "lederer-interviews"
+        }
+      ],
+      "note": "Two independent testimonies (a member; the designer, of Graebar clubs generally)."
+    },
+    "tweeters": {
+      "value": "Tweeters on the structure around the star projector",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "metroguys-2019"
+        },
+        {
+          "source": "lederer-interviews"
+        }
+      ],
+      "note": "Lederer: tweeter arrays over the dance floor in Graebar clubs."
+    },
+    "amp_room": {
+      "value": "In the old organ loft",
+      "state": "corroborated",
+      "refs": [
+        {
+          "source": "leslie-rbma-2018"
+        },
+        {
+          "source": "wiseman-1925",
+          "loc": "dwg14"
+        }
+      ],
+      "note": "Leslie was shown it by Peter Spar; the 1925 balcony plan puts the organ lofts beside the proscenium. Which side is not known."
+    }
+  }
 }

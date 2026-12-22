@@ -116,8 +116,13 @@ outline.position.copy(hall.position); scene.add(outline);
 // ---------- inside: surrounding floor, balcony, stage, the dome ----------
 const inside = new THREE.Group(); scene.add(inside);
 const hx0 = H.x0, hx1 = H.x1;
-// the old house floor = the lounge level, about 21 ft under the dance floor (Terrell's section)
-inside.add(tag(boxAt(hx0, hx1, D.lounge_y - 0.3, D.lounge_y, H.z_east, D.proscenium_z, clay(0x2a2320)), D.lounge_state));
+// the old orchestra floor, about 4 ft below the street (Wiseman 1925, Mueller), and the lounge set
+// into the ground under the dome, 21.3 ft below the dance floor (Terrell). The lounge's extent is a placeholder.
+const ORCH = -1.2, PIT0 = D.cz + D.radius + 10, PIT1 = D.cz - D.radius - 3;
+inside.add(tag(boxAt(hx0, hx1, ORCH - 0.3, ORCH, H.z_east, PIT0, clay(0x2a2320)), 'inferred'));
+inside.add(tag(boxAt(hx0, hx1, ORCH - 0.3, ORCH, PIT1, D.proscenium_z, clay(0x2a2320)), 'inferred'));
+inside.add(tag(boxAt(hx0, hx1, D.lounge_y - 0.3, D.lounge_y, PIT0, PIT1, clay(0x30241e)), D.lounge_state));
+for (const z of [PIT0, PIT1]) inside.add(tag(boxAt(hx0, hx1, D.lounge_y, ORCH, z - 0.15, z + 0.15, clay(0x221c1a)), 'unknown'));
 { // a walkway ring at the surrounding-floor level, read at one cut of the section; its full extent is not known
   const sh = new THREE.Shape(); sh.absarc(0, 0, D.radius + 3.2, 0, Math.PI * 2, false);
   const hole = new THREE.Path(); hole.absarc(0, 0, D.radius + 0.05, 0, Math.PI * 2, true); sh.holes.push(hole);
@@ -131,7 +136,27 @@ inside.add(tag(boxAt(hx0, hx1, D.lounge_y - 0.3, D.lounge_y, H.z_east, D.proscen
   g.rotateY(-Math.PI / 2); g.translate(hx1, D.surround_y, H.z_east);
   inside.add(tag(new THREE.Mesh(g, clay(0x2a2430)), D.balcony_state));
 }
-inside.add(tag(boxAt(hx0, hx1, D.surround_y, D.surround_y + 1.1, D.proscenium_z, H.z_west, clay(0x221e26)), 'unknown'));
+// stage (gone by the 1990s; drawn at its 1926 level) and the proscenium arch, which the Saint kept
+inside.add(tag(boxAt(hx0, hx1, H.stage_y - 0.3, H.stage_y, D.proscenium_z, H.z_west, clay(0x221e26)), H.stage_state));
+{
+  const P = H.proscenium, mid = (hx0 + hx1) / 2, hw = P.width / 2, top = H.bearing_y;
+  const sh = new THREE.Shape([new THREE.Vector2(hx0, H.stage_y), new THREE.Vector2(hx1, H.stage_y), new THREE.Vector2(hx1, top), new THREE.Vector2(hx0, top)]);
+  const hole = new THREE.Path(); hole.moveTo(mid - hw, H.stage_y); hole.lineTo(mid + hw, H.stage_y); hole.lineTo(mid + hw, P.spring);
+  const rise = P.crown - P.spring, rr = (hw * hw + rise * rise) / (2 * rise), cyy = P.crown - rr, a0 = Math.asin(hw / rr);
+  for (let k = 0; k <= 20; k++) { const a = a0 - (2 * a0 * k) / 20; hole.lineTo(mid + rr * Math.sin(a), cyy + rr * Math.cos(a)); }
+  hole.lineTo(mid - hw, H.stage_y); sh.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.6, bevelEnabled: false }); g.translate(0, 0, D.proscenium_z - 0.3);
+  inside.add(tag(new THREE.Mesh(g, clay(0x8a7458)), P.state));
+  // organ lofts each side of the proscenium at balcony level (1925); the Saint's amp room was in "the old organ loft"
+  const lofts = [];
+  for (const side of [-1, 1]) {
+    const x0 = side < 0 ? hx0 : mid + hw + 0.8, x1 = side < 0 ? mid - hw - 0.8 : hx1;
+    const m = new THREE.MeshStandardMaterial({ color: 0x3a3030, roughness: 0.8, emissive: 0x30ff90, emissiveIntensity: 0 });
+    const loft = tag(boxAt(x0, x1, H.organ_loft_y, H.organ_loft_y + 3.2, D.proscenium_z + 0.3, D.proscenium_z + 3.3, m), S.sound.amp_room_state);
+    inside.add(loft); lofts.push(m);
+  }
+  window.__lofts = lofts;
+}
 
 const dome = new THREE.Group(); dome.position.set(D.cx, D.y, D.cz); scene.add(dome);
 const R = D.radius;
@@ -259,10 +284,31 @@ const zones = [];
     arc.position.y = 3.3; arc.castShadow = false; dome.add(arc); zones.push({ m: qm, kind: 'quad', q });
   }
 }
-{ // bass in the bottom rows of seating (a general Graebar practice; not confirmed here)
+{ // bass along the base of the dome, built into the seating: a member's account and Lederer agree
   const m = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0xff3060, emissiveIntensity: 0, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false });
-  const ring = tag(new THREE.Mesh(new THREE.CylinderGeometry(D.flat_radius + 0.02, D.flat_radius + 0.02, 0.4, 96, 1, true), m), 'unknown');
+  const ring = tag(new THREE.Mesh(new THREE.CylinderGeometry(D.flat_radius + 0.02, D.flat_radius + 0.02, 0.4, 96, 1, true), m), S.sound.bass_state);
   ring.position.y = 0.2; ring.castShadow = false; dome.add(ring); zones.push({ m, kind: 'bass' });
+}
+// "coffin" cabinets 12-14 ft long and 2 ft tall ringing the outside of the dome, facing in (Leslie;
+// Metro Guys). The count and exact positions are unknown: 16 are drawn on the walkway ring.
+{
+  const C = S.sound.coffins, cm = new THREE.MeshStandardMaterial({ color: 0x141218, roughness: 0.6, emissive: 0x8a5cff, emissiveIntensity: 0 });
+  for (let k = 0; k < 16; k++) {
+    const a = (k / 16) * Math.PI * 2 + Math.PI / 16, r = R + 0.9;
+    const c = tag(new THREE.Mesh(new THREE.BoxGeometry(0.6, C.height, C.length), cm), C.state);
+    c.position.set(r * Math.cos(a), D.surround_y - D.y + C.height / 2, r * Math.sin(a)); c.rotation.y = -a;
+    dome.add(c);
+  }
+  zones.push({ m: cm, kind: 'coffin' });
+}
+// tweeters on the structure around the star projector (Metro Guys; Lederer: arrays over the floor)
+{
+  const tm = new THREE.MeshStandardMaterial({ color: 0x202020, emissive: 0x88b4ff, emissiveIntensity: 0 });
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2, t = tag(new THREE.Mesh(new THREE.OctahedronGeometry(0.28), tm), S.sound.tweeter_state);
+    t.position.set(1.4 * Math.cos(a), 5.9, 1.4 * Math.sin(a)); dome.add(t);
+  }
+  zones.push({ m: tm, kind: 'tweet' });
 }
 const domeLight = new THREE.PointLight(0x9a7cff, 30, 40, 1.3); domeLight.position.set(0, R * 0.7, 0); dome.add(domeLight);
 const floorLight = new THREE.PointLight(0xff4d9a, 0, 30, 1.3); floorLight.position.set(0, 2.5, 0); dome.add(floorLight);
@@ -270,7 +316,7 @@ const floorLight = new THREE.PointLight(0xff4d9a, 0, 30, 1.3); floorLight.positi
 // ---------- the route in (inferred) ----------
 const ex = X0 + (F.entry.x0 + F.entry.x1) / 2;
 const routeCurve = new THREE.CatmullRomCurve3([
-  [ex, 0.05, 2.0], [ex, 0.05, -6], [ex, D.lounge_y + 0.05, -F.lot_depth + 2], [Math.min(ex, D.cx + 5), D.lounge_y + 0.05, D.cz + R + 9],
+  [ex, 0.05, 2.0], [ex, 0.05, -6], [ex, 0.05, -F.lot_depth + 1], [Math.min(ex, D.cx + 5), -1.15, PIT0 + 3], [Math.min(ex, D.cx + 5), D.lounge_y + 0.05, PIT0 - 2],
   [D.cx + 2.2, D.lounge_y + 0.05, D.cz + R + 5.2], [D.cx + 2.2, D.y + 0.05, D.cz + R + 1.2], [D.cx + 1, D.y + 0.05, D.cz + D.flat_radius - 1], [D.cx, D.y + 0.05, D.cz + 2],
 ].map(p => new THREE.Vector3(...p)), false, 'centripetal', 0.2);
 const dotMat = new THREE.MeshBasicMaterial({ color: 0xffa060, transparent: true, opacity: 0 });
@@ -349,7 +395,7 @@ const keys = [
   { t: 0.0, p: V(mid - 9, 1.7, 27), l: V(mid, 10, 0) },
   { t: 1.0, p: V(mid + 1.5, 1.7, 8.5), l: V(ex, 3.4, 0) },
   { t: 2.0, p: V(ex, 1.7, 3.0), l: V(ex, 1.8, -6) },
-  { t: 2.3, p: V(ex, D.lounge_y + 1.7, -F.lot_depth + 3), l: V(D.cx, D.y + 2, D.cz) },
+  { t: 2.3, p: V(ex, 1.7, -F.lot_depth + 3), l: V(D.cx, D.y + 2, D.cz) },
   { t: 2.6, p: V(D.cx + 7, D.lounge_y + 1.7, D.cz + R + 8), l: V(D.cx, D.y + 3, D.cz) },
   { t: 2.82, p: V(D.cx + 2.2, D.y + 1.0, D.cz + R + 2.5), l: V(D.cx, D.y + 3, D.cz) },
   { t: 3.0, p: V(D.cx + 6.5, D.y + 1.7, D.cz + 6.5), l: V(D.cx - 1, D.y + 5.8, D.cz - 1) },
@@ -414,7 +460,8 @@ function frame() {
   const beat = (time * 124 / 60) % 1, bar = Math.floor(time * 124 / 60) % 4;
   const kick = Math.exp(-beat * 6);
   if (!showEvidence) {
-    for (const z of zones) z.m.emissiveIntensity = z.kind === 'ring' ? 0.35 + 0.35 * kick : z.kind === 'bass' ? 1.8 * kick : (z.q === bar ? 2.2 : 0.25) * (0.5 + 0.5 * kick);
+    for (const z of zones) z.m.emissiveIntensity = z.kind === 'ring' ? 0.35 + 0.35 * kick : z.kind === 'bass' ? 1.8 * kick : z.kind === 'coffin' ? 0.3 + 0.9 * kick : z.kind === 'tweet' ? 2.5 * Math.exp(-((beat + 0.5) % 1) * 9) : (z.q === bar ? 2.2 : 0.25) * (0.5 + 0.5 * kick);
+    for (const m of window.__lofts || []) m.emissiveIntensity = 0.06 + 0.04 * Math.sin(time * 9);
     bayGlass.emissiveIntensity = 0.6 + 0.4 * kick;
     domeLight.color.setHex(0x9a7cff); domeLight.intensity = 25 + 25 * kick; floorLight.intensity = 30 * kick; bloom.strength = 0.8;
   } else {

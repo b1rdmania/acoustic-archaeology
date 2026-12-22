@@ -186,6 +186,45 @@
       "reviewed": "2026-12-21",
       "review_note": "Lot 29: 24 ft front, 100 ft deep. Lot 35: 191.17 ft front on East 6th Street, 90.88 ft deep (1996 merged lot on the auditorium site).",
       "rights": "Public data."
+    },
+    {
+      "id": "wiseman-1925",
+      "short": "Wiseman 1925 drawings",
+      "kind": "primary",
+      "title": "Harrison G. Wiseman, Commodore Theater, Job No. 152 (1925): sheet 12 orchestra plan, sheet 14 balcony plan, sheet 18 cross-sections",
+      "url": "https://www.fillmoreeastrecon.com/1925-drawings",
+      "reviewed": "2026-12-22",
+      "review_note": "Vellum prints copied at city hall in 1968 by the Fillmore East sound engineer John Chester, published by Keith Mueller. Written dimensions: clear width 77'-9\", stage 29'-0\", proscenium 38'-0\", cornice +62'-0\", balcony front 46'-9\" from the curtain line. Copies in sources/_private/saint/fillmore/mueller/.",
+      "rights": "Private study copies; cite only."
+    },
+    {
+      "id": "salvati-1988",
+      "short": "Salvati 1988 drawings",
+      "kind": "primary",
+      "title": "Dominick Salvati & Son, Cineplex Odeon Cinema, 105 Second Ave: elevations and section (25 Oct 1988, DOB 14 Apr 1989)",
+      "url": "https://www.fillmoreeastrecon.com/1988-drawings",
+      "reviewed": "2026-12-22",
+      "review_note": "Top of roof 73'-8\" above the entrance lobby; lobby floors +15'-5\", +26'-7\", +37'-10\"; cellar -14'-2\".",
+      "rights": "Public record; private copies."
+    },
+    {
+      "id": "mueller-fillmore-recon",
+      "short": "Mueller, Fillmore East Reconstructed",
+      "kind": "secondary",
+      "title": "Keith Mueller, Reconstructing the Fillmore East (website; plans, section, memories page)",
+      "url": "https://www.fillmoreeastrecon.com/",
+      "reviewed": "2026-12-22",
+      "review_note": "Domain lapsed; Wayback copies used. Memories page: a visitor in the early 1990s put the Saint dance floor about 12 ft above the old orchestra floor.",
+      "rights": "Cite only."
+    },
+    {
+      "id": "metroguys-2019",
+      "short": "Metro Guys 2019",
+      "kind": "tertiary",
+      "title": "Metro Guys / Eagle Radio (2019), member's account of The Saint",
+      "reviewed": "2026-12-22",
+      "review_note": "Unnamed member: speaker cabinets on the outer surface of the dome facing inward; tweeters on the structure around the star projector; bass along the base of the dome forming seating; DJ booth raised a few feet at the 12 o'clock position; Spitz projector on a hydraulic mirrored lift. Single testimony.",
+      "rights": "Cite only."
     }
   ]
 }

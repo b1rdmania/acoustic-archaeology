@@ -41,7 +41,10 @@ def build():
     along0 = v(s["front_lot_along"])
     east_wall = v(s["auditorium_east_wall_depth"])
     side0 = v(s["auditorium_side_wall_from_6th"])
-    width, length = v(b["interior_width"]), v(b["interior_length"])
+    shell = SITE["shell_1925"]
+    width = v(shell["clear_width"])          # documented 1925 width supersedes Terrell's 76.5 ft (inside its +/-2 ft)
+    length = v(b["interior_length"])
+    stage_y = -v(shell["stage_floor_below_street"])
     dance = v(s["dance_floor_above_street"])
     centre_from_east = v(r["dome_centre_from_east_wall"])
 
@@ -60,9 +63,13 @@ def build():
         "x0": m(side0), "x1": m(side0 + width), "z_east": m(-east_wall), "z_west": m(-east_wall - length),
         "state": st(b["interior_width"]), "position_state": st(s["auditorium_east_wall_depth"]),
         "floor_y": m(dance + v(lv["lounge_floor"])),
-        "bearing_y": m(dance + v(b["truss_bearing_above_dance_floor"])),
-        "ridge_y": m(dance + v(b["roof_ridge_above_dance_floor"])),
-        "height_state": st(b["roof_ridge_above_dance_floor"]),
+        "bearing_y": m(stage_y + v(shell["cornice"])), "bearing_state": st(shell["cornice"]),
+        "ridge_y": m(v(shell["roof_top_above_street"])), "height_state": st(shell["roof_top_above_street"]),
+        "stage_y": m(stage_y), "stage_state": st(shell["stage_floor_below_street"]),
+        "proscenium": {"width": m(v(shell["proscenium_width"])), "spring": m(stage_y + v(shell["proscenium_spring"])),
+                       "crown": m(stage_y + v(shell["proscenium_crown"])), "state": st(shell["proscenium_width"]),
+                       "height_state": st(shell["proscenium_crown"])},
+        "organ_loft_y": m(stage_y + 18.0), "organ_loft_state": st(shell["organ_lofts"]),
         "lot": {"x0": 0, "x1": m(s["auditorium_lot"]["depth"]), "z_east": m(-east_wall), "z_west": m(-east_wall - s["auditorium_lot"]["front_on_6th"])},
     }
     cz = -east_wall - centre_from_east
@@ -77,7 +84,10 @@ def build():
         "proscenium_z": m(cz - v(r["dome_centre_from_proscenium"])),
         "balcony_front_z": m(cz + 41.0), "balcony_state": "inferred",
     }
+    snd = SITE["sound"]
     sound = {
+        "coffins": {"length": m(13.0), "height": m(2.0), "state": "unknown", "form_state": st(snd["coffins"])},
+        "bass_state": st(snd["bass"]), "tweeter_state": st(snd["tweeters"]), "amp_room_state": st(snd["amp_room"]),
         "early": {k: ROOM["sound_systems"]["early"][k]["value"] for k in ("speakers", "groups")},
         "y1987": {"speakers_in_dome": ROOM["sound_systems"]["y1987"]["speakers_in_dome"]["value"],
                   "bass_horn_length_m": m(ROOM["sound_systems"]["y1987"]["bass_horn_length"]["value"])},
