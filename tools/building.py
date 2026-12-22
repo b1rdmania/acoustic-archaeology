@@ -246,8 +246,31 @@ def svg():
     (export.OUT_DIR / "facade.svg").write_text("\n".join(el))
 
 
+def viewer_json():
+    """Geometry in metres for the web viewer's street view (viewer/building.json). Standard library only."""
+    parts, holes, roof = geometry()
+    r = lambda x: round(x * FT, 4)
+    mr = DATA["main_room"]
+    out = {
+        "generated_by": "tools/building.py",
+        "frame": "metres; x along King Street (left to right from the street), y up, z out of the front towards the street",
+        "lot": {"width": r(v(DATA["lot"]["width"])), "depth": r(v(DATA["lot"]["depth"])), "state": "documented"},
+        "wall": r(v(DATA["wall_thickness"])),
+        "roof": r(roof),
+        "second_floor": r(v(DATA["heights"]["second_floor"])),
+        "parts": [{"id": i, "state": st, "kind": k,
+                   "pts" if k == "outline" else "box": [[r(x), r(z)] for x, z in d] if k == "outline" else [r(c) for c in d]}
+                  for i, st, k, d in parts],
+        "openings": [{"id": i, "state": st, "kind": k, "box": [r(c) for c in d]} for i, st, k, d in holes],
+        "room": {"centre_x": r(v(mr["centre_x"])), "centre_depth": r(v(mr["centre_y"])), "state": "unknown",
+                 "note": mr["note"]},
+    }
+    (ROOT / "viewer" / "building.json").write_text(json.dumps(out, separators=(",", ":")) + "\n")
+
+
 if __name__ == "__main__":
     check_refs()
+    viewer_json()
     svg()
     n = cad()
     print(f"wrote facade.svg, building.step and building.glb ({n} parts)")

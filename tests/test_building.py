@@ -64,3 +64,11 @@ class Building(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ViewerFile(unittest.TestCase):
+    def test_viewer_building_json_is_current(self):
+        path = ROOT / "viewer" / "building.json"
+        before = path.read_text()
+        building.viewer_json()
+        self.assertEqual(path.read_text(), before, "run tools/building.py")

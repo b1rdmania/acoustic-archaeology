@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Arrive at the Paradise Garage, 84 King Street, at night: the street front, the door, the route in and the main room. Evidence-led reconstruction.">
+<title>Arrival · 84 King Street — Acoustic Archaeology</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="arrival.css?v=1">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<body class="arrival">
+<canvas id="scene" aria-label="Scroll to walk from King Street into the main room"></canvas>
+<header class="arr-head">
+  <a class="brand" href="./">Acoustic Archaeology</a>
+  <span class="arr-title">Paradise Garage · Arrival</span>
+  <button id="evidence" aria-pressed="false">Evidence colours</button>
+</header>
+<div class="legend" id="legend" hidden>
+  <span><i style="background:var(--documented)"></i>documented</span>
+  <span><i style="background:var(--corroborated)"></i>corroborated</span>
+  <span><i style="background:var(--inferred)"></i>inferred</span>
+  <span><i style="background:var(--unknown)"></i>unknown</span>
+</div>
+<div class="steps">
+  <section data-at="0">
+    <h2>84 King Street</h2>
+    <p>Saturday night, early 1980s. A former parking garage two storeys high, 100.83 ft wide on King Street.</p>
+    <p class="ev"><b>Documented</b> lot width. <b>Measured</b> seven bays of 14.4 ft from photographs.</p>
+  </section>
+  <section data-at="1">
+    <h2>The queue</h2>
+    <p>The line ran along the front to a single door at the right-hand end, with a tall glazed panel above it.</p>
+    <p class="ev"><b>Corroborated</b> by Bernstein's 1979 photograph and the 2016 front.</p>
+  </section>
+  <section data-at="2">
+    <h2>The door</h2>
+    <p>Members showed their card at the door. Beyond it a ramp climbed to the second floor.</p>
+    <p class="ev"><b>Inferred</b> route. The ramp is described by people who were there, but its position is not known. The dashed line is a guess.</p>
+  </section>
+  <section data-at="3">
+    <h2>Up to the dance floor</h2>
+    <p>The main room: 59 × 84.2 ft, 16.5 ft to the ceiling. Corner stacks of Levan horns with Ultimas on top, Waldorf bass bins on the long walls, tweeter arrays hung overhead.</p>
+    <p class="ev"><b>Documented</b> room size (AES, 1980). <b>Inferred</b> speaker positions from the 1980 plan.</p>
+  </section>
+  <section data-at="4">
+    <h2>Inside the block</h2>
+    <p>Where the room sat in the 200 ft deep lot is not known. It is drawn here at the back as a placeholder.</p>
+    <p class="ev"><b>Unknown</b> room position. Turn on evidence colours to see what is measured and what is guessed.</p>
+    <p><a href="./#model">Open the room model</a> · <a href="https://github.com/b1rdmania/acoustic-archaeology">Data and sources</a></p>
+  </section>
+</div>
+<script type="module" src="arrival.js?v=1"></script>
+</body>
+</html>
