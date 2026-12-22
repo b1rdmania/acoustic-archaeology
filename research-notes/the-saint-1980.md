@@ -222,3 +222,9 @@ The Saint now has a scroll-driven arrival page, `viewer/saint.html`. It reads `v
 - **Compass.** 223 East 6th Street lies between Second and Third Avenues, so the auditorium runs west from Second Avenue. This agrees with the frame in `saint-1980.json`.
 - **Sound.** It is shown only as zones: a band behind the dome skin, four quadrant arcs and a bass ring at the tiers. All are marked unknown, and no cabinet is placed.
 - **Next.** There is a lot of published architectural material on the Fillmore East: the 1926 Commodore Theater and the Bill Graham years. It should fix the lobby depth, the auditorium's position, the balcony and the floor levels.
+- **Platform and lounge (22 Dec, after Andy's prompt).** The Zhou/Herrera virtual tour (2020) shows the dome raised on a steel platform, with the lounge open beneath it and stepped seating platforms on the lounge floor. That agrees with Terrell's section:
+  - lounge floor 21.3 ft below the dance floor;
+  - lounge platforms at +2.5 ft and +4.5 ft;
+  - a double stair through a mezzanine landing.
+
+  The page now draws the old house floor at lounge level, a deck and steel frame under the dome, the two platforms and the stair. The route goes in at street level through the lounge and up the stair. Column and stair positions are placeholders (U). The red light lines on the frame are scenery after the tour. The tour is a visual reference, not evidence.

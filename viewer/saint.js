@@ -116,7 +116,14 @@ outline.position.copy(hall.position); scene.add(outline);
 // ---------- inside: surrounding floor, balcony, stage, the dome ----------
 const inside = new THREE.Group(); scene.add(inside);
 const hx0 = H.x0, hx1 = H.x1;
-inside.add(tag(boxAt(hx0, hx1, D.surround_y - 0.3, D.surround_y, H.z_east, D.proscenium_z, clay(0x1b1820)), 'inferred'));
+// the old house floor = the lounge level, about 21 ft under the dance floor (Terrell's section)
+inside.add(tag(boxAt(hx0, hx1, D.lounge_y - 0.3, D.lounge_y, H.z_east, D.proscenium_z, clay(0x2a2320)), D.lounge_state));
+{ // a walkway ring at the surrounding-floor level, read at one cut of the section; its full extent is not known
+  const sh = new THREE.Shape(); sh.absarc(0, 0, D.radius + 3.2, 0, Math.PI * 2, false);
+  const hole = new THREE.Path(); hole.absarc(0, 0, D.radius + 0.05, 0, Math.PI * 2, true); sh.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.3, bevelEnabled: false, curveSegments: 64 }); g.rotateX(-Math.PI / 2);
+  const ring = tag(new THREE.Mesh(g, clay(0x1b1820)), 'inferred'); ring.position.set(D.cx, D.surround_y - 0.3, D.cz); inside.add(ring);
+}
 { // balcony: a wedge rising from its front to the east wall (heights are placeholders)
   const run = D.balcony_front_z - H.z_east;
   const sh = new THREE.Shape([new THREE.Vector2(0, 8.6), new THREE.Vector2(run, 3.4), new THREE.Vector2(run, 4.4), new THREE.Vector2(0, 9.6)]);
@@ -166,11 +173,36 @@ for (let k = 0; k < 3; k++) {
     dome.add(tag(new THREE.Mesh(g, tierMat), D.tiers_state));
   }
 }
-// lounge level below: its extent is not known, so only a dashed outline at its height
+// the platform: the dance floor stands on a steel frame over the lounge. Column positions are not
+// drawn anywhere we can read, so the ring of columns is a placeholder (unknown)
+const frameMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.5, metalness: 0.6 });
+const ly = D.lounge_y - D.y;                       // lounge floor, relative to the dance floor
+{ const deck = tag(new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.5, 72), clay(0x201c24)), 'inferred'); deck.position.y = -0.26; dome.add(deck); }
+for (let k = 0; k < 16; k++) {
+  const a = (k / 16) * Math.PI * 2, r = R * 0.92;
+  const c = tag(boxAt(-0.2, 0.2, ly, -0.5, -0.2, 0.2, frameMat), 'unknown');
+  c.position.set(r * Math.cos(a), (ly - 0.5) / 2, r * Math.sin(a)); dome.add(c);
+  if (k % 2 === 0) { const b = tag(boxAt(-0.12, 0.12, -1.1, -0.5, -R * 0.92, R * 0.92, frameMat), 'unknown'); b.rotation.y = -a; dome.add(b); }
+}
+const accent = new THREE.MeshBasicMaterial({ color: 0xff2a3a });
+for (let k = 0; k < 8; k++) {   // red light lines on the frame: scenery, after the 2020 virtual tour
+  const a = (k / 8) * Math.PI * 2 + 0.2, r = R * 0.92;
+  const l = boxAt(-0.04, 0.04, -0.04, 0.04, -3.2, 3.2, accent); l.position.set(r * Math.cos(a), ly + 3.5 + (k % 2) * 2.5, r * Math.sin(a));
+  l.rotation.set(0.6, -a + Math.PI / 2, 0.0); dome.add(l);
+}
+// lounge platforms about 2.5 and 4.5 ft above the lounge floor, and the double stair to the dance floor
+// (heights from the section; positions and sizes are placeholders)
+const loungeMat = clay(0x3a2a22);
+dome.add(tag(boxAt(-7, 7, ly, ly + 0.76, -5, 5, loungeMat), 'inferred'));
+dome.add(tag(boxAt(-4, 4, ly + 0.76, ly + 1.37, -3, 3, loungeMat), 'inferred'));
+const lounge = new THREE.PointLight(0xffa060, 35, 26, 1.5); lounge.position.set(0, ly + 4, 0); dome.add(lounge);
 {
-  const y = D.lounge_y - D.y, h = R * 0.9, pts = [[-h, -h], [h, -h], [h, h], [-h, h], [-h, -h]].map(([x, z]) => new THREE.Vector3(x, y, z));
-  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: STATE.unknown, dashSize: 0.6, gapSize: 0.4 }));
-  l.computeLineDistances(); dome.add(l);
+  const steps = 24, rise = (-ly) / steps, run = 0.33, w = 1.6;
+  for (const side of [-1, 1]) for (let k = 0; k < steps; k++) {
+    const z = R + 1.0 + (steps - k) * run * 0.5, x = side * (2.2 + (k < steps / 2 ? 0 : 0));
+    const st = tag(boxAt(x - w / 2, x + w / 2, ly + k * rise, ly + (k + 1) * rise, z - run, z, clay(0x2c2630)), 'inferred');
+    dome.add(st);
+  }
 }
 
 // ---------- the sound: zones only, no positions ----------
@@ -197,8 +229,8 @@ const floorLight = new THREE.PointLight(0xff4d9a, 0, 30, 1.3); floorLight.positi
 // ---------- the route in (inferred) ----------
 const ex = X0 + (F.entry.x0 + F.entry.x1) / 2;
 const routeCurve = new THREE.CatmullRomCurve3([
-  [ex, 0.05, 2.0], [ex, 0.05, -6], [ex, D.surround_y + 0.05, -F.lot_depth + 4], [Math.min(ex, D.cx + 6), D.surround_y + 0.05, H.z_east - 6],
-  [D.cx + 2, D.surround_y + 0.05, D.cz + R + 1.5], [D.cx + 1, D.y + 0.05, D.cz + D.flat_radius - 1], [D.cx, D.y + 0.05, D.cz + 2],
+  [ex, 0.05, 2.0], [ex, 0.05, -6], [ex, D.lounge_y + 0.05, -F.lot_depth + 2], [Math.min(ex, D.cx + 5), D.lounge_y + 0.05, D.cz + R + 9],
+  [D.cx + 2.2, D.lounge_y + 0.05, D.cz + R + 5.2], [D.cx + 2.2, D.y + 0.05, D.cz + R + 1.2], [D.cx + 1, D.y + 0.05, D.cz + D.flat_radius - 1], [D.cx, D.y + 0.05, D.cz + 2],
 ].map(p => new THREE.Vector3(...p)), false, 'centripetal', 0.2);
 const dotMat = new THREE.MeshBasicMaterial({ color: 0xffa060, transparent: true, opacity: 0 });
 const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.07, 8, 6), dotMat, 110);
@@ -276,9 +308,9 @@ const keys = [
   { t: 0.0, p: V(mid - 9, 1.7, 27), l: V(mid, 10, 0) },
   { t: 1.0, p: V(mid + 1.5, 1.7, 8.5), l: V(ex, 3.4, 0) },
   { t: 2.0, p: V(ex, 1.7, 3.0), l: V(ex, 1.8, -6) },
-  { t: 2.3, p: V(ex, D.surround_y + 1.8, -F.lot_depth + 3), l: V(D.cx, D.y + 4, D.cz) },
-  { t: 2.55, p: V(Math.min(ex, D.cx + 6), D.surround_y + 1.8, D.balcony_front_z - 3), l: V(D.cx, D.y + 5, D.cz) },
-  { t: 2.8, p: V(D.cx + 3, D.y + 1.8, D.cz + R + 3), l: V(D.cx, D.y + 5, D.cz) },
+  { t: 2.3, p: V(ex, D.lounge_y + 1.7, -F.lot_depth + 3), l: V(D.cx, D.y + 2, D.cz) },
+  { t: 2.6, p: V(D.cx + 7, D.lounge_y + 1.7, D.cz + R + 8), l: V(D.cx, D.y + 3, D.cz) },
+  { t: 2.82, p: V(D.cx + 2.2, D.y + 1.0, D.cz + R + 2.5), l: V(D.cx, D.y + 3, D.cz) },
   { t: 3.0, p: V(D.cx + 2.5, D.y + 1.7, D.cz + 5.5), l: V(D.cx - 3, D.y + 8.5, D.cz - 6) },
   { t: 4.0, p: V(52, 40, -2), l: V(14, 6, -56) },
 ];
