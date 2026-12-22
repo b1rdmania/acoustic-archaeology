@@ -1,0 +1,59 @@
+{
+  "id": "paradise-garage-building",
+  "venue": "Paradise Garage",
+  "address": "84 King Street, New York",
+  "period": "Club years, 1977-1987. Front as in the 1980s tax photo; opening sizes from the 2016 photo where the two agree.",
+  "frame": "Feet. Origin at the street-front left corner (looking at the building from King Street), at pavement level. X along King Street to the right, Y into the lot, Z up.",
+  "method": {
+    "value": "The 2016 photo was measured with a single-image perspective correction: the camera was level (verticals stay parallel), so 1/height of the front is linear along the street, which places every pier. Absolute scale from the street door taken as 7 ft high; it then measures 3.4 ft wide, a standard door, which checks the scale. The parapet profile is read from the 1939 and 1980s tax photos as proportions only.",
+    "state": "inferred",
+    "refs": [{"source": "brazee-2016"}, {"source": "nyc-tax-photos"}]
+  },
+  "lot": {
+    "width": {"value": 100.83, "unit": "ft", "state": "documented", "refs": [{"source": "nyc-lot-records"}]},
+    "depth": {"value": 201.42, "unit": "ft", "state": "documented", "refs": [{"source": "nyc-lot-records"}]},
+    "storeys": {"value": 2, "state": "documented", "refs": [{"source": "nyc-lot-records"}, {"source": "nyc-tax-photos"}]},
+    "note": "The building covered the lot and ran through the block. Only the King Street front is modelled; the rest is a plain massing box."
+  },
+  "bays": {
+    "count": {"value": 7, "state": "corroborated", "refs": [{"source": "brazee-2016"}, {"source": "nyc-tax-photos"}]},
+    "pier_x": {"value": [0, 14.3, 28.9, 42.9, 58.1, 72.2, 86.6, 100.83], "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}], "note": "Pier centre lines measured from the 2016 photo; evenly spaced at about 14.4 ft, so the model uses equal bays."},
+    "pier_width": {"value": 2.0, "unit": "ft", "state": "unknown", "placeholder": true}
+  },
+  "heights": {
+    "second_floor": {"value": 14.5, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}], "note": "Ground-floor openings have their heads at 13.1 ft; floor taken about 1.4 ft above that. With the documented 16.5 ft clear room height this puts the ceiling near 31 ft, under the 36.7 ft top: consistent."},
+    "roof": {"value": 32.0, "unit": "ft", "state": "inferred", "refs": [{"source": "aes1980", "loc": "fig7"}], "note": "Second floor + 16.5 ft clear (documented) + about 1 ft of roof structure."},
+    "upper_window_sill": {"value": 18.8, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}]},
+    "upper_window_head": {"value": 28.0, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}]},
+    "upper_window_width": {"value": 10.0, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}]},
+    "ground_opening_head": {"value": 13.1, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}]},
+    "parapet_top_high": {"value": 36.7, "unit": "ft", "state": "inferred", "refs": [{"source": "brazee-2016"}], "note": "Top of the 2016 front. Taken as the height of the high straight parapet over bays 6-7, which the 2016 line appears to continue."},
+    "parapet_top_low": {"value": 34.0, "unit": "ft", "state": "unknown", "placeholder": true, "refs": [{"source": "nyc-tax-photos"}], "note": "Low parapet over bays 1-2: clearly lower than the arch in both tax photos; height not measurable."},
+    "arch_spring": {"value": 35.0, "unit": "ft", "state": "unknown", "placeholder": true, "refs": [{"source": "nyc-tax-photos"}]},
+    "arch_crown": {"value": 38.5, "unit": "ft", "state": "unknown", "placeholder": true, "refs": [{"source": "nyc-tax-photos"}], "note": "Crown of the segmental arch over bays 3-5; it rises a little above the high right parapet in the 1939 photo."}
+  },
+  "openings": [
+    {"id": "street-door", "bay": 7, "kind": "door", "x0": 94.4, "width": 3.4, "z0": 0, "height": 7.0, "state": "corroborated", "refs": [{"source": "brazee-2016"}, {"source": "bernstein-1979"}], "note": "The members' door. Bernstein's 1979 King Street photo shows the queue reaching it, with a tall glazed panel above, as in 2016."},
+    {"id": "street-door-transom", "bay": 7, "kind": "window", "x0": 94.4, "width": 3.4, "z0": 7.4, "height": 5.8, "state": "corroborated", "refs": [{"source": "brazee-2016"}, {"source": "bernstein-1979"}]},
+    {"id": "vehicle-door", "bay": 6, "kind": "door", "x0": 74.3, "width": 10.1, "z0": 0, "height": 13.1, "state": "inferred", "refs": [{"source": "brazee-2016"}], "note": "Roll-up vehicle door in 2016. A garage door from the street led to the ramp (NYC LGBT Sites); whether it was this one is not known."},
+    {"id": "ground-windows", "bays": [1, 2, 3, 4, 5], "kind": "window", "inset": 2.2, "z0": 4.0, "height": 9.1, "state": "unknown", "refs": [{"source": "brazee-2016"}, {"source": "bernstein-1979"}], "note": "Ground-floor bays drawn as windows with high sills, as Bernstein's 1979 photo shows behind the queue. Their exact sizes and any doors among them are not known."},
+    {"id": "upper-windows", "bays": [1, 2, 3, 4, 5, 6, 7], "kind": "window", "inset": 2.2, "z0": 18.8, "height": 9.2, "state": "corroborated", "refs": [{"source": "brazee-2016"}, {"source": "nyc-tax-photos"}, {"source": "bernstein-1979"}], "note": "Large multi-pane steel windows in every bay of the upper floor, the dance-floor level."}
+  ],
+  "parapet": [
+    {"bays": [1, 2], "shape": "flat", "top": "parapet_top_low"},
+    {"bays": [3, 4, 5], "shape": "arch", "spring": "arch_spring", "crown": "arch_crown", "panels": 3},
+    {"bays": [6, 7], "shape": "flat", "top": "parapet_top_high", "panels": 2}
+  ],
+  "wall_thickness": {"value": 1.0, "unit": "ft", "state": "unknown", "placeholder": true},
+  "main_room": {
+    "note": "Where the 59 x 84.2 ft main room sat inside the lot is not known. It is drawn on the second floor, centred across the width, at the back of the lot, as a placeholder only.",
+    "centre_x": {"value": 50.4, "unit": "ft", "state": "unknown", "placeholder": true},
+    "centre_y": {"value": 150.0, "unit": "ft", "state": "unknown", "placeholder": true},
+    "long_axis": {"value": "into the lot", "state": "unknown", "placeholder": true}
+  },
+  "questions": [
+    "Which street-level opening led to the ramp: the vehicle door in bay 6, or another?",
+    "Where in the 100 x 201 ft lot was the main room, and which way did its long axis run?",
+    "Exact parapet heights and the arch crown (a sharper, square-on photo would settle these)."
+  ]
+}

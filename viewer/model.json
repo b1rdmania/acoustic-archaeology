@@ -3263,6 +3263,38 @@
    "short": "theparadisegarage.net",
    "title": "Paradise Garage rooms",
    "url": "https://www.theparadisegarage.net/pg/rooms.html"
+  },
+  {
+   "id": "nyc-tax-photos",
+   "kind": "primary",
+   "review_note": "Two street views published by NYC LGBTQ Historic Sites. Both oblique. They show seven bays, large steel windows on the upper floor, and a parapet that is low over the two left bays, a segmental arch with three ornamental panels over bays 3-5, and a higher straight parapet over bays 6-7. Too low-resolution for exact heights.",
+   "reviewed": "2026-12-22",
+   "rights": "Copyright NYC Municipal Archives. Private study copy only (sources/_private/garage-layout/photos/nyclgbtsites/).",
+   "short": "NYC tax photos",
+   "title": "NYC Municipal Archives tax photographs of 84 King Street, c. 1939-41 and 1980s",
+   "url": "https://www.nyclgbtsites.org/site/paradise-garage/"
+  },
+  {
+   "authors": [
+    "Christopher D. Brazee / NYC LGBTQ Historic Sites Project"
+   ],
+   "id": "brazee-2016",
+   "kind": "secondary",
+   "review_note": "Sharp 1340 px oblique view of the whole front two years before demolition. The parapet had been cut down to a straight line by then, but the seven bays, windows, street door and vehicle door are clear. Measured with a single-image perspective correction: the bay piers come out evenly spaced at 14.4 ft and the street door at 3.4 ft wide.",
+   "reviewed": "2026-12-22",
+   "rights": "Copyright the photographer / NYC LGBTQ Historic Sites Project. Private study copy only.",
+   "short": "Brazee 2016",
+   "title": "Exterior of 84 King Street, 2016 (photograph)",
+   "url": "https://www.nyclgbtsites.org/site/paradise-garage/"
+  },
+  {
+   "id": "nyc-lot-records",
+   "kind": "primary",
+   "review_note": "Lot 100.83 x 201.42 ft; two storeys, concrete; ran through the block; CO 9391 of 1925 (architect Victor Mayper). As summarised in research-notes/paradise-garage-layout.md; the CO scan itself was not read (DOB BIS returned 403).",
+   "reviewed": "2026-12-21",
+   "rights": "Public record.",
+   "short": "NYC lot records",
+   "title": "Block 580 lot 52 (old lot), 84 King Street: lot size and certificate of occupancy 9391 (1925)"
   }
  ],
  "states": [

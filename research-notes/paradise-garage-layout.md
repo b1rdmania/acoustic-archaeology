@@ -187,3 +187,25 @@ What the frames show:
 - **Columns removed from the model.** The two crossed squares on Fig. 4 are probably columns (Bernstein 1979), but they were drawn as 5 m posts that read like speakers. They are now listed under "not modelled", with their Fig. 4 positions.
 - **Corner stacks stand up.** Each corner Ultima now stands on its Levan, as in Fig. 3. The stacks are about 2.9 m tall, close to the eyewitness "about 2.5 m". The two north corners carry two Ultimas each, so those Levans are drawn with the 8 ft extension (I).
 - **No cabinet overlaps another now.** The Fig. 4 symbols are drawn closer together than full-size cabinets fit. Each wall cabinet was moved apart by 0.02 to 0.30 m, and each move is recorded in its note. A test now fails if any two cabinets overlap.
+
+## The building at 84 King Street, 22 Dec
+
+The building is now in the CAD: `exports/paradise-garage-1980/building.step`, `building.glb` and `facade.svg`. They are made by `tools/building.py` from `data/venues/paradise-garage-building.json`.
+
+- **Method.** Brazee's sharp 2016 photo is oblique but level. On a level photo, 1/height of the front varies linearly along the street. The image is consistent with this to 4 decimal places, so every pier can be placed. Scale comes from the street door, taken as 7 ft high. It then measures 3.4 ft wide, which is a standard door.
+- **Results:**
+  - Seven bays, with piers at 0, 14.3, 28.9, 42.9, 58.1, 72.2, 86.6 and 100.8 ft. They are evenly spaced at 14.4 ft, and the last one lands on the documented 100.83 ft lot width.
+  - Upper windows about 10 ft wide, sill 18.8 ft, head 28 ft.
+  - Ground-floor opening heads at 13.1 ft; vehicle door 10 × 13 ft in bay 6; street door plus a glazed panel above it in bay 7.
+  - Top of the 2016 front: 36.7 ft. (I)
+- **Cross-check.** Second floor at about 14.5 ft plus the documented 16.5 ft clear room height gives a ceiling near 31 ft, under the 36.7 ft top. This is consistent with the AES room height.
+- **Club-years parapet, from the 1939 and 1980s tax photos:**
+  - low and flat over bays 1–2;
+  - a segmental arch with three ornamental panels over bays 3–5;
+  - higher and straight with two panels over bays 6–7.
+
+  By 2016 it had been cut to a straight line. Its heights are placeholders (U).
+- **Bay 7 street door.** It matches Bernstein's 1979 King Street photo, which shows the queue reaching a door with a tall glazed panel above it (C).
+- **Still unknown:**
+  - which opening led to the ramp;
+  - where the main room sat in the 100 × 201 ft lot. It is drawn at the back, centred, as a placeholder.
