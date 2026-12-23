@@ -788,9 +788,28 @@ for k, sx in enumerate((-1, 1)):
     bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX + sx * f(3.3), YC, PROJ))
     obj_from_bm(f"star_projector_{k}", bm, principled("star_machine", (0.85, 0.85, 0.88), 0.15, 0.6), "saint")
 # mirror ball under the zenith hatch, part lowered (ID81 p.33)
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.6)
-bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX, YC, DANCE + R - f(4)))
-obj_from_bm("mirror_ball", bm, principled("mirror", (0.9, 0.9, 0.95), 0.05, 1.0), "saint")
+BALL = Vector((DCX, YC, DANCE + R - f(6)))
+bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=20, radius=0.6)
+bmesh.ops.translate(bm, verts=bm.verts, vec=BALL)
+obj_from_bm("mirror_ball", bm, principled("mirror", (0.9, 0.9, 0.95), 0.02, 1.0), "saint")
+# mirror-ball spots on the skin and the floor (scenery: the look of the photos; count and colours I)
+SPOT_COLS = {"white": (1.0, 0.85, 0.9), "pink": (1.0, 0.25, 0.7), "blue": (0.3, 0.45, 1.0)}
+random.seed(21)
+for (cname, col), half in [(c, h) for c in SPOT_COLS.items() for h in (0, 1)]:
+    bm = bmesh.new()
+    for k in range(200):
+        if random.random() < 0.75:
+            u, v = random.random() * math.pi + half * math.pi, math.asin(0.12 + 0.8 * random.random())     # north half of the skin
+            p = Vector((DCX + 0.96 * R * math.cos(v) * math.cos(u), YC + 0.96 * R * math.cos(v) * math.sin(u), DANCE + 0.96 * R * math.sin(v)))
+            nrm = (Vector((DCX, YC, DANCE)) - p).normalized()
+        else:
+            rr = math.sqrt(random.random()) * (R - f(8)); u = random.random() * math.pi + half * math.pi
+            p = Vector((DCX + rr * math.cos(u), YC + rr * math.sin(u), DANCE + 0.05)); nrm = Vector((0, 0, 1))
+        r2 = bmesh.ops.create_circle(bm, cap_ends=True, segments=8, radius=random.uniform(0.07, 0.14))
+        q = Vector((0, 0, 1)).rotation_difference(nrm)
+        bmesh.ops.rotate(bm, verts=r2["verts"], cent=(0, 0, 0), matrix=q.to_matrix())
+        bmesh.ops.translate(bm, verts=r2["verts"], vec=p)
+    obj_from_bm(f"mirror_spots_{cname}_{half}", bm, principled(f"mirror_spot_{cname}", col, 0.5, emit=col, emit_strength=8.0), "saint", south=bool(half))
 box("ball_chain", DCX - 0.015, DCX + 0.015, YC - 0.015, YC + 0.015, DANCE + R - f(4), DANCE + R + 1.0, M["steel"], "saint")
 # tweeters on the tower, round the upper light ring (testimony, corroborated; count and size I)
 for k in range(12):
@@ -924,15 +943,28 @@ for k in range(12):                                  # saucer lamps throwing col
 light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 500, (1.0, 0.12, 0.05), 2.0)
 light("curtain_wash", 'AREA', (X_P - f(12), YC + 3, f(22)), 2500, (1.0, 0.45, 0.6), 6.0, rot=(0, math.radians(-90), 0))
 for k, (px, py) in enumerate([(DCX + 4, YC + 4), (DCX - 3, YC - 4), (DCX + 9, YC - 2), (DCX - 9, YC + 2), (DCX + 14, YC + 6), (DCX - 2, YC + 9), (DCX + 6, YC - 9)]):
-    sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 2200, GELS[("magenta", "amber", "blue", "red", "amber", "violet", "magenta")[k]])
-    sp.data.spot_size = math.radians(14); sp.data.spot_blend = 0.3
-light("bar_light", 'POINT', (X_P - f(14), YC + 4, f(D["stage_floor"]) + 4), 3000, (1.0, 0.25, 0.08), 2.0)
+    sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 6000, GELS[("magenta", "red", "violet", "red", "magenta", "violet", "red")[k]])
+    sp.data.spot_size = math.radians(9); sp.data.spot_blend = 0.2
+random.seed(33)
+for k in range(14):                                  # beams raking across the lounge, below the ducts
+    sx = DCX + R - k * f(7); sy = YC + (1 if k % 2 else -1) * f(32)
+    sp = light(f"lounge_beam_{k}", 'SPOT', (sx, sy, LOUNGE + f(11)), 60000, GELS[("red", "violet", "magenta", "red", "violet", "magenta", "blue")[k % 7]])
+    sp.data.spot_size = math.radians(6); sp.data.spot_blend = 0.15
+    aim(sp, (sx + random.uniform(f(4), f(20)), YC - (sy - YC) * 0.5, LOUNGE))
+for k in range(18):                                  # thin beams off the mirror ball
+    d = Vector((random.uniform(-1, 1), random.uniform(0, 1), random.uniform(-0.9, 0.3))).normalized()
+    sp = light(f"ball_beam_{k}", 'SPOT', BALL + d * 0.7, 2500, SPOT_COLS[("white", "pink", "blue")[k % 3]])
+    sp.data.spot_size = math.radians(1.5); sp.data.spot_blend = 0.1
+    aim(sp, BALL + d * 10)
+sp = light("ball_key", 'SPOT', (DCX + R * 0.6, YC + 3, DANCE + f(20)), 3000, (1.0, 0.8, 0.9))
+sp.data.spot_size = math.radians(4); aim(sp, BALL)
+light("bar_light", 'POINT', (X_P - f(14), YC + 4, f(D["stage_floor"]) + 4), 3000, (1.0, 0.06, 0.25), 2.0)
 light("under_deck", 'POINT', (DCX - 6, YC + 8, DANCE - 3), 2500, (1.0, 0.3, 0.5), 1.0)
 light("house_light", 'POINT', ((X_E + X_P) / 2, YC + 6, CORN - 4), 3500, (1.0, 0.08, 0.04), 4.0)   # no white house light: a dim red spill
 light("balcony_light", 'POINT', (X_E - 6, YC + 6, f(48)), 1000, (0.6, 0.05, 0.5), 2.0)
 light("pros_light", 'POINT', (X_P + 4, YC + 4, f(30)), 1200, (1.0, 0.3, 0.05), 2.0)
-light("lobby_light", 'POINT', ((X_E + FD) / 2, (LY0 + LY1) / 2 + 1, 3), 900, (1.0, 0.55, 0.25), 1.5)
-light("front_lobby_light", 'POINT', (FD / 2, (LY0 + LY1) / 2, 3), 1200, (1.0, 0.75, 0.5), 1.5)
+light("lobby_light", 'POINT', ((X_E + FD) / 2, (LY0 + LY1) / 2 + 1, 3), 900, (0.9, 0.06, 0.35), 1.5)
+light("front_lobby_light", 'POINT', (FD / 2, (LY0 + LY1) / 2, 3), 1200, (0.5, 0.08, 1.0), 1.5)
 light("entry_wash", 'AREA', (3.0, (LY0 + LY1) / 2, 0.4), 250, (0.75, 0.6, 1.0), 6.0, rot=(math.radians(-60), 0, math.radians(90)))
 for k, y in enumerate((-2, 9, 22, 34)):
     for xx in (3.6,):
@@ -941,7 +973,7 @@ for k, y in enumerate((-2, 9, 22, 34)):
 hz = bpy.data.materials.new("haze"); hz.use_nodes = True; nt = hz.node_tree
 for n in list(nt.nodes):
     if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
-pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.04; pv.inputs["Anisotropy"].default_value = 0.35
+pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.07; pv.inputs["Anisotropy"].default_value = 0.35
 nt.links.new(pv.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
 box("haze_N", X_P, X_E, YC, Y1, LOUNGE, f(D["cornice"]), hz, "lights")
 box("haze_S", X_P, X_E, Y0, YC, LOUNGE, f(D["cornice"]), hz, "lights", south=True)
