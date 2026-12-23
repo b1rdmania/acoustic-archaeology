@@ -280,3 +280,11 @@ What changed in the model (`tools/saint_blender.py`, renders in `exports/saint-1
   between lobby and lounge (p.33). Layout illustrative.
 - **Light tower.** Lowest ring 12 ft, projectors 26 ft above the floor at full lift (p.33).
 Still open: the structural sheets (column schedule, dome bearing). Leads: Fales MSS.418, the Saint Foundation, DOB 1979-80 alteration file.
+
+### Lounge corrected against the photos (23 Dec 2026)
+Compared with the 1981 lounge photos (ID81 p.34; Smith 3346246623, 3347083088) and the 2020 tour, the first rebuild had
+too many thin columns, hid the ramps at the stage end and flooded the room red. Now: a few heavy square posts on an
+inferred grid; two long steel-grating ramps at mid-height (about 9.5 ft) along both sides with ruby-neon rails, joining at
+a landing under the west edge of the deck; the grand staircase climbing to a landing in the strip by the proscenium,
+with flights north and south down to the bar floor and up to the two back entrances; stepped carpeted islands and
+cubes; dark polished concrete lit by pin spots. All routes, heights and layouts here are inferred from photos.

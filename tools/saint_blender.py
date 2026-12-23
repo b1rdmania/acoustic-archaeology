@@ -161,7 +161,7 @@ M = dict(
     seat=principled("balcony_risers", (0.12, 0.08, 0.07), 0.8),
     star=principled("star", (1, 1, 1), 0.5, emit=(1.0, 0.95, 0.85), emit_strength=25.0),
     lamp=principled("lamp", (1, 1, 1), 0.5, emit=(1.0, 0.75, 0.45), emit_strength=40.0),
-    neon_red=principled("red_line", (1, 0.1, 0.1), 0.5, emit=(1.0, 0.08, 0.1), emit_strength=20.0),
+    neon_red=principled("red_line", (1, 0.1, 0.1), 0.5, emit=(1.0, 0.08, 0.1), emit_strength=8.0),
     coffin=principled("coffin_cabinet", (0.03, 0.03, 0.035), 0.6),
     sidewalk=noisy("sidewalk", (0.38, 0.37, 0.35), 0.85, 4.0, 0.1),
     lounge_cube=principled("carpet_cube", (0.10, 0.04, 0.05), 0.95),
@@ -170,7 +170,8 @@ M = dict(
     pleat=principled("bar_wall_lit", (0.3, 0.06, 0.05), 0.6, emit=(1.0, 0.18, 0.12), emit_strength=1.2),
     coat=principled("coat_racks", (0.15, 0.13, 0.12), 0.9),
     grating=principled("steel_grating", (0.22, 0.23, 0.25), 0.45, 0.9),
-    duct=principled("duct", (0.45, 0.42, 0.38), 0.4, 0.9),
+    duct=principled("duct", (0.30, 0.29, 0.28), 0.55, 0.7),
+    lounge_concrete=principled("lounge_concrete_polished", (0.12, 0.115, 0.11), 0.18, 0.0),
 )
 
 # ---------------- mesh helpers ----------------
@@ -366,7 +367,7 @@ split_south(box("dressing_block", X_END, X_SB - T, Y0 - T, Y1 + T, 0, f(D["dress
 # The Saint levelled the old raked orchestra into one flat lounge floor (ID81 p.34 section), stepping up to the
 # rear cross lobby under the balcony. The bar sat in the old stage area (ID81 p.34; Metro Guys).
 X_LR = W(125.0)                                   # east end of the flat lounge floor (ID81 section, I)
-split_south(box("lounge_floor", X_P, X_LR, Y0, Y1, LOUNGE - 0.3, LOUNGE, M["lounge"]))
+split_south(box("lounge_floor", X_P, X_LR, Y0, Y1, LOUNGE - 0.3, LOUNGE, M["lounge_concrete"]))
 for k in range(4):                                # steps up to the rear lobby (I)
     xa = X_LR + k * f(2.0)
     split_south(box(f"lounge_step_{k}", xa, xa + f(2.0), Y0, Y1, LOUNGE - 0.3, LOUNGE + (0 - LOUNGE) * (k + 1) / 4, M["lounge"]))
@@ -375,15 +376,25 @@ split_south(box("rear_floor", X_LR + f(8), X_E, Y0, Y1, -0.3, 0.0, M["concrete"]
 for y0, y1, s in ((Y1 - f(5), Y1, False), (Y0, Y0 + f(5), True)):
     box(f"banquette_{'S' if s else 'N'}", X_P + f(4), X_LR - f(4), y0, y1, LOUNGE, LOUNGE + f(1.5), M["seat"], south=s)
     box(f"banquette_back_{'S' if s else 'N'}", X_P + f(4), X_LR - f(4), (y1 - 0.25) if not s else y0, y1 if not s else y0 + 0.25, LOUNGE, LOUNGE + f(3.2), M["seat"], south=s)
-# carpet-covered wood cubes (ID81 p.34: replaced the rubber cubes); count and layout illustrative (I)
+# seating: stepped carpeted islands and carpet-covered wood cubes (ID81 p.34 photo and caption: the rubber cubes
+# "had to be replaced (fire regulations) with carpet-covered wood units"; the 2020 tour draws the same). Sizes,
+# count and layout are read loosely off the photos (I).
 import random
 random.seed(11)
-for k in range(46):
-    a = random.random() * 2 * math.pi; r = f(8) + random.random() * f(26)
-    x, y = DCX + r * math.cos(a), YC + r * math.sin(a)
-    if abs(y - YC) > (Y1 - Y0) / 2 - f(7): continue
-    sz = f(random.choice((1.5, 2.0, 2.0, 3.0)))
-    o = box(f"cube_{k}", x - sz / 2, x + sz / 2, y - sz / 2, y + sz / 2, LOUNGE, LOUNGE + sz * 0.8, M["lounge_cube"], "saint", south=(y < YC))
+ISLANDS = [(DCX + f(4), YC + f(12), f(18), f(11)), (DCX - f(10), YC - f(13), f(16), f(10)),
+           (DCX + R + f(6), YC - f(8), f(14), f(10)), (DCX - f(30), YC + f(6), f(12), f(9))]
+for i, (cx, cy, w, d) in enumerate(ISLANDS):
+    for t in range(3):
+        inset = f(1.6) * t
+        box(f"island_{i}_{t}", cx - w / 2 + inset, cx + w / 2 - inset, cy - d / 2 + inset, cy + d / 2 - inset,
+            LOUNGE + f(1.25) * t, LOUNGE + f(1.25) * (t + 1), M["lounge_cube"], "saint", south=(cy < YC))
+for k in range(30):
+    cx, cy, w, d = random.choice(ISLANDS)
+    a = random.random() * 2 * math.pi; r = max(w, d) / 2 + f(3) + random.random() * f(6)
+    x, y = cx + r * math.cos(a), cy + r * math.sin(a)
+    if abs(y - YC) > (Y1 - Y0) / 2 - f(8): continue
+    sz = f(random.choice((1.5, 1.5, 2.0)))
+    box(f"cube_{k}", x - sz / 2, x + sz / 2, y - sz / 2, y + sz / 2, LOUNGE, LOUNGE + sz, M["lounge_cube"], "saint", south=(y < YC))
 # the back bar in the old stage area (ID81 p.34: "Bar is at right in original stage area"), counter and back wall
 SF = f(D["stage_floor"])
 split_south(box("bar_counter", X_P - f(10), X_P - f(7), YC - f(26), YC + f(26), SF, SF + f(3.6), M["bar"]))
@@ -442,20 +453,20 @@ annulus("riser_2", DCX, YC, R - f(3.5), R - 0.05, DANCE, DANCE + f(3.0), M["seat
 # a central hub with raking V struts to the deck, columns down to footings, and big round ring ducts under the deck.
 # Column positions and steel sizes are not documented (I); the duct rings read as circles in both sections.
 HUB = DANCE - f(13)
-for k in range(8):
-    a = 2 * math.pi * k / 8 + math.pi / 8
+for k in range(4):
+    a = 2 * math.pi * k / 4 + math.pi / 4
     px, py = DCX + f(13) * math.cos(a), YC + f(13) * math.sin(a)
     # raking strut from the hub to the deck
     v = Vector((px - DCX, py - YC, (DANCE - 0.6) - HUB)); L = v.length
     o = box(f"v_strut_{k}", -0.14, 0.14, -0.14, 0.14, 0, L, M["steel"], "saint")
     o.location = (DCX, YC, HUB); o.rotation_euler = Vector((0, 0, 1)).rotation_difference(v.normalized()).to_euler()
     if py < YC: SOUTH.append(o)
-for ring_r, n in ((f(22), 10), (f(33), 16)):
-    for k in range(n):
-        a = 2 * math.pi * (k + 0.5) / n
-        x, y = DCX + ring_r * math.cos(a), YC + ring_r * math.sin(a)
-        box(f"column_{ring_r:.0f}_{k}", x - 0.15, x + 0.15, y - 0.15, y + 0.15, LOUNGE, DANCE - 0.6, M["steel"], "saint", south=(y < YC))
-        box(f"footing_{ring_r:.0f}_{k}", x - 0.5, x + 0.5, y - 0.5, y + 0.5, LOUNGE, LOUNGE + 0.12, M["concrete"], "saint", south=(y < YC))
+# Heavy square steel posts, few of them, as in the lounge photos (ID81 p.34; Smith 3346246623) and the 2020 tour.
+# Number and grid are inferred; the drawings show the type, not a column schedule.
+COLS = [(dx, dy) for dx in (-f(34), -f(12), f(12), f(34)) for dy in (-f(14), f(14))] + [(0, -f(33)), (0, f(33))]
+for k, (dx, dy) in enumerate(COLS):
+    x, y = DCX + dx, YC + dy
+    box(f"column_{k}", x - 0.23, x + 0.23, y - 0.23, y + 0.23, LOUNGE, DANCE - 0.6, M["steel"], "saint", south=(y < YC))
 box("hub_column", DCX - 0.45, DCX + 0.45, YC - 0.45, YC + 0.45, LOUNGE, HUB + 0.4, M["steel"], "saint")
 for ring_r, rr in ((f(28.5), f(2.0)), (f(33.5), f(2.0))):
     bm = bmesh.new(); bmesh.ops.create_circle(bm, segments=72, radius=ring_r)
@@ -468,39 +479,63 @@ for ring_r, rr in ((f(28.5), f(2.0)), (f(33.5), f(2.0))):
     bpy.data.meshes.remove(me)
 # ruby neon round the deck edge and under it (ID81: 400 ft of ruby neon on the ramps and stair)
 annulus("deck_neon", DCX, YC, R + f(2) - 0.04, R + f(2), DANCE - 0.62, DANCE - 0.57, M["neon_red"])
-# ---- stairs: two long ramps join at a grand staircase to the dome level (ID81 p.33), at the stage end, where the
-# p.34 plan draws switchback flights between the dome and the proscenium; steel grating, ruby neon edges.
-# Run lengths and landing heights are inferred to fit that 16 ft strip.
-LAND = LOUNGE + f(9.0)
-XS = DCX - R - f(9)                                  # centre line of the stair strip
-box("grand_landing", XS - f(5), XS + f(5), YC - f(5), YC + f(5), LAND - 0.15, LAND, M["grating"], "saint")
-def flight(name, x0, y0, z0, x1, y1, z1, width, south):
-    n = max(2, int(abs(z1 - z0) / f(0.6)))
-    for k in range(n):
-        t0, t1 = k / n, (k + 1) / n
-        xa, ya = x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0
-        xb, yb = x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1
-        z = z0 + (z1 - z0) * t1
-        dx, dy = xb - xa, yb - ya; L = math.hypot(dx, dy)
-        o = box(f"{name}_{k}", 0, L, -width / 2, width / 2, z - 0.06, z, M["grating"], "saint")
-        o.location = (xa, ya, 0); o.rotation_euler[2] = math.atan2(dy, dx)
-        if south: SOUTH.append(o)
-    # neon on both edges
-    for side in (-1, 1):
-        dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy); nx, ny = -dy / L, dx / L
+# ---- the steelwork in the lounge (ID81 p.33-34 text and photos; Smith 3346246623, 3347083088):
+# "two lengthy ramps joining at a 'grand staircase' leading to the dome level", steel grating, ruby neon.
+# The photos show the ramps as long grating walkways at mid-height through the lounge, landings, and flights up
+# through the space. Routes and heights here are inferred from the photos and the p.34 plan (I).
+MID = LOUNGE + f(9.5)                                # walkway level (I)
+def flight(name, x0, y0, z0, x1, y1, z1, width, south, step=True):
+    dx, dy = x1 - x0, y1 - y0; L = math.hypot(dx, dy); ang = math.atan2(dy, dx)
+    if step:
+        n = max(2, int(abs(z1 - z0) / f(0.6)))
+        for k in range(n):
+            o = box(f"{name}_{k}", 0, L / n, -width / 2, width / 2, -0.05, 0, M["grating"], "saint")
+            o.location = (x0 + dx * k / n, y0 + dy * k / n, z0 + (z1 - z0) * (k + 1) / n); o.rotation_euler[2] = ang
+            if south: SOUTH.append(o)
+    else:
         v = Vector((dx, dy, z1 - z0))
-        o = box(f"{name}_neon_{side}", -0.025, 0.025, -0.025, 0.025, 0, v.length, M["neon_red"], "saint")
-        o.location = (x0 + nx * side * width / 2, y0 + ny * side * width / 2, z0 + 0.9)
-        o.rotation_euler = Vector((0, 0, 1)).rotation_difference(v.normalized()).to_euler()
+        o = box(f"{name}_deck", 0, v.length, -width / 2, width / 2, -0.06, 0, M["grating"], "saint")
+        o.location = (x0, y0, z0); o.rotation_euler = (0, -math.atan2(z1 - z0, L), ang)
         if south: SOUTH.append(o)
+    nx, ny = -dy / L, dx / L
+    for side in (-1, 1):                              # rails with ruby neon along them
+        v = Vector((dx, dy, z1 - z0))
+        for hz, mat, th in ((1.0, M["steel"], 0.03), (0.95, M["neon_red"], 0.022)):
+            o = box(f"{name}_rail_{side}_{hz}", -th, th, -th, th, 0, v.length, mat, "saint")
+            o.location = (x0 + nx * side * width / 2, y0 + ny * side * width / 2, z0 + hz)
+            o.rotation_euler = Vector((0, 0, 1)).rotation_difference(v.normalized()).to_euler()
+            if south: SOUTH.append(o)
+        for k in range(int(L / 1.8) + 1):             # stanchions
+            t = k / max(1, int(L / 1.8))
+            px, py, pz = x0 + dx * t + nx * side * width / 2, y0 + dy * t + ny * side * width / 2, z0 + (z1 - z0) * t
+            box(f"{name}_post_{side}_{k}", px - 0.025, px + 0.025, py - 0.025, py + 0.025, pz, pz + 1.0, M["steel"], "saint", south=south)
+def landing(name, x, y, w, d, z, south):
+    box(name, x - w / 2, x + w / 2, y - d / 2, y + d / 2, z - 0.12, z, M["grating"], "saint", south=south)
+    for sx in (-1, 1):
+        box(f"{name}_leg_{sx}", x + sx * (w / 2 - 0.1) - 0.08, x + sx * (w / 2 - 0.1) + 0.08, y - 0.08, y + 0.08, LOUNGE, z - 0.12, M["steel"], "saint", south=south)
+XJ = DCX - R + f(10)                                 # the junction landing under the west edge of the deck (I)
+landing("junction", XJ, YC, f(12), f(14), MID, False)
 for side in (-1, 1):
     s = side < 0
-    # the long ramps: from the lounge floor near the bar up to the central landing
-    flight(f"ramp_{side}", XS - f(4), YC + side * f(36), LOUNGE, XS, YC + side * f(5), LAND, f(6), s)
-    # upper flights from the landing to the two back entrances of the dance floor
-    ang = math.radians(180 + side * 38)
+    yr = YC + side * f(24)
+    # the long ramp: rises gently from the lounge floor by the coat racks (east) toward the stage end
+    flight(f"ramp_{side}", DCX + R + f(14), yr, LOUNGE + f(1.0), DCX - f(6), yr, MID, f(6), s, step=False)
+    landing(f"ramp_end_{side}", DCX - f(9), yr, f(7), f(7), MID, s)
+    flight(f"ramp_link_{side}", DCX - f(12), yr, MID, XJ + f(6), YC + side * f(6), MID, f(6), s, step=False)
+    # entry steps from the floor up to the ramp foot
+    flight(f"ramp_foot_{side}", DCX + R + f(24), yr, LOUNGE, DCX + R + f(14), yr, LOUNGE + f(1.0), f(6), s)
+# the grand staircase (I): from the junction under the deck up to a landing in the 16 ft strip between the dome
+# and the proscenium, where the p.34 plan draws switchbacks; flights run north and south along the strip down to
+# the floor by the bar (the "back bar from the stairs" photo), and up to the two back entrances of the dance floor.
+XS = DCX - R - f(8)
+GM = DANCE - f(5.5)
+flight("grand_a", XJ - f(6), YC, MID, XS + f(5), YC, GM, f(8), False)
+landing("grand_mid", XS, YC, f(10), f(16), GM, False)
+for side in (-1, 1):
+    flight(f"strip_flight_{side}", XS, YC + side * f(8), GM, XS, YC + side * f(34), LOUNGE, f(6), side < 0)
+    ang = math.radians(180 + side * 30)
     ex, ey = DCX + (R + f(1)) * math.cos(ang), YC + (R + f(1)) * math.sin(ang)
-    flight(f"grand_{side}", XS + f(2), YC + side * f(3), LAND, ex, ey, DANCE, f(6), s)
+    flight(f"grand_b_{side}", XS + f(2), YC + side * f(6), GM, ex, ey, DANCE, f(6), side < 0)
 # two steel spiral stairs at the front (east) end, lounge to dance floor and balcony (ID81 p.33; Metro Guys)
 for side in (-1, 1):
     ang = math.radians(side * 42)
@@ -656,7 +691,10 @@ def light(name, kind, loc, energy, color=(1, 1, 1), size=1.0, rot=None, c="light
     coll(c).objects.link(o); return o
 light("dome_glow", 'POINT', (DCX, YC + 2, DANCE + 9), 9000, (0.6, 0.45, 1.0), 2.0)
 light("dome_floor", 'POINT', (DCX, YC + 3, DANCE + 2.5), 2500, (1.0, 0.3, 0.6), 1.0)
-light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 6000, (1.0, 0.35, 0.25), 2.0)
+light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 900, (1.0, 0.45, 0.3), 2.0)
+for k, (px, py) in enumerate([(DCX + 4, YC + 4), (DCX - 3, YC - 4), (DCX + 9, YC - 2), (DCX - 9, YC + 2), (DCX + 14, YC + 6), (DCX - 2, YC + 9), (DCX + 6, YC - 9)]):
+    sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 2200, (1.0, 0.92, 0.8))
+    sp.data.spot_size = math.radians(14); sp.data.spot_blend = 0.3
 light("bar_light", 'POINT', (X_P - f(14), YC + 4, f(D["stage_floor"]) + 4), 3000, (1.0, 0.45, 0.3), 2.0)
 light("under_deck", 'POINT', (DCX - 6, YC + 8, DANCE - 3), 2500, (1.0, 0.3, 0.5), 1.0)
 light("house_light", 'POINT', ((X_E + X_P) / 2, YC + 6, CORN - 4), 14000, (1.0, 0.85, 0.65), 4.0)
@@ -712,7 +750,8 @@ VIEWDEF = {
     "section": dict(loc=(-44, -34, 15), target=(-44, YC + 3, 8.5), lens=17, hide_south=True, exposure=0.9),
     "street": dict(loc=(24, -3.5, 1.65), target=(0, 10.5, 8.5), lens=22, hide_south=False, exposure=0.0),
     "dome": dict(loc=(DCX + 6.5, YC + 6.5, DANCE + 1.7), target=(DCX - 1, YC - 1, DANCE + 6.2), lens=16, hide_south=False, exposure=0.3),
-    "lounge": dict(loc=(DCX + R + 2, YC + 9, LOUNGE + 1.7), target=(DCX - 6, YC - 2, DANCE - 2.5), lens=15, hide_south=False, exposure=0.4),
+    "lounge": dict(loc=(DCX + R + 9, YC + 1.0, LOUNGE + 1.7), target=(DCX - 8, YC + 1, LOUNGE + 3.2), lens=16, hide_south=False, exposure=0.4),
+    "bar": dict(loc=(XS + 1.2, YC + 0.4, GM + 1.7), target=(X_P - f(9), YC - 0.5, f(D["stage_floor"]) + 1.2), lens=16, hide_south=False, exposure=0.5),
     "aerial": dict(loc=(30, -55, 70), target=(-44, 16, 4), lens=30, hide_south=True, exposure=0.4),
 }
 for o in SOUTH + ACROSS_6TH: o["south"] = 1          # carried into the glTF as extras, for the web section toggle

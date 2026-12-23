@@ -23,7 +23,7 @@ const VIEWS = {
   dome: { lens: 16, label: 'Dome', pos: [DCX + 6.5, YC + 6.5, DANCE + 1.7], at: [DCX - 1, YC - 1, DANCE + 6.2], cut: false, roof: true,
     h: 'Under the dome', p: '76 ft perforated aluminium dome by Spitz, ribs and hoops (1981 photos). Light rings at 12 and 16 ft, star projector at 26 ft at full lift. Stars are scenery.' },
   lounge: { lens: 15, label: 'Lounge', pos: [DCX + R + 2, YC + 9, LOUNGE + 1.7], at: [DCX - 6, YC - 2, DANCE - 2.5], cut: false, roof: true,
-    h: 'The lounge', p: 'Under the dance floor: the steel table, ring ducts, carpet-covered cubes and banquettes. Column positions and sizes are inferred; the 1981 drawings show the type, not a schedule.' },
+    h: 'The lounge', p: 'Under the dance floor: a dark open floor with a few heavy posts, long steel-grating ramps with ruby neon, stepped carpeted islands and cubes (1981 photos and caption). Ramp routes, column grid and layout are inferred.' },
   aerial: { lens: 30, label: 'Aerial', pos: [30, -55, 70], at: [-44, 16, 4], cut: true, roof: false,
     h: 'The block from above', p: 'Roof off and cut on the centre line. The dome sits about 54 ft in front of the proscenium, its top just under the old ceiling.' },
 };
@@ -62,7 +62,7 @@ composer.addPass(new OutputPass());
 
 const south = [], roofs = [];
 const ROOF = /aud_roof|fly_roof|aud_ceiling|ceiling_dome|truss_|front_roof|lobby_passage_roof/;
-const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=1');
+const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=2');
 gltf.scene.traverse(o => {
   if (!o.isMesh) return;
   const m = o.material;
