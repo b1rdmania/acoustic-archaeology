@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Walk into The Saint, 1980: a line drawing of the dome, the lounge and the old Fillmore East, from the street door to the dance floor. Evidence-led reconstruction.">
+<title>The Saint, 1980: walk-in drawing — Acoustic Archaeology</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#07080b;--ink:#e9e7e1;--dim:#8a8f99;--amber:#f0a83c;--red:#ff4a4a}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,Helvetica,sans-serif}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+.top{position:fixed;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none}
+.top a{color:var(--dim);text-decoration:none;pointer-events:auto}
+.top b{font-weight:600;letter-spacing:.02em}
+.key{font-size:12px;color:var(--dim);text-align:right}
+.key i{display:inline-block;width:22px;height:0;border-top:1.5px solid;vertical-align:middle;margin:0 5px 0 12px}
+.cap{position:fixed;left:14px;bottom:14px;width:min(520px,calc(100vw - 28px))}
+.cap .n{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cap h2{margin:2px 0 4px;font-size:18px;font-weight:600}
+.cap p{margin:0;color:#c3c1bb}
+.cap .ev{margin-top:6px;font-size:12px;color:var(--dim)}
+.nav{position:fixed;right:14px;bottom:14px;display:flex;gap:6px}
+.nav button{background:none;color:var(--ink);border:1px solid #3a3d44;border-radius:3px;width:44px;height:36px;font:inherit;font-size:18px;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:default}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim)}
+@media (max-width:640px){.key{display:none}.cap h2{font-size:16px}}
+</style>
+<body>
+<canvas id="c" aria-label="Line drawing of The Saint. Use the arrows to walk in; drag to look around."></canvas>
+<div id="load">Drawing the building…</div>
+<div class="top">
+  <span><a href="./">Acoustic Archaeology</a> · <b>The Saint, 1980</b></span>
+  <span class="key"><i style="border-color:var(--ink)"></i>from drawings and records<i style="border-color:var(--ink);border-top-style:dashed"></i>placed from photos and testimony<i style="border-color:var(--dim)"></i>1926 theatre<i style="border-color:var(--amber);border-top-style:dashed"></i>sound</span>
+</div>
+<div class="cap" aria-live="polite"><div class="n"></div><h2></h2><p></p><p class="ev"></p></div>
+<div class="nav"><button id="prev" aria-label="Previous stop">←</button><button id="next" aria-label="Next stop">→</button></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="saint-lines.js?v=2"></script>
+</body>
+</html>

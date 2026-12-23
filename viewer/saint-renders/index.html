@@ -23,7 +23,7 @@ const nav=document.getElementById('nav'),img=document.getElementById('img');let 
 const cap=document.createElement('p');
 V.forEach((v,k)=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(k);nav.append(b)});
 nav.append(cap);
-const a3=document.createElement('a');a3.href='../saint-model.html';a3.textContent='Open the 3D model';a3.style.cssText='color:#ccc;margin-left:16px';nav.append(a3);
+const a3=document.createElement('a');a3.href='../saint-lines.html';a3.textContent='Walk in: the line drawing';a3.style.cssText='color:#ccc;margin-left:16px';nav.append(a3);
 function show(k){i=(k+V.length)%V.length;img.src='saint-'+V[i][0]+'.jpg';img.alt=V[i][1];cap.textContent=V[i][2];
 [...nav.querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',n===i))}
 img.parentNode.onclick=()=>show(i+1);
