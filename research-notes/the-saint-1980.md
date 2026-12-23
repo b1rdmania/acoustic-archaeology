@@ -301,3 +301,13 @@ From ID81 p.30/p.32/p.34 and testimony, recorded in `data/venues/saint-building.
 - DJ booth 20 ft wide and 9 ft high in the riser at the stage end ("control booth is at left inside the dome"; Smith:
   "12 o'clock position"); turntables on a 1,500 lb concrete slab on pneumatic isolators. Depth and fit-out inferred.
 - Dance floor: parquet painted black (Leslie, RBMA 2018), shown worn where danced; it moved up to 3/8 in. (ID81).
+
+## Tower, juice bars and balcony (23 Dec)
+
+Checked against the Wikipedia article on the Saint.
+
+- **Light tower.** A circular light tree on a hydraulic lift at the centre of the floor, about 1,500 lights, with a rotating dual-hemisphere Spitz Space System star projector on top. "Ten times brighter" than a planetarium projector is the club's claim. Now in the data file under `light_tower`.
+- **Juice bars.** Wikipedia: "a large lounge with several juice bars". Beer on tap was sometimes free, to stay outside State Liquor Authority licensing. The model adds two short counters at the lobby end of the lounge, marked inferred: count and places are not recorded.
+- **Balcony.** The kept upper balcony sat above and outside the dome; from it you looked down at the floor through the dome skin. It was the club's dark area and was used for sex, which later made it controversial. The walkthrough has a new stop there.
+- **Clashes, resolved in favour of the 1981 article:** 500 speakers (Wikipedia, via a misquote in RBMA 2015) against 336; speakers "attached directly" to the dome against a catwalk outside it; 5,000 sq ft against at most 4,536 sq ft under the dome.
+- **Not modelled:** the Black Party and White Party. They are social history; recorded here only.

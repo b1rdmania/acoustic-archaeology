@@ -433,6 +433,12 @@ split_south(box("bar_top", X_P - f(10.3), X_P - f(6.7), YC - f(26.3), YC + f(26.
 split_south(box("bar_back_wall", X_SB + T, X_SB + T + 0.15, Y0, Y1, SF, SF + f(18), M["pleat"]))
 split_south(box("bar_shelf", X_SB + T + 0.15, X_SB + T + 0.7, YC - f(24), YC + f(24), SF + f(3), SF + f(7), M["bar"]))
 split_south(box("lockers_over_bar", X_SB + T, X_SB + T + f(14), Y0, Y1, SF + f(18), SF + f(19), M["steel"]))
+# juice bars in the lounge: "a large lounge with several juice bars" (Wikipedia, The Saint). Count, size and
+# places are not recorded: two short counters at the lobby end of the lounge, one each side (I).
+for nm, s_ in (("N", False), ("S", True)):
+    yy = (YC + f(24)) if not s_ else (YC - f(24))
+    box(f"juice_bar_{nm}", X_LR - f(22), X_LR - f(8), yy - f(1.5), yy + f(1.5), LOUNGE, LOUNGE + f(3.6), M["bar"], "saint", south=s_)
+    box(f"juice_bar_top_{nm}", X_LR - f(22.3), X_LR - f(7.7), yy - f(1.8), yy + f(1.8), LOUNGE + f(3.6), LOUNGE + f(3.8), M["bar_top"], "saint", south=s_)
 # automated coat racks between the lobby and the lounge (ID81 p.33), under the balcony
 for k in range(6):
     split_south(box(f"coat_rack_{k}", W(110 + k * 2.6), W(109.4 + k * 2.6), Y0 + f(8), Y1 - f(8), f(1), f(8), M["coat"]))

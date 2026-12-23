@@ -421,5 +421,91 @@
       }
     ],
     "note": "Leslie: \"The first night, the dancefloor had been painted black. It was parquet.\" ID81: the floor moves up to 3/8 in."
-  }
+  },
+  "light_tower": {
+    "rule": "Saint-era fit-out of the centre of the dance floor.",
+    "form": {
+      "value": "Circular light tree on a hydraulic lift at the centre of the dance floor, rising and falling during the night",
+      "state": "corroborated",
+      "refs": [
+        "wikipedia-saint",
+        "industrial-design-1981"
+      ]
+    },
+    "lights": {
+      "value": "About 1,500 lights",
+      "state": "corroborated",
+      "note": "Wikipedia gives 1,500 on the tree; other accounts give 1,500 for the club as a whole. Which is meant is not settled.",
+      "refs": [
+        "wikipedia-saint"
+      ]
+    },
+    "heights": {
+      "value": "Lowest ring 12 ft, projectors 26 ft above the floor at full lift",
+      "state": "documented",
+      "refs": [
+        "industrial-design-1981"
+      ]
+    },
+    "projector": {
+      "value": "Rotating dual-hemisphere Spitz Space System star projector at the top of the tree",
+      "state": "corroborated",
+      "note": "Said to be ten times brighter than a planetarium projector: the club's claim, not measured.",
+      "refs": [
+        "wikipedia-saint"
+      ]
+    }
+  },
+  "lounge": {
+    "rule": "The lounge under the dance floor.",
+    "bars": {
+      "value": "Several juice bars, plus the main bar in the old stage area",
+      "state": "corroborated",
+      "note": "Wikipedia: 'a large lounge with several juice bars'. Count and positions are not recorded; the model draws two short counters at the lobby end (inferred). Beer on tap was sometimes served free, to stay outside State Liquor Authority licensing.",
+      "refs": [
+        "wikipedia-saint",
+        "industrial-design-1981"
+      ]
+    }
+  },
+  "balcony": {
+    "rule": "The old upper balcony, kept in 1980.",
+    "position": {
+      "value": "Above and outside the dome, looking down at the dance floor through the perforated dome skin",
+      "state": "corroborated",
+      "refs": [
+        "industrial-design-1981",
+        "wikipedia-saint"
+      ]
+    },
+    "use": {
+      "value": "A dark rest area; by the sexual mores of the time, also used for sex. Later controversial.",
+      "state": "corroborated",
+      "refs": [
+        "wikipedia-saint"
+      ]
+    },
+    "seating": {
+      "value": "The 1926 stepped balcony, modelled as kept",
+      "state": "inferred"
+    }
+  },
+  "conflicts": [
+    {
+      "what": "Speaker count",
+      "claims": "500 (Wikipedia, RBMA 2015) against 336 in 96 groups (ID 1981; Tim Smith)",
+      "used": "336",
+      "why": "RBMA 2015 misquotes a 1987 article ('630 speakers in the dome'); ID 1981 is contemporary."
+    },
+    {
+      "what": "Where the speakers were",
+      "claims": "attached directly to the dome's outer surface (Wikipedia) against a catwalk outside the dome, treble just inside the skin and subs in the riser (ID 1981)",
+      "used": "ID 1981"
+    },
+    {
+      "what": "Floor area",
+      "claims": "5,000 sq ft (Wikipedia) against 4,800 sq ft (most sources) against at most 4,536 sq ft under a 76 ft dome",
+      "used": "the drawings"
+    }
+  ]
 }

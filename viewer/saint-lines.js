@@ -34,8 +34,8 @@ const STOPS = [
     p: 'A 100 ft passage runs back to the auditorium. Two sections of automated coat racks stood between the lobby and the lounge.',
     ev: 'Passage: Mueller plan, 1988 survey. Coat racks: ID 1981 p.33; their layout is placed.' },
   { pos: [-37.8, 13.7, 0.8], at: [-66, 13.7, 2.6], lens: 16, r: 0.3, n: 'The lounge, under the dance floor',
-    p: 'A low dark room in the old orchestra, under the steel table that carries the dance floor. Air ducts run under the deck. Carpeted islands and cubes, a few heavy posts.',
-    ev: 'ID 1981 pp.31, 34 (sections, two photos, caption on the cubes); Tim Smith photos. Post grid and island layout are placed.', labels: ['ducts', 'table'] },
+    p: 'A low dark room in the old orchestra, under the steel table that carries the dance floor. Air ducts run under the deck. Carpeted islands and cubes, a few heavy posts, and juice bars.',
+    ev: 'ID 1981 pp.31, 34 (sections, two photos, caption on the cubes); Tim Smith photos. Post grid, island layout and the two juice bars are placed: sources say only "several juice bars".', labels: ['ducts', 'table'] },
   { pos: [-47.5, 20.05, 2.1], at: [-66.9, 12.7, 3.0], lens: 17, r: 0.52, n: 'The ramps',
     p: '"Two lengthy ramps joining at a grand staircase leading to the dome level", in steel grating, edged with some 400 ft of ruby neon.',
     ev: 'Words: ID 1981 p.33-34. Routes and heights are placed from the photos.' },
@@ -48,6 +48,9 @@ const STOPS = [
   { pos: [DCX + 6, YC - 3, DANCE + 1.7], at: [DCX - R + 2, YC, DANCE + 4], lens: 15, r: 1, n: 'Under the dome',
     p: 'A 76 ft perforated aluminium dome by Spitz, ribs and hoops. The light tower rises in the middle. At the stage end the DJ booth, 20 ft wide and 9 ft high, sits in the riser: the only fixed point in a round room.',
     ev: 'ID 1981 pp.30, 32, 34; Tim Smith photo "DJ booth (12 o\'clock position in the dome)".', labels: ['booth'] },
+  { pos: [-128 * FT, YC - 22 * FT, 49 * FT], at: [DCX + 4 * FT, YC + 3 * FT, DANCE + 2 * FT], lens: 20, r: 1, n: 'The balcony',
+    p: 'The old upper balcony was kept, above and outside the dome. From here you looked down at the dance floor through the perforated skin. It was the dark part of the club, where men went to rest and, by the mores of the time, for sex.',
+    ev: 'Balcony kept: 1980 gutting photos, ID 1981 p.34 section. Its use: Wikipedia and members\' accounts. Seating left as the 1926 steps.' },
   { pos: [DCX + 24, YC - 26, DANCE + 13], at: [DCX, YC, DANCE + 3], lens: 20, r: 1, sound: true, n: 'The sound',
     p: '336 speakers in 96 groups, split into four quadrants. 16 sub-bass cabinets under the riser; treble speakers on acrylic just inside the skin, aimed at the dancers; long cabinets on a catwalk outside the dome. The club claimed 146 dB at the centre and 105 dB at the edge.',
     ev: 'ID 1981 pp.30, 32; Leslie 2018. Drawn: the 16 subs (count documented, spacing placed). Treble and catwalk speakers: zones only, their counts are unknown.', labels: ['subs', 'hf', 'catwalk', 'db'] },
@@ -78,15 +81,15 @@ const mat = {
 const fill = new THREE.MeshBasicMaterial({ color: BG, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
 
 const SKIP = /^(hf_|coffin|stars|dome_frame|dome_skin|duct_|street_|ground_|earth|sidewalk|lamp_pole|lions_corner|ratners|north_2nd_ave|across_|behind_north)/;
-const SAINT = /^(dome_|platform_deck|dance_floor|riser_|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|lounge_step|column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|coat_rack|lockers|spiral|booth_|turntable|mixer|sub_|strobe_|tower_tweeter)/;
+const SAINT = /^(upper_balcony|balcony_front_rail|dome_|platform_deck|dance_floor|riser_|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|lounge_step|column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|booth_|turntable|mixer|sub_|strobe_|tower_tweeter)/;
 const SOUND = /^(sub_|strobe_|tower_tweeter)/;
-const INF = /^(column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|coat_rack|lockers|spiral|turntable|mixer|lounge_step|rear_floor|catwalk_hanger)/;
-const DOC = /^(platform_deck|dance_floor|riser_|dome_base_band|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|booth_)/;
+const INF = /^(column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|turntable|mixer|lounge_step|rear_floor|catwalk_hanger)/;
+const DOC = /^(upper_balcony|balcony_front_rail|platform_deck|dance_floor|riser_|dome_base_band|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|booth_)/;
 
 function lines(geom, m) { const l = new THREE.LineSegments(geom, m); if (m.isLineDashedMaterial) l.computeLineDistances(); return l; }
 const group = new THREE.Group(); scene.add(group);
 
-const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=3');
+const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=4');
 gltf.scene.updateMatrixWorld(true);
 const meshes = [];
 gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
