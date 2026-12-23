@@ -311,3 +311,42 @@ Checked against the Wikipedia article on the Saint.
 - **Balcony.** The kept upper balcony sat above and outside the dome; from it you looked down at the floor through the dome skin. It was the club's dark area and was used for sex, which later made it controversial. The walkthrough has a new stop there.
 - **Clashes, resolved in favour of the 1981 article:** 500 speakers (Wikipedia, via a misquote in RBMA 2015) against 336; speakers "attached directly" to the dome against a catwalk outside it; 5,000 sq ft against at most 4,536 sq ft under the dome.
 - **Not modelled:** the Black Party and White Party. They are social history; recorded here only.
+
+## Lighting notes, from Tim Smith's photos (23 Dec)
+
+All 82 remaining photos in Tim Smith's Flickr set are now saved in the private repo (`saint/interior/flickr/extra/`), with an index. Flickr gives them no captions; the descriptions are mine. Colour film shifts colour, so these notes give the look, not measured values. The renders follow them.
+
+**Under the dome**
+- **The usual state is a deep red-orange wash over the whole skin.** Most of the dance-floor photos show it (e.g. 3346225895, 3346240935, 5534188461, 5534768614).
+- **Other states:** pale blue and white with mirror-ball spots (3346243067, 3346244039); magenta and pink (5534768062); white starbursts (3346241333, 3347076502); a planetarium sky of stars on dark red (3347062464, 5534188047).
+- **A glowing pink line runs all round the base,** where the riser meets the skin (5534188461, 5534768614).
+- **Light banks on poles stand round the rim:** racks of about 12 sealed-beam lamps, tilted up at the dome, like stadium lights (3346241133, 5534188461, 5534768614). At least three show in one frame; the model has eight.
+- **Beams:** yellow-white beams sweep up the skin from the banks and the tower (3346241563, 3346241737).
+- **The light tower is a wide flat saucer,** about a third of the dome across: radial steel truss on one square column, packed with cans round the rim and on top, the column's base in a clear case (3346240935, 5534768680). The Spitz projector sits on a lattice post above it: a dumbbell of two spheres either side of a frame (5534768614, 5534768680). This replaces the earlier lattice-mast model.
+- **The floor reads dark and glossy, picking up the red.**
+
+**The lounge**
+- **Dark, warm, low:** steel beams and ducts overhead caught in orange; coloured spots through haze (3346242041).
+- **Video:** big screens and small TV monitors hung round the room (5534767954, 5534187741, 5534768152).
+- **Pink and blue gobo projections on the walls** (5534767954).
+- **Big white flower arrangements** on the bars and tables (5534767954, 5534768152).
+- **Steel stairs edged in orange-red neon** (3346246623).
+
+**The back bar** (3347083088, 3347080046, 3347081400)
+- **The counter:** a long counter with a lit front edge and a steel top. Its face is grey stone or concrete.
+- **Behind the counter:** a back bar of bottles and five registers.
+- **The back wall:** a tall silver chain curtain, lit pink, with two big glowing red glass-block panels.
+- **Overhead:** a track of spots and a rain of tiny hanging lights.
+- **At the ends:** gold starburst arrangements.
+- **Lit for work** (3347080046), the bar is white and stainless with square wall sconces. This may be one of the juice bars instead.
+
+**The lobby** (3346240251, 3347076604)
+- **The 1926 lobby was kept,** with its gilt coffered ceiling and octagonal centre, marble walls, six bronze doors and brass stanchions. The light is warm and dim.
+
+**Other finds**
+- **The DJ booth:** turntables and mixer set against the perforated skin, with a monitor speaker beside them (5534767808, 5534768388).
+- **The back stairs:** steel stairs up the outside of the dome to the catwalk (3347076720, 3347076660).
+- **The dome being dismantled:** the bare frame of ribs and hoops, the booth and scaffolding (3347082440).
+- **A plan sheet:** "Saint Plan 006" (3347114766).
+
+**Placed, not measured:** the saucer's size, the number of light banks, the monitor and gobo positions, and all light intensities.

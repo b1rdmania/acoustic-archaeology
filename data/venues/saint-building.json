@@ -425,11 +425,13 @@
   "light_tower": {
     "rule": "Saint-era fit-out of the centre of the dance floor.",
     "form": {
-      "value": "Circular light tree on a hydraulic lift at the centre of the dance floor, rising and falling during the night",
+      "value": "A wide flat saucer of radial steel truss packed with lamps, about 26 ft across, on one square column on a hydraulic lift; base of the column in a clear case. The Spitz projector, a dumbbell of two spheres, on a lattice post above.",
       "state": "corroborated",
+      "note": "Shape from Smith photos; size placed against the 76 ft dome.",
       "refs": [
         "wikipedia-saint",
-        "industrial-design-1981"
+        "industrial-design-1981",
+        "tim-smith-flickr"
       ]
     },
     "lights": {
@@ -507,5 +509,44 @@
       "claims": "5,000 sq ft (Wikipedia) against 4,800 sq ft (most sources) against at most 4,536 sq ft under a 76 ft dome",
       "used": "the drawings"
     }
-  ]
+  ],
+  "lighting": {
+    "rule": "Look of each space, from Tim Smith's photos (colour film; impression, not measured values).",
+    "dome": {
+      "value": "Usual state a deep red-orange wash over the whole skin; also blue-white with mirror-ball spots, magenta, white starbursts and a planetarium star field. Pink glowing line round the base.",
+      "state": "corroborated",
+      "refs": [
+        "tim-smith-flickr"
+      ]
+    },
+    "rim_light_banks": {
+      "value": "Racks of about 12 sealed-beam lamps on poles round the rim, tilted up at the dome",
+      "state": "corroborated",
+      "note": "Count not known; model has eight.",
+      "refs": [
+        "tim-smith-flickr"
+      ]
+    },
+    "lounge": {
+      "value": "Dark and warm; video screens and TV monitors hung round the room; pink and blue gobos on the walls; white flower arrangements; neon-edged steel stairs",
+      "state": "corroborated",
+      "refs": [
+        "tim-smith-flickr"
+      ]
+    },
+    "back_bar": {
+      "value": "Lit-edge counter with steel top; bottles and five registers; tall chain curtain lit pink with two glowing glass-block panels; spots on a track; a rain of tiny lights; gold starbursts",
+      "state": "corroborated",
+      "refs": [
+        "tim-smith-flickr"
+      ]
+    },
+    "lobby": {
+      "value": "1926 lobby kept: gilt coffered ceiling, marble, bronze doors; warm and dim",
+      "state": "corroborated",
+      "refs": [
+        "tim-smith-flickr"
+      ]
+    }
+  }
 }

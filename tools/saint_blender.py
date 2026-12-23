@@ -174,7 +174,7 @@ M = dict(
     black=principled("saint_black_paint", (0.025, 0.025, 0.03), 0.7),
     gold=principled("gilt", (0.75, 0.55, 0.25), 0.35, 1.0),
     steel=principled("steel", (0.06, 0.06, 0.07), 0.45, 0.9),
-    alu=principled("dome_perforated_aluminium", (0.80, 0.82, 0.86), 0.35, 1.0, alpha=0.28),
+    alu=principled("dome_perforated_aluminium", (0.80, 0.82, 0.86), 0.35, 1.0, alpha=0.32, emit=(1.0, 0.14, 0.02), emit_strength=2.2),   # lit red-orange, as in most photos
     strut=principled("dome_frame", (0.12, 0.12, 0.13), 0.4, 0.8),
     dance=parquet("dance_floor_black_parquet"),
     grille=principled("speaker_grille", (0.015, 0.015, 0.018), 0.95),
@@ -202,6 +202,20 @@ M = dict(
     coat=principled("coat_racks", (0.15, 0.13, 0.12), 0.9),
     grating=principled("steel_grating", (0.22, 0.23, 0.25), 0.45, 0.9),
     duct=principled("duct", (0.30, 0.29, 0.28), 0.55, 0.7),
+    bar_stone=noisy("bar_front_stone", (0.30, 0.29, 0.28), 0.7, 9.0, 0.18),
+    bar_edge=principled("bar_edge_light", (1, 0.8, 0.6), 0.4, emit=(1.0, 0.62, 0.3), emit_strength=6.0),
+    bottles=principled("backbar_bottles", (0.5, 0.3, 0.1), 0.2, emit=(1.0, 0.55, 0.2), emit_strength=2.5),
+    chain=principled("chain_curtain", (0.85, 0.72, 0.70), 0.32, 1.0),
+    glassblock=principled("glass_block_lit", (0.9, 0.3, 0.3), 0.3, emit=(1.0, 0.22, 0.25), emit_strength=5.0),
+    fairy=principled("fairy_lights", (1, 0.8, 0.5), 0.5, emit=(1.0, 0.72, 0.38), emit_strength=30.0),
+    burst=principled("starburst", (1, 0.8, 0.3), 0.4, emit=(1.0, 0.75, 0.3), emit_strength=12.0),
+    flowers=principled("white_flowers", (0.95, 0.95, 0.9), 0.7, emit=(1.0, 0.97, 0.9), emit_strength=0.4),
+    screen_pink=principled("monitor_pink", (0.8, 0.4, 0.6), 0.3, emit=(1.0, 0.45, 0.75), emit_strength=4.0),
+    screen_blue=principled("monitor_blue", (0.4, 0.5, 0.9), 0.3, emit=(0.45, 0.6, 1.0), emit_strength=4.0),
+    gobo_pink=principled("gobo_pink", (0.9, 0.3, 0.6), 0.5, emit=(1.0, 0.25, 0.65), emit_strength=3.0),
+    gobo_blue=principled("gobo_blue", (0.3, 0.5, 0.9), 0.5, emit=(0.35, 0.55, 1.0), emit_strength=3.0),
+    cove=principled("dome_cove_pink", (1, 0.4, 0.6), 0.5, emit=(1.0, 0.32, 0.55), emit_strength=10.0),
+    mast_case=principled("mast_case_acrylic", (0.6, 0.6, 0.7), 0.1, alpha=0.3),
     lounge_concrete=principled("lounge_concrete_polished", (0.12, 0.115, 0.11), 0.18, 0.0),
 )
 
@@ -428,10 +442,49 @@ for k in range(30):
     box(f"cube_{k}", x - sz / 2, x + sz / 2, y - sz / 2, y + sz / 2, LOUNGE, LOUNGE + sz, M["lounge_cube"], "saint", south=(y < YC))
 # the back bar in the old stage area (ID81 p.34: "Bar is at right in original stage area"), counter and back wall
 SF = f(D["stage_floor"])
-split_south(box("bar_counter", X_P - f(10), X_P - f(7), YC - f(26), YC + f(26), SF, SF + f(3.6), M["bar"]))
-split_south(box("bar_top", X_P - f(10.3), X_P - f(6.7), YC - f(26.3), YC + f(26.3), SF + f(3.6), SF + f(3.8), M["bar_top"]))
-split_south(box("bar_back_wall", X_SB + T, X_SB + T + 0.15, Y0, Y1, SF, SF + f(18), M["pleat"]))
-split_south(box("bar_shelf", X_SB + T + 0.15, X_SB + T + 0.7, YC - f(24), YC + f(24), SF + f(3), SF + f(7), M["bar"]))
+# Smith photos "Back bar", "The back bar from the stairs", "Above the back bar": a long counter with a lit
+# front edge and steel top, a back bar of bottles and registers, a tall chain curtain behind with two glowing
+# glass-block panels, a track of spots, a rain of tiny lights hung from above, and gold starburst arrangements
+# at the ends. Sizes are read off the photos (I).
+split_south(box("bar_counter", X_P - f(10), X_P - f(7), YC - f(26), YC + f(26), SF, SF + f(3.6), M["bar_stone"]))
+split_south(box("bar_top", X_P - f(10.3), X_P - f(6.7), YC - f(26.3), YC + f(26.3), SF + f(3.6), SF + f(3.8), M["steel"]))
+split_south(box("bar_edge_light", X_P - f(6.75), X_P - f(6.6), YC - f(26.3), YC + f(26.3), SF + f(3.45), SF + f(3.6), M["bar_edge"]))
+split_south(box("bar_back_wall", X_SB + T, X_SB + T + 0.15, Y0, Y1, SF, f(40), M["chain"]))
+split_south(box("bar_backbar", X_SB + T + 0.15, X_SB + T + 0.8, YC - f(24), YC + f(24), SF, SF + f(3.2), M["bar"]))
+split_south(box("bar_bottles", X_SB + T + 0.15, X_SB + T + 0.5, YC - f(24), YC + f(24), SF + f(3.4), SF + f(6.5), M["bottles"]))
+for k in range(5):
+    yy = YC + f(-20 + 10 * k)
+    box(f"bar_register_{k}", X_SB + T + 0.3, X_SB + T + 0.75, yy - 0.3, yy + 0.3, SF + f(3.2), SF + f(4.4), M["screen_blue"], "saint", south=(yy < YC))
+for k, yy in enumerate((YC - f(11), YC + f(11))):
+    box(f"bar_glassblock_{k}", X_SB + T + 0.16, X_SB + T + 0.24, yy - f(7), yy + f(7), SF + f(9), SF + f(19), M["glassblock"], "saint", south=(yy < YC))
+split_south(box("bar_track", X_P - f(9), X_P - f(8.6), Y0 + f(6), Y1 - f(6), f(16), f(16.4), M["steel"]))
+random.seed(5)
+bm = bmesh.new()
+for k in range(700):                                 # the rain of tiny lights over the bar (photo; count I)
+    x = X_SB + T + 1.0 + random.random() * (X_P - f(6) - X_SB - T - 1.0); y = YC + (random.random() - 0.5) * f(56)
+    if y < YC: continue
+    z = SF + f(9) + random.random() * f(22)
+    r2 = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.03); bmesh.ops.translate(bm, verts=r2["verts"], vec=(x, y, z))
+obj_from_bm("bar_fairy_lights", bm, M["fairy"], "saint")
+def starburst(name, x, y, z, size, mat, south=False):
+    bm = bmesh.new(); rnd = random.Random(hash(name) & 0xffff)
+    for k in range(40):
+        d = Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-0.2, 1))).normalized()
+        r2 = bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.02, radius2=0.002, depth=size * rnd.uniform(0.5, 1))
+        q = Vector((0, 0, 1)).rotation_difference(d)
+        bmesh.ops.rotate(bm, verts=r2["verts"], cent=(0, 0, 0), matrix=q.to_matrix())
+        bmesh.ops.translate(bm, verts=r2["verts"], vec=Vector((x, y, z)) + d * size * 0.45)
+    return obj_from_bm(name, bm, mat, "saint", south)
+for k, yy in enumerate((YC - f(27), YC + f(27))):
+    starburst(f"bar_starburst_{k}", X_P - f(8.5), yy, SF + f(5.5), f(4.5), M["burst"], south=(yy < YC))
+def flowers(name, x, y, z, size, south=False):
+    bm = bmesh.new(); rnd = random.Random(hash(name) & 0xffff)
+    for k in range(60):
+        d = Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), abs(rnd.gauss(0, 1)) + 0.3)).normalized() * rnd.uniform(0.3, 1) * size
+        r2 = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=size * 0.09); bmesh.ops.translate(bm, verts=r2["verts"], vec=(x + d.x, y + d.y, z + d.z))
+    return obj_from_bm(name, bm, M["flowers"], "saint", south)
+for k, yy in enumerate((YC - f(12), YC + f(2), YC + f(16))):
+    flowers(f"flowers_bar_{k}", X_P - f(8.5), yy, SF + f(4.5), f(2.2), south=(yy < YC))
 split_south(box("lockers_over_bar", X_SB + T, X_SB + T + f(14), Y0, Y1, SF + f(18), SF + f(19), M["steel"]))
 # juice bars in the lounge: "a large lounge with several juice bars" (Wikipedia, The Saint). Count, size and
 # places are not recorded: two short counters at the lobby end of the lounge, one each side (I).
@@ -439,6 +492,25 @@ for nm, s_ in (("N", False), ("S", True)):
     yy = (YC + f(24)) if not s_ else (YC - f(24))
     box(f"juice_bar_{nm}", X_LR - f(22), X_LR - f(8), yy - f(1.5), yy + f(1.5), LOUNGE, LOUNGE + f(3.6), M["bar"], "saint", south=s_)
     box(f"juice_bar_top_{nm}", X_LR - f(22.3), X_LR - f(7.7), yy - f(1.8), yy + f(1.8), LOUNGE + f(3.6), LOUNGE + f(3.8), M["bar_top"], "saint", south=s_)
+for nm, s_ in (("N", False), ("S", True)):
+    flowers(f"flowers_juice_{nm}", X_LR - f(15), (YC + f(24)) if not s_ else (YC - f(24)), LOUNGE + f(4.4), f(1.8), south=s_)
+for i, (cx, cy, w, d) in enumerate(ISLANDS):
+    flowers(f"flowers_island_{i}", cx, cy, LOUNGE + f(3.75), f(1.6), south=(cy < YC))
+# Smith photos of the lounge: TV monitors and video screens hung all round, coloured gobo projections on the
+# walls, white flower arrangements. Count and places I.
+MON = [(DCX - f(34), YC + f(14)), (DCX - f(12), YC + f(14)), (DCX + f(12), YC + f(14)), (DCX + f(34), YC + f(14)),
+       (DCX - f(34), YC - f(14)), (DCX + f(12), YC - f(14)), (0, f(33)), (0, -f(33))]
+for k, (mx, my) in enumerate(MON):
+    mx = mx if abs(mx) > 1 else DCX
+    my = my if abs(my) > 20 else YC + my
+    box(f"monitor_{k}", mx + 0.25, mx + 0.75, my - 0.55, my + 0.55, LOUNGE + f(8.5), LOUNGE + f(11.0), M["black"], "saint", south=(my < YC))
+    box(f"monitor_screen_{k}", mx + 0.75, mx + 0.78, my - 0.5, my + 0.5, LOUNGE + f(8.65), LOUNGE + f(10.85), M["screen_pink"] if k % 2 else M["screen_blue"], "saint", south=(my < YC))
+for k in range(6):
+    gx = X_P + f(20) + k * f(16); wy = Y1 - 0.03 if k % 2 == 0 else Y0 + 0.03
+    bm = bmesh.new(); bmesh.ops.create_circle(bm, cap_ends=True, segments=24, radius=f(3.5))
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(gx, wy, LOUNGE + f(8)))
+    obj_from_bm(f"gobo_{k}", bm, M["gobo_pink"] if k % 3 else M["gobo_blue"], "saint", south=(wy < YC))
 # automated coat racks between the lobby and the lounge (ID81 p.33), under the balcony
 for k in range(6):
     split_south(box(f"coat_rack_{k}", W(110 + k * 2.6), W(109.4 + k * 2.6), Y0 + f(8), Y1 - f(8), f(1), f(8), M["coat"]))
@@ -486,6 +558,25 @@ split_south(obj_from_bm("dance_floor", bm, M["dance"], "saint"))
 # two-level perimeter riser (ID81 p.30; T80 5.5 ft deep), bass built in (TES)
 annulus("riser_1", DCX, YC, R - f(7), R - 0.05, DANCE, DANCE + f(1.5), M["seat"])
 annulus("riser_2", DCX, YC, R - f(3.5), R - 0.05, DANCE, DANCE + f(3.0), M["seat"])
+# the glowing pink line where the riser meets the skin, all round (Smith photos)
+annulus("dome_cove", DCX, YC, R - f(0.5), R - 0.05, DANCE + f(3.0), DANCE + f(3.3), M["cove"])
+# light banks on poles round the rim: racks of sealed-beam lamps tilted up at the dome (Smith photos).
+# Eight, evenly spaced and clear of the booth (count and size I).
+for k in range(8):
+    a = 2 * math.pi * (k + 0.5) / 8
+    rr = R - f(2.0); px, py = DCX + rr * math.cos(a), YC + rr * math.sin(a)
+    s_ = py < YC - 0.3
+    box(f"light_bank_pole_{k}", px - 0.07, px + 0.07, py - 0.07, py + 0.07, DANCE + f(3), DANCE + f(14), M["steel"], "saint", south=s_)
+    o = box(f"light_bank_{k}", -0.08, 0.08, -f(2.2), f(2.2), -f(1.6), f(1.6), M["steel"], "saint", south=s_)
+    o.location = (px, py, DANCE + f(15)); o.rotation_euler = (0, math.radians(-40), a)
+    bm = bmesh.new()
+    for i in range(4):
+        for j in range(3):
+            r2 = bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.12, radius2=0.12, depth=0.05)
+            bmesh.ops.rotate(bm, verts=r2["verts"], cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'Y'))
+            bmesh.ops.translate(bm, verts=r2["verts"], vec=(-0.1, f(-1.65 + 1.1 * i), f(-1.0 + 1.0 * j)))
+    lo = obj_from_bm(f"light_bank_lamps_{k}", bm, M["lamp"], "saint", s_)
+    lo.location = o.location; lo.rotation_euler = o.rotation_euler
 # ---- the steel table under the floor (ID81 p.31 and p.34 sections) ----
 # a central hub with raking V struts to the deck, columns down to footings, and big round ring ducts under the deck.
 # Column positions and steel sizes are not documented (I); the duct rings read as circles in both sections.
@@ -632,6 +723,10 @@ for band, el in enumerate((math.radians(22), math.radians(42))):
         p = box(f"hf_acrylic_{band}_{k}", -0.02, 0.02, -0.38, 0.38, -0.28, 0.28, M["acrylic"], "saint")
         p.location = (DCX + (rr + 0.12) * math.cos(a), YC + (rr + 0.12) * math.sin(a), zz); p.rotation_euler = (0, el, a)
         if rr * math.sin(a) < -0.3: SOUTH.extend((o, p))
+# steel stairs up the outside of the dome to the catwalk, one each side at the lobby end (Smith photo
+# "View of back stairs to the dome"; places I)
+for side in (-1, 1):
+    flight(f"back_stair_{'S' if side < 0 else 'N'}", DCX + f(30), YC + side * f(37), DANCE, DCX + f(5.2), YC + side * f(31.5), DANCE + HC, f(3.0), side < 0)
 # ================= THE DJ BOOTH (ID81 p.30, p.34; Smith photo "12 o'clock position in the dome") =================
 # "This riser blends into a 9 ft high and 20 ft wide control booth that provides the only means of orientation in an
 # otherwise symmetrical room" (p.30); "control booth is at left inside the dome" (p.34 plan: the stage end).
@@ -655,31 +750,39 @@ for k, dt in enumerate((-f(2.0), 0, f(2.0))):
     booth_part(f"turntable_{k}", f(0.8), dt, f(5.6), f(1.4), f(1.6), 0.1, M["steel"])
 booth_part("mixer", f(0.8), f(2.9), f(5.6), f(1.0), f(0.8), 0.12, M["steel"])
 booth_part("booth_glow", f(4.05), 0, f(4.5), 0.05, f(18), f(3.0), principled("booth_glow", (0.2, 0.2, 0.25), 0.5, emit=(0.5, 0.55, 1.0), emit_strength=1.5))
-# ---- the light tower (ID81 p.33; T80): open steel truss mast on a hydraulic ram, light rings on truss arms,
-# star-field projector on top. At full lift the lowest ring is 12 ft and the projectors 26 ft above the floor (ID81).
-RING1, RING2, PROJ = DANCE + f(12), DANCE + f(16), DANCE + f(26)
-for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
-    box(f"mast_chord_{dx}{dy}", DCX + dx * 0.28 - 0.04, DCX + dx * 0.28 + 0.04, YC + dy * 0.28 - 0.04, YC + dy * 0.28 + 0.04, HUB, PROJ - 0.8, M["steel"], "saint")
-for k in range(int((PROJ - 0.8 - DANCE) / 0.56)):
-    z = DANCE + k * 0.56
-    for axis in (0, 1):
-        o = box(f"mast_lace_{k}_{axis}", -0.02, 0.02, -0.02, 0.02, 0, 0.79, M["steel"], "saint")
-        o.location = (DCX - 0.28, YC + (0.28 if axis else -0.28), z); o.rotation_euler = (0, math.radians(45 if k % 2 else -45) + math.pi / 2 * 0, math.pi / 2 * axis)
-for zr, rr, nfix in ((RING1, f(10), 40), (RING2, f(6.5), 28)):
-    annulus(f"light_ring_{zr:.1f}", DCX, YC, rr - 0.12, rr + 0.12, zr - 0.15, zr + 0.1, M["steel"], south_split=False)
-    for k in range(8):
-        a = 2 * math.pi * k / 8
-        v = Vector((rr * math.cos(a), rr * math.sin(a), f(3.0)))
-        o = box(f"ring_arm_{zr:.1f}_{k}", -0.05, 0.05, -0.05, 0.05, 0, v.length, M["steel"], "saint")
-        o.location = (DCX + v.x, YC + v.y, zr); o.rotation_euler = Vector((0, 0, 1)).rotation_difference((-v).normalized()).to_euler()
+# ---- the light tower, "the mothership" (ID81 p.33; Smith photos): a wide flat saucer of radial steel truss
+# covered in lamps, on one square column on a hydraulic ram; the Spitz Space System star projector, a dumbbell of
+# two spheres, on a lattice post above. ID81: lowest ring 12 ft, projectors 26 ft above the floor at full lift.
+# Saucer about 26 ft across (from the photos against the 76 ft dome, I).
+RING1, RING2, PROJ = DANCE + f(12), DANCE + f(15), DANCE + f(26)
+RS = f(13)
+box("mast_column", DCX - f(1.4), DCX + f(1.4), YC - f(1.4), YC + f(1.4), HUB, RING1, M["black"], "saint")
+box("mast_case", DCX - f(1.8), DCX + f(1.8), YC - f(1.8), YC + f(1.8), DANCE, DANCE + f(7), M["mast_case"], "saint")
+annulus("light_ring_hub", DCX, YC, f(1.4), f(2.6), RING1 - 0.2, RING1 + 0.1, M["steel"], south_split=False)
+annulus("light_ring_mid", DCX, YC, RS * 0.55 - 0.1, RS * 0.55 + 0.1, (RING1 + RING2) / 2 - 0.1, (RING1 + RING2) / 2 + 0.1, M["steel"], south_split=False)
+annulus("light_ring_rim", DCX, YC, RS - 0.15, RS + 0.15, RING2 - 0.15, RING2 + 0.12, M["steel"], south_split=False)
+def strut(name, p0, p1, th, mat):
+    v = Vector(p1) - Vector(p0)
+    o = box(name, -th, th, -th, th, 0, v.length, mat, "saint")
+    o.location = p0; o.rotation_euler = Vector((0, 0, 1)).rotation_difference(v.normalized()).to_euler(); return o
+for k in range(16):
+    a = 2 * math.pi * k / 16; c, sn = math.cos(a), math.sin(a)
+    strut(f"ring_arm_{k}", (DCX + f(2.3) * c, YC + f(2.3) * sn, RING1), (DCX + RS * c, YC + RS * sn, RING2), 0.06, M["steel"])
+    if k % 2 == 0:
+        strut(f"ring_arm_low_{k}", (DCX + f(1.4) * c, YC + f(1.4) * sn, RING1 - f(4)), (DCX + RS * 0.55 * c, YC + RS * 0.55 * sn, (RING1 + RING2) / 2), 0.045, M["steel"])
+for rr, zr, nfix, tag in ((RS, RING2, 72, "rim"), (RS * 0.78, RING1 + (RING2 - RING1) * 0.78, 48, "outer"), (RS * 0.55, (RING1 + RING2) / 2, 32, "mid"), (f(2.4), RING1, 12, "top")):
     for k in range(nfix):
-        a = 2 * math.pi * k / nfix
-        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.13, radius2=0.09, depth=0.34)
-        bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX + rr * math.cos(a), YC + rr * math.sin(a), zr + 0.25))
-        obj_from_bm(f"fixture_{zr:.1f}_{k}", bm, M["lamp"] if k % 4 == 0 else M["steel"], "saint")
-bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=0.75)
-bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX, YC, PROJ))
-obj_from_bm("star_projector", bm, principled("star_machine", (0.8, 0.8, 0.85), 0.1, 1.0), "saint")
+        a = 2 * math.pi * (k + 0.5) / nfix
+        bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.14, radius2=0.10, depth=0.36)
+        bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX + rr * math.cos(a), YC + rr * math.sin(a), zr + 0.26))
+        obj_from_bm(f"fixture_{tag}_{k}", bm, M["lamp"] if k % 2 == 0 else M["steel"], "saint")
+for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
+    box(f"mast_post_{dx}{dy}", DCX + dx * 0.32 - 0.04, DCX + dx * 0.32 + 0.04, YC + dy * 0.32 - 0.04, YC + dy * 0.32 + 0.04, RING1, PROJ, M["steel"], "saint")
+box("star_projector_frame", DCX - f(2.4), DCX + f(2.4), YC - 0.35, YC + 0.35, PROJ - 0.4, PROJ + 0.4, M["steel"], "saint")
+for k, sx in enumerate((-1, 1)):
+    bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=16, radius=f(2.1))
+    bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX + sx * f(3.3), YC, PROJ))
+    obj_from_bm(f"star_projector_{k}", bm, principled("star_machine", (0.85, 0.85, 0.88), 0.15, 0.6), "saint")
 # mirror ball under the zenith hatch, part lowered (ID81 p.33)
 bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.6)
 bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX, YC, DANCE + R - f(4)))
@@ -689,7 +792,7 @@ box("ball_chain", DCX - 0.015, DCX + 0.015, YC - 0.015, YC + 0.015, DANCE + R - 
 for k in range(12):
     a = 2 * math.pi * (k + 0.5) / 12
     o = box(f"tower_tweeter_{k}", -0.1, 0.1, -0.16, 0.16, 0, 0.22, M["coffin"], "saint")
-    o.location = (DCX + (f(6.5) + 0.25) * math.cos(a), YC + (f(6.5) + 0.25) * math.sin(a), RING2 - 0.35); o.rotation_euler[2] = a
+    o.location = (DCX + (RS - 0.4) * math.cos(a), YC + (RS - 0.4) * math.sin(a), RING2 - 0.4); o.rotation_euler[2] = a
 # stars on the inside of the dome (scenery: the planetarium's projection)
 random.seed(7)
 bm = bmesh.new()
@@ -708,6 +811,11 @@ FR = S["front"]
 lv = FR["levels"]
 # lobby passage (one storey) from the front block to the auditorium
 split_south(box("lobby_passage_roof", X_E + T, FD, LY0 - 0.3, LY1 + 0.3, f(D["lobby_passage_h"]), f(D["lobby_passage_h"]) + 0.4, M["roof"]))
+for k in range(int((FD - X_E - T) / f(7))):          # gilt coffered ceiling, kept (Smith lobby photos)
+    xx = X_E + T + f(3.5) + k * f(7)
+    box(f"lobby_coffer_{k}", xx - 0.12, xx + 0.12, LY0, LY1, f(D["lobby_passage_h"]) - 0.5, f(D["lobby_passage_h"]), M["gold"])
+for yy in (LY0 + f(6), LY1 - f(6)):
+    box(f"lobby_coffer_long_{yy:.1f}", X_E + T, FD, yy - 0.12, yy + 0.12, f(D["lobby_passage_h"]) - 0.5, f(D["lobby_passage_h"]), M["gold"])
 box("lobby_passage_wall_N", X_E + T, FD, LY1, LY1 + 0.3, 0, f(D["lobby_passage_h"]), M["brick_dark"])
 box("lobby_passage_wall_S", X_E + T, FD, LY0 - 0.3, LY0, 0, f(D["lobby_passage_h"]), M["brick_dark"], south=True)
 split_south(box("lobby_floor", X_E, 0, LY0, LY1, -0.2, 0.0, principled("terrazzo", (0.55, 0.5, 0.45), 0.3)))
@@ -793,9 +901,22 @@ def light(name, kind, loc, energy, color=(1, 1, 1), size=1.0, rot=None, c="light
     o = bpy.data.objects.new(name, ld); o.location = loc
     if rot: o.rotation_euler = rot
     coll(c).objects.link(o); return o
-light("dome_glow", 'POINT', (DCX, YC + 2, DANCE + 9), 9000, (0.6, 0.45, 1.0), 2.0)
-light("dome_floor", 'POINT', (DCX, YC + 3, DANCE + 2.5), 2500, (1.0, 0.3, 0.6), 1.0)
-light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 900, (1.0, 0.45, 0.3), 2.0)
+light("dome_glow", 'POINT', (DCX, YC + 2, DANCE + 9), 9000, (1.0, 0.18, 0.04), 2.0)   # the red-orange wash of most photos
+light("dome_floor", 'POINT', (DCX, YC + 3, DANCE + 2.5), 1800, (1.0, 0.25, 0.08), 1.0)
+def aim(o, target):
+    o.rotation_euler = Vector((0, 0, -1)).rotation_difference((Vector(target) - o.location).normalized()).to_euler()
+for k in range(8):                                   # each rim light bank throws a beam up across the dome
+    a = 2 * math.pi * (k + 0.5) / 8; rr = R - f(2.5)
+    sp = light(f"bank_beam_{k}", 'SPOT', (DCX + rr * math.cos(a), YC + rr * math.sin(a), DANCE + f(15)), 9000, (1.0, 0.42, 0.12))
+    sp.data.spot_size = math.radians(22); sp.data.spot_blend = 0.4
+    aim(sp, (DCX - 0.3 * rr * math.cos(a), YC - 0.3 * rr * math.sin(a), DANCE + R * 0.85))
+for k in range(6):                                   # saucer lamps throwing up into the dome
+    a = 2 * math.pi * k / 6 + 0.3
+    sp = light(f"saucer_beam_{k}", 'SPOT', (DCX + RS * math.cos(a), YC + RS * math.sin(a), RING2 + 0.5), 4000, (1.0, 0.8, 0.55))
+    sp.data.spot_size = math.radians(16); sp.data.spot_blend = 0.3
+    aim(sp, (DCX + 1.8 * RS * math.cos(a), YC + 1.8 * RS * math.sin(a), DANCE + R * 0.75))
+light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 700, (1.0, 0.5, 0.25), 2.0)
+light("curtain_wash", 'AREA', (X_P - f(12), YC + 3, f(22)), 2500, (1.0, 0.45, 0.6), 6.0, rot=(0, math.radians(-90), 0))
 for k, (px, py) in enumerate([(DCX + 4, YC + 4), (DCX - 3, YC - 4), (DCX + 9, YC - 2), (DCX - 9, YC + 2), (DCX + 14, YC + 6), (DCX - 2, YC + 9), (DCX + 6, YC - 9)]):
     sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 2200, (1.0, 0.92, 0.8))
     sp.data.spot_size = math.radians(14); sp.data.spot_blend = 0.3
@@ -842,7 +963,7 @@ scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 6
 scene.render.resolution_x, scene.render.resolution_y = map(int, RES.split("x"))
 scene.render.image_settings.file_format = 'PNG'
-try: scene.view_settings.view_transform = 'AgX'; scene.view_settings.look = 'AgX - Medium High Contrast'
+try: scene.view_settings.view_transform = 'AgX'; scene.view_settings.look = 'AgX - Punchy'
 except Exception: pass
 
 cam_data = bpy.data.cameras.new("cam"); cam = bpy.data.objects.new("cam", cam_data); scene.collection.objects.link(cam); scene.camera = cam

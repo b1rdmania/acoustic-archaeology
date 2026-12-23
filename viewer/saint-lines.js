@@ -40,14 +40,14 @@ const STOPS = [
     p: '"Two lengthy ramps joining at a grand staircase leading to the dome level", in steel grating, edged with some 400 ft of ruby neon.',
     ev: 'Words: ID 1981 p.33-34. Routes and heights are placed from the photos.' },
   { pos: [XS + 7, YC - 10, LOUNGE + 2.2], at: [XS - 3, YC + 2, GM - 0.5], lens: 15, r: 0.72, n: 'The grand staircase, over the bar',
-    p: 'The stair climbs in the strip between the dome and the old stage. The bar ran across the stage, lit red, with the lockers behind.',
-    ev: 'Bar in the stage area: ID 1981 p.34 plan; Metro Guys 2019; photo "the back bar from the stairs". Its fit-out is placed.' },
+    p: 'The stair climbs in the strip between the dome and the old stage. The bar ran across the stage: a long counter with a lit edge, a back bar of bottles, and behind it a tall chain curtain with two glowing glass-block panels and a rain of tiny lights.',
+    ev: 'Bar in the stage area: ID 1981 p.34 plan; Metro Guys 2019; Tim Smith photos of the back bar. Sizes are read off the photos.' },
   { pos: [-67.5, 8.0, DANCE + 1.7], at: [-55, 13.5, DANCE + 3.5], lens: 16, r: 0.86, n: 'Up onto the floor',
     p: 'You come up through one of the back entrances, past the riser, into the dome. The floor was parquet, painted black.',
     ev: 'Four entrances: Metro Guys 2019. Parquet: Robbie Leslie, 2018.' },
   { pos: [DCX + 6, YC - 3, DANCE + 1.7], at: [DCX - R + 2, YC, DANCE + 4], lens: 15, r: 1, n: 'Under the dome',
-    p: 'A 76 ft perforated aluminium dome by Spitz, ribs and hoops. The light tower rises in the middle. At the stage end the DJ booth, 20 ft wide and 9 ft high, sits in the riser: the only fixed point in a round room.',
-    ev: 'ID 1981 pp.30, 32, 34; Tim Smith photo "DJ booth (12 o\'clock position in the dome)".', labels: ['booth'] },
+    p: 'A 76 ft perforated aluminium dome by Spitz, ribs and hoops. In the middle, the light tower: a wide saucer of lamps on one column, the Spitz star projector on top. Light banks on poles ring the edge. At the stage end the DJ booth, 20 ft wide and 9 ft high, sits in the riser: the only fixed point in a round room.',
+    ev: 'ID 1981 pp.30, 32, 34; Tim Smith photos of the booth, the tower and the rim light banks.', labels: ['booth'] },
   { pos: [-128 * FT, YC - 22 * FT, 49 * FT], at: [DCX + 4 * FT, YC + 3 * FT, DANCE + 2 * FT], lens: 20, r: 1, n: 'The balcony',
     p: 'The old upper balcony was kept, above and outside the dome. From here you looked down at the dance floor through the perforated skin. It was the dark part of the club, where men went to rest and, by the mores of the time, for sex.',
     ev: 'Balcony kept: 1980 gutting photos, ID 1981 p.34 section. Its use: Wikipedia and members\' accounts. Seating left as the 1926 steps.' },
@@ -80,16 +80,16 @@ const mat = {
 };
 const fill = new THREE.MeshBasicMaterial({ color: BG, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
 
-const SKIP = /^(hf_|coffin|stars|dome_frame|dome_skin|duct_|street_|ground_|earth|sidewalk|lamp_pole|lions_corner|ratners|north_2nd_ave|across_|behind_north)/;
-const SAINT = /^(upper_balcony|balcony_front_rail|dome_|platform_deck|dance_floor|riser_|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|lounge_step|column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|booth_|turntable|mixer|sub_|strobe_|tower_tweeter)/;
+const SKIP = /^(bar_fairy|bar_starburst|flowers_|gobo_|monitor_screen|light_bank_lamps|hf_|coffin|stars|dome_frame|dome_skin|duct_|street_|ground_|earth|sidewalk|lamp_pole|lions_corner|ratners|north_2nd_ave|across_|behind_north)/;
+const SAINT = /^(light_bank|back_stair|monitor_|dome_cove|star_projector|upper_balcony|balcony_front_rail|dome_|platform_deck|dance_floor|riser_|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|lounge_step|column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|booth_|turntable|mixer|sub_|strobe_|tower_tweeter)/;
 const SOUND = /^(sub_|strobe_|tower_tweeter)/;
-const INF = /^(column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|turntable|mixer|lounge_step|rear_floor|catwalk_hanger)/;
+const INF = /^(light_bank|back_stair|monitor_|column_|footing_|v_strut|hub_column|ramp|junction|grand_|strip_flight|landing|island_|cube_|banquette|bar_|juice_bar|coat_rack|lockers|spiral|turntable|mixer|lounge_step|rear_floor|catwalk_hanger)/;
 const DOC = /^(upper_balcony|balcony_front_rail|platform_deck|dance_floor|riser_|dome_base_band|zenith|deck_neon|catwalk|mast_|light_ring|ring_arm|fixture_|star_projector|mirror_ball|ball_chain|lounge_floor|booth_)/;
 
 function lines(geom, m) { const l = new THREE.LineSegments(geom, m); if (m.isLineDashedMaterial) l.computeLineDistances(); return l; }
 const group = new THREE.Group(); scene.add(group);
 
-const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=4');
+const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=5');
 gltf.scene.updateMatrixWorld(true);
 const meshes = [];
 gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
