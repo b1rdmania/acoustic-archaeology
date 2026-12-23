@@ -195,20 +195,20 @@
       "note": "(90.88 ft lot - 77.75 ft clear width) / 2."
     },
     "dance_floor_above_street": {
-      "value": 8.0,
+      "value": 18.3,
       "unit": "ft",
       "state": "inferred",
       "refs": [
         {
-          "source": "mueller-fillmore-recon",
-          "loc": "memories"
+          "source": "industrial-design-1981",
+          "loc": "p34 long section"
         },
         {
-          "source": "wiseman-1925",
-          "loc": "dwg18"
+          "source": "saint-poster-1980",
+          "loc": "section"
         }
       ],
-      "note": "A visitor in the early 1990s put the dance floor about 12 ft above the old orchestra floor (testimony); the raked orchestra under the dome was about 4 ft below the street (1925 section and Mueller's section). With Terrell's 21.3 ft this puts the lounge about 13 ft below the street, which fits 'set twenty feet into the ground' (NYC LGBT Sites)."
+      "note": "Industrial Design (Jan/Feb 1981) p.34 long section: a flat lounge floor about 3 ft below the lobby floor, and the dance floor 22 ft above it (Terrell: 21.3 ft). The dome's top then sits about 56 ft above the street, just under the old ceiling. Matches 'the floor for the Saint was raised up even with the first balcony' (Cinema Treasures, 2008). Replaces 8 ft (testimony + rake), which the drawing contradicts."
     }
   },
   "compass_note": "Block 462 lies between Second and Third Avenues (223 East 6th Street is west of Second Avenue), so the auditorium runs west from Second Avenue with the stage at the west end. This agrees with saint-1980.json.",

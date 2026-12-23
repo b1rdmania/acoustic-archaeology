@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en-US">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="3D model of The Saint (1980) inside the old Fillmore East: the dome, the steel table under the dance floor, the lounge and the theatre, from the 1925 and 1980 drawings.">
+<title>The Saint, 1980: 3D model — Acoustic Archaeology</title>
+<link rel="icon" href="data:,">
+<style>
+html,body{margin:0;height:100%;background:#08080a;color:#ddd;font:14px/1.45 -apple-system,Helvetica,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;touch-action:none}
+header{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 12px;pointer-events:none}
+header>*{pointer-events:auto}
+header a{color:#aaa;text-decoration:none;margin-right:8px}
+button{background:rgba(28,28,31,.85);color:#ccc;border:1px solid #333;border-radius:4px;padding:6px 11px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#e8e8e8;color:#111}
+.sep{width:10px}
+#cap{position:fixed;left:12px;bottom:12px;max-width:min(560px,calc(100vw - 24px));background:rgba(10,10,12,.82);border:1px solid #2a2a2e;border-radius:6px;padding:10px 12px}
+#cap h2{margin:0 0 4px;font-size:15px;color:#eee}
+#cap p{margin:0;color:#aaa}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:#888}
+.hint{color:#777;font-size:12px;margin-top:6px}
+</style>
+<body>
+<canvas id="c" aria-label="3D model of The Saint. Drag to turn, scroll to zoom."></canvas>
+<div id="load">Loading the model…</div>
+<header>
+  <a href="./">Acoustic Archaeology</a>
+  <span id="views"></span>
+  <span class="sep"></span>
+  <button id="cut" aria-pressed="true">Section cut</button>
+  <button id="roof" aria-pressed="true">Roof</button>
+</header>
+<div id="cap"><h2></h2><p></p><p class="hint">Drag to turn · right-drag to move · scroll to zoom</p></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module" src="saint-model.js?v=2"></script>
+</body>
+</html>

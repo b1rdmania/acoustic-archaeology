@@ -258,3 +258,25 @@ Shown on the page as placed zones and cabinets whose positions are unknown.
 - DOB permit NB 54-1925;
 - full-resolution scans from Mueller, John Chester or the Saint Foundation;
 - *Industrial Design*, January 1981, for the Saint long section.
+
+## Interior rebuilt from Industrial Design, January/February 1981 (23 Dec 2026)
+
+Source: George Finley, "A Star is Born", *Industrial Design*, Jan/Feb 1981, pp. 30-34, scanned in Tim Smith's
+Flickr album; with the "Stories of the Saint" architecture film (2010), which shows Terrell's sections and plan.
+Private copies and a findings note are in the sources repo (`saint/interior/`).
+
+What changed in the model (`tools/saint_blender.py`, renders in `exports/saint-1980/`, web model `viewer/saint-model.html`):
+- **Levels.** The p.34 long section draws one flat lounge floor about 3 ft below the lobby, with the dance floor
+  22 ft above it (Terrell 21.3 ft). The dance floor is now ~18 ft above the street (was 8 ft) and the dome's top
+  ~56 ft, just under the old ceiling. Inferred from the drawing; consistent with "raised up even with the first balcony".
+- **Dome frame.** Meridian ribs and horizontal hoops (four-sided bays), not a geodesic mesh: 1981 photos and the
+  dismantling photos. Skin starts 4 ft above the floor at a two-level riser (p.30). Spitz supplied dome and projector (p.32).
+- **Platform.** A central steel "tree" of raking struts to the deck, columns to footings, and two big ring ducts under
+  the deck (p.31 and p.34 sections; lounge photos). Column count, positions and sizes are inferred.
+- **Stairs.** Two long steel-grating ramps join at a grand staircase to the dome level, with ruby neon (p.33, p.34);
+  placed in the strip between the dome and the proscenium where the p.34 plan draws switchbacks. Two steel spiral
+  stairs at the front end. Run lengths and landing height inferred.
+- **Lounge.** Carpeted banquettes, carpet-covered wood cubes (p.34), back bar in the old stage area, coat racks
+  between lobby and lounge (p.33). Layout illustrative.
+- **Light tower.** Lowest ring 12 ft, projectors 26 ft above the floor at full lift (p.33).
+Still open: the structural sheets (column schedule, dome bearing). Leads: Fales MSS.418, the Saint Foundation, DOB 1979-80 alteration file.
