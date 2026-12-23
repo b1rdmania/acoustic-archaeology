@@ -51,14 +51,21 @@ const STOPS = [
   { pos: [DCX + 24, YC - 26, DANCE + 13], at: [DCX, YC, DANCE + 3], lens: 20, r: 1, sound: true, n: 'The sound',
     p: '336 speakers in 96 groups, split into four quadrants. 16 sub-bass cabinets under the riser; treble speakers on acrylic just inside the skin, aimed at the dancers; long cabinets on a catwalk outside the dome. The club claimed 146 dB at the centre and 105 dB at the edge.',
     ev: 'ID 1981 pp.30, 32; Leslie 2018. Drawn: the 16 subs (count documented, spacing placed). Treble and catwalk speakers: zones only, their counts are unknown.', labels: ['subs', 'hf', 'catwalk', 'db'] },
+  { pos: [DCX + 6, YC - 3, DANCE + 1.7], at: [DCX - R + 2, YC, DANCE + 4], lens: 15, r: 1, lit: 1, n: 'The same room, lit',
+    p: 'The drawing filled in: black parquet, the perforated dome, the light tower and the mirror ball under the hatch. Rendered from the same model.',
+    ev: 'Render: Blender/Cycles from the model. Light and colour are an impression, not evidence.' },
+  { pos: [DCX + 6, YC - 3, DANCE + 1.7], at: [DCX - R + 2, YC, DANCE + 4], lens: 15, r: 1, lit: 1, play: true, n: 'Saturday night',
+    p: 'Madleen Kane, "Forbidden Love" (1979). The music turns round the dome by quadrant, as the Saint\'s system did; the subs in the riser hit on the kick; the treble zone answers the hi-hats. Late in the track the stars come on.',
+    ev: 'Audio plays from YouTube. The light follows a beat map of the track. Quadrants, subs and treble zone are documented (ID 1981); the colours and patterns are invented.' },
 ];
 const N = STOPS.length;
 
 // ---------- renderer ----------
 const canvas = document.getElementById('c');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setClearColor(BG, 1);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-const scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
+const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 1500);
 
 const mat = {
@@ -145,6 +152,65 @@ const LABELS = {
   db: [label('146 dB at the centre · 105 dB at the edge (claimed)', DCX, YC, DANCE + 0.9, '#f0a83c')],
 };
 
+// ---------- the night: light show over the lit render, driven by the track's beat map ----------
+// Documented: four quadrants, subs in the riser, treble just inside the skin (ID 1981). Invented: colours, patterns.
+const show = new THREE.Group(); show.visible = false; scene.add(show);
+const add = (geom, color) => { const m = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }); const o = new THREE.Mesh(geom, m); o.position.copy(B(DCX, YC, DANCE)); show.add(o); return o; };
+const QCOL = [0xff2a6d, 0x3d7bff, 0xffb02e, 0x9b3dff];
+const quads = QCOL.map((c, k) => add(new THREE.SphereGeometry(R - 0.45, 32, 16, k * Math.PI / 2, Math.PI / 2, 0.12, Math.PI / 2 - el0 - 0.12), c));
+const treble = add(new THREE.SphereGeometry(R - 0.5, 64, 8, 0, Math.PI * 2, Math.PI / 2 - 0.82, 0.48), 0xd9ecff);
+const subs = add(new THREE.TorusGeometry(R - 6.6 * FT, 0.12, 6, 96), 0xffa040); subs.rotation.x = Math.PI / 2; subs.position.y += 0.35;
+const floorWash = add(new THREE.CircleGeometry(R - 7 * FT, 64), 0xff3d8b); floorWash.rotation.x = -Math.PI / 2; floorWash.position.y += 0.04;
+// stars and mirror-ball spots, on the inside of the dome
+const starGeo = new THREE.BufferGeometry(), sp = [];
+for (let k = 0; k < 1400; k++) { const u = Math.random() * 2 * Math.PI, v = Math.asin(0.08 + 0.92 * Math.random()); sp.push(...B((R - 0.6) * Math.cos(v) * Math.cos(u), (R - 0.6) * Math.cos(v) * Math.sin(u), (R - 0.6) * Math.sin(v)).toArray()); }
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3));
+const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff4dc, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+stars.position.copy(B(DCX, YC, DANCE)); show.add(stars);
+const spotGeo = new THREE.BufferGeometry(), ss = [];
+for (let k = 0; k < 260; k++) { const u = Math.random() * 2 * Math.PI, v = 0.15 + Math.random() * 1.2; ss.push(...B((R - 0.7) * Math.cos(v) * Math.cos(u), (R - 0.7) * Math.cos(v) * Math.sin(u), (R - 0.7) * Math.sin(v)).toArray()); }
+spotGeo.setAttribute('position', new THREE.Float32BufferAttribute(ss, 3));
+const spots = new THREE.Points(spotGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 4, sizeAttenuation: false, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+spots.position.copy(B(DCX, YC, DANCE)); show.add(spots);
+
+let TRACK = null; fetch('saint-track.json').then(r => r.json()).then(j => TRACK = j);
+let player = null, playing = false;
+const playBtn = document.getElementById('play'), ytBox = document.getElementById('yt');
+playBtn.onclick = () => {
+  if (player) { playing ? player.pauseVideo() : player.playVideo(); return; }
+  ytBox.style.display = 'block'; playBtn.textContent = 'Loading…';
+  window.onYouTubeIframeAPIReady = () => {
+    player = new YT.Player('ytp', { width: 200, height: 113, videoId: 'B37sjXP0rVA', playerVars: { playsinline: 1, rel: 0 },
+      events: { onReady: () => player.playVideo(),
+        onStateChange: ev => { playing = ev.data === YT.PlayerState.PLAYING; playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play Forbidden Love'; } } });
+  };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
+};
+const clock0 = performance.now();
+function showFrame(lit, isPlayStop) {
+  show.visible = lit > 0.01;
+  if (!show.visible) return;
+  let tt, bass, mid, high, beat;
+  if (playing && TRACK) {
+    tt = player.getCurrentTime(); const f = Math.min(TRACK.bass.length - 1, Math.floor(tt * TRACK.fps));
+    bass = TRACK.bass[f]; mid = TRACK.mid[f]; high = TRACK.high[f];
+    let lo = 0, hi = TRACK.beats.length; while (lo < hi) { const m = (lo + hi) >> 1; TRACK.beats[m] <= tt ? lo = m + 1 : hi = m; } beat = lo;
+  } else {                                           // silent: a steady 128.6 BPM pulse
+    tt = (performance.now() - clock0) / 1000; const ph = (tt * 128.57 / 60); beat = Math.floor(ph);
+    const fr = ph - beat; bass = Math.exp(-fr * 6); mid = 0.35 + 0.15 * Math.sin(tt * 0.7); high = 0.3 * Math.exp(-((fr * 2) % 1) * 8);
+  }
+  const k = isPlayStop ? 1 : 0.25;                    // a hint of life on the "lit" stop, the full show on "Saturday night"
+  const q = Math.floor(beat / 4) % 4;                 // the music turns round the dome a quadrant per bar
+  quads.forEach((o, j) => { const target = (j === q ? 0.10 + 0.22 * mid : 0.015) * k * lit; o.material.opacity += (target - o.material.opacity) * 0.25; });
+  subs.material.opacity = Math.pow(bass, 2.2) * 0.9 * k * lit;
+  floorWash.material.opacity = Math.pow(bass, 3) * 0.18 * k * lit;
+  treble.material.opacity = Math.pow(high, 2) * 0.22 * k * lit;
+  const late = TRACK && playing ? Math.min(1, Math.max(0, (tt - TRACK.duration * 0.62) / 12)) : 0;
+  stars.material.opacity = (isPlayStop ? 0.25 + 0.75 * late : 0.15) * lit;
+  spots.material.opacity = (isPlayStop ? 0.35 + 0.5 * high : 0.1) * lit;
+  spots.rotation.y = tt * 0.12;
+}
+
 // ---------- captions and scroll ----------
 const spacer = document.createElement('div'); spacer.style.height = `${N * 100}vh`; document.body.append(spacer);
 const capN = document.querySelector('.cap .n'), capH = document.querySelector('.cap h2'), capP = document.querySelector('.cap p'), capE = document.querySelector('.cap .ev');
@@ -155,17 +221,21 @@ function caption(i) {
   capN.textContent = `${i + 1} / ${N}`; capH.textContent = s.n; capP.textContent = s.p; capE.textContent = s.ev;
   prev.disabled = i === 0; next.disabled = i === N - 1;
   for (const [k, arr] of Object.entries(LABELS)) arr.forEach(sp => sp.visible = (s.labels || []).includes(k));
-  const dimmed = !!s.sound;
-  for (const m of [mat.shell, mat.doc, mat.inf, mat.neon]) m.opacity = dimmed ? 0.16 : 1;
-  routeLine.material.opacity = dimmed ? 0.3 : 1; routeLine.material.transparent = true;
+  playBtn.style.display = s.play ? 'block' : 'none'; ytBox.style.display = s.play && player ? 'block' : 'none';
+  if (!s.play && player && playing) player.pauseVideo();
 }
+const litImg = document.getElementById('lit');
+fill.transparent = true; routeLine.material.transparent = true; marker.material.transparent = true;
 const go = i => scrollTo({ top: Math.max(0, Math.min(N - 1, i)) * innerHeight, behavior: 'smooth' });
 prev.onclick = () => go(Math.round(scrollY / innerHeight) - 1);
 next.onclick = () => go(Math.round(scrollY / innerHeight) + 1);
 addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); next.onclick(); } if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prev.onclick(); } });
 window.saintLines = { go: i => { scrollTo(0, i * innerHeight); } };
 
-const fovOf = lens => 2 * Math.atan(12 / lens) * 180 / Math.PI;
+const fovOf = lens => {                              // vertical 24 mm sensor at 16:9; wider windows keep the horizontal view
+  const v = 2 * Math.atan(12 / lens), a = camera.aspect, ai = 16 / 9;
+  return (a > ai ? 2 * Math.atan(Math.tan(v / 2) * ai / a) : v) * 180 / Math.PI;
+};
 const ease = f => { const x = Math.min(1, Math.max(0, (f - 0.15) / 0.7)); return x * x * (3 - 2 * x); };
 const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
 const AT = new URLSearchParams(location.search).get('at');   // for screenshots: fix the walk at a stop
@@ -180,6 +250,13 @@ function frame() {
   marker.position.copy(curve.getPointAt(Math.min(1, r))); marker.visible = r > 0.005;
   routeLine.geometry.setDrawRange(0, Math.max(2, Math.round(r * routePts.length)));
   caption(Math.round(t));
+  const lit = (a.lit || 0) + ((b.lit || 0) - (a.lit || 0)) * e, sound = (a.sound ? 1 : 0) + ((b.sound ? 1 : 0) - (a.sound ? 1 : 0)) * e;
+  const base = (1 - 0.84 * sound) * (1 - lit);
+  for (const m of [mat.shell, mat.doc, mat.inf, mat.neon]) m.opacity = base;
+  mat.sound.opacity = 1 - lit; routeLine.material.opacity = (1 - 0.7 * sound) * (1 - lit); marker.material.opacity = 1 - lit;
+  fill.opacity = 1 - lit; skin.visible = lit < 0.99; group.visible = lit < 0.995;
+  renderer.setClearColor(BG, 1 - lit); litImg.style.opacity = lit;
+  showFrame(lit, Math.round(t) === N - 1 && AT === null ? true : Math.round(t) === N - 1);
   for (const arr of Object.values(LABELS)) for (const sp of arr) {
     const d = camera.position.distanceTo(sp.position) * 0.028; sp.scale.set(d * sp.userData.aspect, d, 1);
   }

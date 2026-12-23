@@ -8,7 +8,11 @@
 <style>
 :root{--bg:#07080b;--ink:#e9e7e1;--dim:#8a8f99;--amber:#f0a83c;--red:#ff4a4a}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,Helvetica,sans-serif}
-canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
+canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh;z-index:1}
+#lit{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;opacity:0;z-index:0;pointer-events:none}
+.top,.cap,.nav{z-index:2}
+#play{position:fixed;right:14px;bottom:62px;z-index:3;display:none;background:none;color:var(--ink);border:1px solid #f0a83c;border-radius:3px;padding:8px 14px;font:inherit;cursor:pointer}
+#yt{position:fixed;right:14px;bottom:108px;z-index:3;width:200px;height:113px;display:none}
 .top{position:fixed;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none}
 .top a{color:var(--dim);text-decoration:none;pointer-events:auto}
 .top b{font-weight:600;letter-spacing:.02em}
@@ -27,6 +31,9 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 </style>
 <body>
 <canvas id="c" aria-label="Line drawing of The Saint. Use the arrows to walk in; drag to look around."></canvas>
+<img id="lit" src="saint-renders/saint-lit.jpg" alt="">
+<button id="play">▶ Play Forbidden Love</button>
+<div id="yt"><div id="ytp"></div></div>
 <div id="load">Drawing the building…</div>
 <div class="top">
   <span><a href="./">Acoustic Archaeology</a> · <b>The Saint, 1980</b></span>
@@ -35,6 +42,6 @@ canvas{display:block;position:fixed;inset:0;width:100vw;height:100vh}
 <div class="cap" aria-live="polite"><div class="n"></div><h2></h2><p></p><p class="ev"></p></div>
 <div class="nav"><button id="prev" aria-label="Previous stop">←</button><button id="next" aria-label="Next stop">→</button></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="saint-lines.js?v=2"></script>
+<script type="module" src="saint-lines.js?v=3"></script>
 </body>
 </html>

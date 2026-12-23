@@ -850,6 +850,8 @@ VIEWDEF = {
     "dome": dict(loc=(DCX + 6.5, YC + 6.5, DANCE + 1.7), target=(DCX - 1, YC - 1, DANCE + 6.2), lens=16, hide_south=False, exposure=0.3),
     "lounge": dict(loc=(DCX + R + 9, YC + 1.0, LOUNGE + 1.7), target=(DCX - 8, YC + 1, LOUNGE + 3.2), lens=16, hide_south=False, exposure=0.4),
     "bar": dict(loc=(XS + 1.2, YC + 0.4, GM + 1.7), target=(X_P - f(9), YC - 0.5, f(D["stage_floor"]) + 1.2), lens=16, hide_south=False, exposure=0.5),
+    # the lit still for the web walk-in: same camera as its "Under the dome" stop, vertical 24 mm sensor
+    "lit": dict(loc=(DCX + 6, YC - 3, DANCE + 1.7), target=(DCX - R + 2, YC, DANCE + 4), lens=15, hide_south=False, exposure=-1.8, vsensor=True),
     "aerial": dict(loc=(30, -55, 70), target=(-44, 16, 4), lens=30, hide_south=True, exposure=0.4),
 }
 for o in SOUTH + ACROSS_6TH: o["south"] = 1          # carried into the glTF as extras, for the web section toggle
@@ -865,6 +867,8 @@ for v in VIEWS:
             if hide_roofs: o.hide_render = True
             elif o not in SOUTH or not d["hide_south"]: o.hide_render = False
     aim(d["loc"], d["target"], d["lens"])
+    if d.get("vsensor"): cam_data.sensor_fit = 'VERTICAL'; cam_data.sensor_height = 24.0
+    else: cam_data.sensor_fit = 'AUTO'; cam_data.sensor_width = 36.0
     scene.view_settings.exposure = d["exposure"]
     scene.render.filepath = os.path.join(OUT, f"saint-{v}.png")
     bpy.ops.render.render(write_still=True)
