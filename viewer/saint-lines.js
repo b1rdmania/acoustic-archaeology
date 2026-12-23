@@ -56,7 +56,7 @@ const STOPS = [
     ev: 'Render: Blender/Cycles from the model. Light and colour are an impression, not evidence.' },
   { pos: [DCX + 6, YC - 3, DANCE + 1.7], at: [DCX - R + 2, YC, DANCE + 4], lens: 15, r: 1, lit: 1, play: true, n: 'Saturday night',
     p: 'Madleen Kane, "Forbidden Love" (1979). The music turns round the dome by quadrant, as the Saint\'s system did; the subs in the riser hit on the kick; the treble zone answers the hi-hats. Late in the track the stars come on.',
-    ev: 'Audio plays from YouTube. The light follows a beat map of the track. Quadrants, subs and treble zone are documented (ID 1981); the colours and patterns are invented.' },
+    ev: 'The light follows a beat map of the track. Quadrants, subs and treble zone are documented (ID 1981); the colours and patterns are invented.' },
 ];
 const N = STOPS.length;
 
@@ -174,25 +174,18 @@ const spots = new THREE.Points(spotGeo, new THREE.PointsMaterial({ color: 0xffff
 spots.position.copy(B(DCX, YC, DANCE)); show.add(spots);
 
 let TRACK = null; fetch('saint-track.json').then(r => r.json()).then(j => TRACK = j);
-let player = null, playing = false;
-const playBtn = document.getElementById('play'), ytBox = document.getElementById('yt');
-playBtn.onclick = () => {
-  if (player) { playing ? player.pauseVideo() : player.playVideo(); return; }
-  ytBox.style.display = 'block'; playBtn.textContent = 'Loading…';
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player('ytp', { width: 200, height: 113, videoId: 'B37sjXP0rVA', playerVars: { playsinline: 1, rel: 0 },
-      events: { onReady: () => player.playVideo(),
-        onStateChange: ev => { playing = ev.data === YT.PlayerState.PLAYING; playBtn.textContent = playing ? '❚❚ Pause' : '▶ Play Forbidden Love'; } } });
-  };
-  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s);
-};
+const audio = document.getElementById('track'), playBtn = document.getElementById('play');
+let playing = false;
+playBtn.onclick = () => { audio.paused ? audio.play() : audio.pause(); };
+audio.onplay = () => { playing = true; playBtn.textContent = '❚❚ Pause'; };
+audio.onpause = audio.onended = () => { playing = false; playBtn.textContent = '▶ Play Forbidden Love'; };
 const clock0 = performance.now();
 function showFrame(lit, isPlayStop) {
   show.visible = lit > 0.01;
   if (!show.visible) return;
   let tt, bass, mid, high, beat;
   if (playing && TRACK) {
-    tt = player.getCurrentTime(); const f = Math.min(TRACK.bass.length - 1, Math.floor(tt * TRACK.fps));
+    tt = audio.currentTime; const f = Math.min(TRACK.bass.length - 1, Math.floor(tt * TRACK.fps));
     bass = TRACK.bass[f]; mid = TRACK.mid[f]; high = TRACK.high[f];
     let lo = 0, hi = TRACK.beats.length; while (lo < hi) { const m = (lo + hi) >> 1; TRACK.beats[m] <= tt ? lo = m + 1 : hi = m; } beat = lo;
   } else {                                           // silent: a steady 128.6 BPM pulse
@@ -221,8 +214,8 @@ function caption(i) {
   capN.textContent = `${i + 1} / ${N}`; capH.textContent = s.n; capP.textContent = s.p; capE.textContent = s.ev;
   prev.disabled = i === 0; next.disabled = i === N - 1;
   for (const [k, arr] of Object.entries(LABELS)) arr.forEach(sp => sp.visible = (s.labels || []).includes(k));
-  playBtn.style.display = s.play ? 'block' : 'none'; ytBox.style.display = s.play && player ? 'block' : 'none';
-  if (!s.play && player && playing) player.pauseVideo();
+  playBtn.style.display = s.play ? 'block' : 'none';
+  if (!s.play && playing) audio.pause();
 }
 const litImg = document.getElementById('lit');
 fill.transparent = true; routeLine.material.transparent = true; marker.material.transparent = true;
