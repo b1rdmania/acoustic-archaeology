@@ -125,6 +125,34 @@ def brick(name, base=(0.36, 0.16, 0.11), mortar=(0.55, 0.52, 0.48), scale=6.0):
     b.inputs["Roughness"].default_value = 0.85
     return m
 
+def parquet(name):
+    """Black-painted parquet (Leslie: "the dancefloor had been painted black. It was parquet"), worn where danced."""
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sep.inputs[0])
+    rot = nt.nodes.new("ShaderNodeCombineXYZ"); nt.links.new(sep.outputs["X"], rot.inputs["X"]); nt.links.new(sep.outputs["Y"], rot.inputs["Y"])
+    br = nt.nodes.new("ShaderNodeTexBrick")
+    br.inputs["Color1"].default_value = (0.030, 0.026, 0.024, 1); br.inputs["Color2"].default_value = (0.045, 0.036, 0.030, 1)
+    br.inputs["Mortar"].default_value = (0.012, 0.010, 0.010, 1); br.inputs["Scale"].default_value = 1.0
+    br.inputs["Mortar Size"].default_value = 0.004; br.inputs["Brick Width"].default_value = 0.30; br.inputs["Row Height"].default_value = 0.075
+    nt.links.new(rot.outputs[0], br.inputs["Vector"])
+    wear = nt.nodes.new("ShaderNodeTexNoise"); wear.inputs["Scale"].default_value = 0.35; nt.links.new(rot.outputs[0], wear.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB"); ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[1].position = 0.75
+    ramp.color_ramp.elements[0].color = (0, 0, 0, 1); ramp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    nt.links.new(wear.outputs["Fac"], ramp.inputs["Fac"])
+    wood = nt.nodes.new("ShaderNodeMix"); wood.data_type = 'RGBA'
+    nt.links.new(ramp.outputs["Color"], wood.inputs["Factor"]); nt.links.new(br.outputs["Color"], wood.inputs[6])
+    wood.inputs[7].default_value = (0.11, 0.07, 0.045, 1)        # bare wood showing through the paint
+    mixf = nt.nodes.new("ShaderNodeMath"); mixf.operation = 'MULTIPLY'; mixf.inputs[1].default_value = 0.35
+    nt.links.new(ramp.outputs["Color"], mixf.inputs[0]); nt.links.new(mixf.outputs[0], wood.inputs["Factor"])
+    nt.links.new(wood.outputs[2], b.inputs["Base Color"])
+    rough = nt.nodes.new("ShaderNodeMapRange"); rough.inputs["To Min"].default_value = 0.22; rough.inputs["To Max"].default_value = 0.55
+    nt.links.new(ramp.outputs["Color"], rough.inputs["Value"]); nt.links.new(rough.outputs["Result"], b.inputs["Roughness"])
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.15
+    nt.links.new(br.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+    return m
+
 def noisy(name, color, rough=0.7, scale=3.0, amount=0.15):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]
@@ -148,7 +176,10 @@ M = dict(
     steel=principled("steel", (0.06, 0.06, 0.07), 0.45, 0.9),
     alu=principled("dome_perforated_aluminium", (0.80, 0.82, 0.86), 0.35, 1.0, alpha=0.28),
     strut=principled("dome_frame", (0.12, 0.12, 0.13), 0.4, 0.8),
-    dance=principled("dance_floor", (0.05, 0.045, 0.05), 0.12, 0.2),
+    dance=parquet("dance_floor_black_parquet"),
+    grille=principled("speaker_grille", (0.015, 0.015, 0.018), 0.95),
+    strobe=principled("strobe", (1, 1, 1), 0.3, emit=(0.9, 0.95, 1.0), emit_strength=6.0),
+    acrylic=principled("formed_acrylic", (0.8, 0.85, 0.9), 0.08, alpha=0.25),
     lounge=principled("lounge_carpet", (0.16, 0.05, 0.06), 0.95),
     concrete=noisy("concrete", (0.45, 0.44, 0.42), 0.9, 6.0, 0.12),
     asphalt=noisy("asphalt", (0.06, 0.06, 0.065), 0.85, 20.0, 0.25),
@@ -547,15 +578,77 @@ for side in (-1, 1):
         o = box(f"spiral_{side}_{k}", 0, f(3.2), -0.18, 0.28, -0.04, 0, M["grating"], "saint")
         o.location = (cx, cy, LOUNGE + (top - LOUNGE) * (k + 1) / n); o.rotation_euler[2] = k * math.radians(28)
         if side < 0: SOUTH.append(o)
-# catwalk ring outside the dome at +23.6 ft (T80; ID81 "catwalk on the outside of the dome")
-annulus("catwalk", DCX, YC, R + 1.2, R + 2.4, DANCE + f(23.6) - 0.08, DANCE + f(23.6), M["grating"])
-annulus("catwalk_rail", DCX, YC, R + 2.35, R + 2.4, DANCE + f(23.6), DANCE + f(23.6) + 1.0, M["steel"])
-# coffin cabinets ringing the outside of the dome (TES: 12-14 ft x 2 ft; count and positions unknown)
+# ================= THE SOUND SYSTEM (ID81 p.30, p.32; testimony) =================
+# "a superbly realistic quadraphonic sound system of 336 speakers in 96 groups"; an Audionics Space and Image
+# Composer split the music into the dome's quadrants, 14 channels of amplification each; 26,000 W (ID81).
+# Documented: 16 sub-bass "mounted under the riser"; high-frequency speakers "mounted on formed acrylic and sealed
+# 1.25 in. from the dome", aimed at the dancers; "all of the remaining speakers ... were mounted on a catwalk on the
+# outside of the dome" (ID81 p.32), the 12-14 ft "coffins" (Leslie). Tweeters on the tower (testimony).
+# Positions: none are documented. Even spacing per quadrant is inferred; group counts other than the 16 subs are
+# illustrative, chosen so subs + catwalk + dome + tower groups stay within the documented 96.
+QUAD = [principled(f"quadrant_{q}", c, 0.6) for q, c in enumerate(((0.05, 0.05, 0.06),) * 4)]
+def ring_obj(name, r, a, z, lx, ly, lz, mat, face_in=True):
+    o = box(name, -lx / 2, lx / 2, -ly / 2, ly / 2, 0, lz, mat, "saint")
+    o.location = (DCX + r * math.cos(a), YC + r * math.sin(a), z); o.rotation_euler[2] = a
+    if r * math.sin(a) < -0.3: SOUTH.append(o)
+    return o
+quad_of = lambda a: int(((a % (2 * math.pi)) / (math.pi / 2)))
+# 16 sub-bass cabinets in the riser, facing the floor (documented count, inferred spacing), with 8 strobes between
 for k in range(16):
-    a = 2 * math.pi * (k + 0.5) / 16; r = R + 0.9
-    o = box(f"coffin_{k}", -0.3, 0.3, -f(6.5), f(6.5), 0, f(2.0), M["coffin"], "saint")
-    o.location = (DCX + r * math.cos(a), YC + r * math.sin(a), SURROUND + 0.05); o.rotation_euler[2] = a
-    if r * math.sin(a) < 0: SOUTH.append(o)
+    a = 2 * math.pi * (k + 0.5) / 16
+    if abs(((a - math.pi + math.pi) % (2 * math.pi)) - math.pi) < math.radians(16): continue   # the booth sits here
+    ring_obj(f"sub_{k}", R - f(5.0), a, DANCE + 0.05, f(3.0), f(3.0), f(1.4), M["coffin"])
+    ring_obj(f"sub_grille_{k}", R - f(6.55), a, DANCE + 0.12, 0.04, f(2.6), f(1.2), M["grille"])
+for k in range(8):
+    a = 2 * math.pi * k / 8 + math.pi / 8
+    ring_obj(f"strobe_{k}", R - f(6.6), a, DANCE + 0.15, 0.05, 0.5, 0.25, M["strobe"])
+# catwalk ring hugging the outside of the dome at +23.6 ft (T80; ID81 p.32-33)
+HC = f(23.6); RC = math.sqrt(R * R - HC * HC)
+annulus("catwalk", DCX, YC, RC + 0.5, RC + 1.7, DANCE + HC - 0.08, DANCE + HC, M["grating"])
+annulus("catwalk_rail", DCX, YC, RC + 1.65, RC + 1.7, DANCE + HC, DANCE + HC + 1.0, M["steel"])
+for k in range(12):
+    a = 2 * math.pi * k / 12
+    ring_obj(f"catwalk_hanger_{k}", RC + 1.1, a, DANCE + HC, 0.06, 0.06, R - HC + 1.0, M["steel"])
+# the "coffins": long cabinets on the catwalk, laid along it and angled in through the scrim (24 = 6 per quadrant, I)
+for k in range(24):
+    a = 2 * math.pi * (k + 0.5) / 24
+    o = ring_obj(f"coffin_{k}", RC + 0.95, a, DANCE + HC + 0.02, f(2.0), f(13.0), f(2.0), M["coffin"])
+    o.rotation_euler = (0, math.radians(-25), a)
+    ring_obj(f"coffin_grille_{k}", RC + 0.62, a, DANCE + HC + 0.25, 0.04, f(12.0), f(1.4), M["grille"]).rotation_euler = (0, math.radians(-25), a)
+# high-frequency speakers inside the skin on formed acrylic, 1.25 in. from it, aimed at the dancers:
+# 32 groups in two bands (8 per quadrant, I)
+for band, el in enumerate((math.radians(22), math.radians(42))):
+    for k in range(16):
+        a = 2 * math.pi * (k + 0.25 + 0.5 * band) / 16
+        rr = (R - 0.25) * math.cos(el); zz = DANCE + (R - 0.25) * math.sin(el)
+        o = box(f"hf_{band}_{k}", -0.12, 0.12, -0.3, 0.3, -0.2, 0.2, M["coffin"], "saint")
+        o.location = (DCX + rr * math.cos(a), YC + rr * math.sin(a), zz); o.rotation_euler = (0, el, a)
+        p = box(f"hf_acrylic_{band}_{k}", -0.02, 0.02, -0.38, 0.38, -0.28, 0.28, M["acrylic"], "saint")
+        p.location = (DCX + (rr + 0.12) * math.cos(a), YC + (rr + 0.12) * math.sin(a), zz); p.rotation_euler = (0, el, a)
+        if rr * math.sin(a) < -0.3: SOUTH.extend((o, p))
+# ================= THE DJ BOOTH (ID81 p.30, p.34; Smith photo "12 o'clock position in the dome") =================
+# "This riser blends into a 9 ft high and 20 ft wide control booth that provides the only means of orientation in an
+# otherwise symmetrical room" (p.30); "control booth is at left inside the dome" (p.34 plan: the stage end).
+# Width and height documented; depth, floor level and fit-out inferred from the photo. The three turntables stood
+# on "a 1,500-lb concrete slab ... suspended by pneumatic isolators" (p.32).
+BA = math.pi                                          # the stage (west) side
+BR = R - f(5.5)                                       # booth centre, set into the riser (I)
+def booth_part(name, dr, dt, dz, lr, lt, lz, mat):
+    o = box(name, -lr / 2, lr / 2, -lt / 2, lt / 2, 0, lz, mat, "saint")
+    o.location = (DCX + (BR + dr) * math.cos(BA) - dt * math.sin(BA), YC + (BR + dr) * math.sin(BA) + dt * math.cos(BA), DANCE + dz)
+    o.rotation_euler[2] = BA
+    return o
+booth_part("booth_floor", 0, 0, 0, f(9), f(20), f(3.0), M["coffin"])              # raised on the riser
+booth_part("booth_front", -f(4.3), 0, f(3.0), f(0.4), f(20), f(2.6), M["coffin"])   # parapet: the DJ's head shows above
+booth_part("booth_back", f(4.3), 0, f(3.0), f(0.4), f(20), f(6.0), M["coffin"])    # to 9 ft
+for s in (-1, 1):
+    booth_part(f"booth_end_{s}", 0, s * f(9.8), f(3.0), f(9), f(0.4), f(6.0), M["coffin"])
+booth_part("booth_roof", 0, 0, f(9.0) - 0.1, f(9), f(20), 0.1, M["coffin"])
+booth_part("turntable_slab", f(0.8), 0, f(3.0), f(2.5), f(6.0), f(2.6), M["concrete"])
+for k, dt in enumerate((-f(2.0), 0, f(2.0))):
+    booth_part(f"turntable_{k}", f(0.8), dt, f(5.6), f(1.4), f(1.6), 0.1, M["steel"])
+booth_part("mixer", f(0.8), f(2.9), f(5.6), f(1.0), f(0.8), 0.12, M["steel"])
+booth_part("booth_glow", f(4.05), 0, f(4.5), 0.05, f(18), f(3.0), principled("booth_glow", (0.2, 0.2, 0.25), 0.5, emit=(0.5, 0.55, 1.0), emit_strength=1.5))
 # ---- the light tower (ID81 p.33; T80): open steel truss mast on a hydraulic ram, light rings on truss arms,
 # star-field projector on top. At full lift the lowest ring is 12 ft and the projectors 26 ft above the floor (ID81).
 RING1, RING2, PROJ = DANCE + f(12), DANCE + f(16), DANCE + f(26)
@@ -586,6 +679,11 @@ bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, ra
 bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX, YC, DANCE + R - f(4)))
 obj_from_bm("mirror_ball", bm, principled("mirror", (0.9, 0.9, 0.95), 0.05, 1.0), "saint")
 box("ball_chain", DCX - 0.015, DCX + 0.015, YC - 0.015, YC + 0.015, DANCE + R - f(4), DANCE + R + 1.0, M["steel"], "saint")
+# tweeters on the tower, round the upper light ring (testimony, corroborated; count and size I)
+for k in range(12):
+    a = 2 * math.pi * (k + 0.5) / 12
+    o = box(f"tower_tweeter_{k}", -0.1, 0.1, -0.16, 0.16, 0, 0.22, M["coffin"], "saint")
+    o.location = (DCX + (f(6.5) + 0.25) * math.cos(a), YC + (f(6.5) + 0.25) * math.sin(a), RING2 - 0.35); o.rotation_euler[2] = a
 # stars on the inside of the dome (scenery: the planetarium's projection)
 random.seed(7)
 bm = bmesh.new()

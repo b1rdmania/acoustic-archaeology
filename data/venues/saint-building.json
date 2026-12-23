@@ -322,29 +322,34 @@
     }
   },
   "sound": {
-    "rule": "No speaker coordinates exist in any source. These are zones and forms from testimony; positions in the model are placeholders.",
+    "rule": "Speaker types, counts for the subs, and zones are documented (Industrial Design 1981; testimony). No speaker coordinates exist; positions in the model are evenly spaced per quadrant (inferred).",
     "coffins": {
-      "value": "Cabinets 12-14 ft long and 2 ft tall ringing the outside of the dome",
+      "value": "The remaining speakers on a catwalk outside the dome: cabinets 12-14 ft long",
       "state": "documented",
       "refs": [
+        {
+          "source": "industrial-design-1981",
+          "loc": "p32"
+        },
         {
           "source": "leslie-rbma-2018"
         }
       ],
-      "note": "Testimony of a resident DJ. Metro Guys (2019): 'speaker cabinets were on the outer surface of the dome, facing inward'."
+      "note": "ID81: \"all of the remaining speakers and some of the remaining lights were mounted on a catwalk on the outside of the dome\". Size from Leslie. Count unknown; the model shows 24 (inferred)."
     },
     "bass": {
-      "value": "Bass all along the base of the dome, forming the seating",
-      "state": "corroborated",
+      "value": "16 sub-bass speakers mounted under the riser at the foot of the dome, with 8 sequential strobes",
+      "state": "documented",
       "refs": [
         {
-          "source": "metroguys-2019"
+          "source": "industrial-design-1981",
+          "loc": "p32"
         },
         {
-          "source": "lederer-interviews"
+          "source": "metroguys-2019"
         }
       ],
-      "note": "Two independent testimonies (a member; the designer, of Graebar clubs generally)."
+      "note": "Count documented; spacing in the model inferred."
     },
     "tweeters": {
       "value": "Tweeters on the structure around the star projector",
@@ -372,6 +377,49 @@
         }
       ],
       "note": "Leslie was shown it by Peter Spar; the 1925 balcony plan puts the organ lofts beside the proscenium. Which side is not known."
+    },
+    "system": {
+      "value": "336 speakers in 96 groups, quadraphonic; Audionics Space and Image Composer; 14 amplifier channels per quadrant; 26,000 W RMS; 146 dB at the centre, 105 dB at the perimeter",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "industrial-design-1981",
+          "loc": "p30, p32"
+        }
+      ],
+      "note": "Sound by Peter Spar (Audio Tech Systems); acoustics by Lewis Feldman. Reverberation brought from over 4 s to 1.2 s with panelled walls and glass-fibre pillows in the old ceiling dome."
+    },
+    "high_frequency": {
+      "value": "High-frequency speakers on formed acrylic, sealed 1.25 in. inside the dome with rubber gaskets, aimed at the dancers",
+      "state": "documented",
+      "refs": [
+        {
+          "source": "industrial-design-1981",
+          "loc": "p32"
+        }
+      ],
+      "note": "Sound above about 4 kHz would not pass the 22% perforated skin. Count and positions unknown; the model shows 32 groups in two bands (inferred)."
     }
+  },
+  "booth": {
+    "value": "Control booth 20 ft wide and 9 ft high, set into the perimeter riser inside the dome at the stage end; turntables on a 1,500 lb concrete slab on pneumatic isolators",
+    "state": "documented",
+    "refs": [
+      {
+        "source": "industrial-design-1981",
+        "loc": "p30, p32, p34"
+      }
+    ],
+    "note": "Plan caption: \"control booth is at left inside the dome\". Tim Smith photo: \"DJ booth (12 o'clock position in the dome)\". Depth and fit-out inferred."
+  },
+  "dance_floor_finish": {
+    "value": "Parquet, painted black",
+    "state": "documented",
+    "refs": [
+      {
+        "source": "leslie-rbma-2018"
+      }
+    ],
+    "note": "Leslie: \"The first night, the dancefloor had been painted black. It was parquet.\" ID81: the floor moves up to 3/8 in."
   }
 }

@@ -288,3 +288,16 @@ inferred grid; two long steel-grating ramps at mid-height (about 9.5 ft) along b
 a landing under the west edge of the deck; the grand staircase climbing to a landing in the strip by the proscenium,
 with flights north and south down to the bar floor and up to the two back entrances; stepped carpeted islands and
 cubes; dark polished concrete lit by pin spots. All routes, heights and layouts here are inferred from photos.
+
+### Sound system, DJ booth and dance floor added (23 Dec 2026)
+From ID81 p.30/p.32/p.34 and testimony, recorded in `data/venues/saint-building.json` (`sound`, `booth`, `dance_floor_finish`):
+- 336 speakers in 96 groups, quadraphonic (Audionics Space and Image Composer, 14 amp channels per quadrant), 26,000 W,
+  146 dB at the centre and 105 dB at the perimeter.
+- 16 sub-bass speakers under the perimeter riser, with 8 strobes (documented count; even spacing inferred).
+- High-frequency speakers on formed acrylic sealed 1.25 in. inside the skin, aimed at the dancers (count unknown; 32 groups shown).
+- "All of the remaining speakers" on a catwalk outside the dome: the 12-14 ft "coffins" (24 shown, inferred). The catwalk
+  now hugs the dome at +23.6 ft instead of floating outside it.
+- Tweeters on the tower (testimony).
+- DJ booth 20 ft wide and 9 ft high in the riser at the stage end ("control booth is at left inside the dome"; Smith:
+  "12 o'clock position"); turntables on a 1,500 lb concrete slab on pneumatic isolators. Depth and fit-out inferred.
+- Dance floor: parquet painted black (Leslie, RBMA 2018), shown worn where danced; it moved up to 3/8 in. (ID81).

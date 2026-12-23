@@ -21,7 +21,7 @@ const VIEWS = {
   street: { lens: 22, label: 'Street', pos: [24, -3.5, 1.65], at: [0, 10.5, 8.5], cut: false, roof: true,
     h: 'Second Avenue', p: 'The 1980 front from Terrell\'s elevation. Neighbours, lamps and light are scenery.' },
   dome: { lens: 16, label: 'Dome', pos: [DCX + 6.5, YC + 6.5, DANCE + 1.7], at: [DCX - 1, YC - 1, DANCE + 6.2], cut: false, roof: true,
-    h: 'Under the dome', p: '76 ft perforated aluminium dome by Spitz, ribs and hoops (1981 photos). Light rings at 12 and 16 ft, star projector at 26 ft at full lift. Stars are scenery.' },
+    h: 'Under the dome', p: '76 ft perforated aluminium dome by Spitz, ribs and hoops (1981 photos), over a black-painted parquet floor. The DJ booth, 20 ft wide and 9 ft high, sits in the riser at the stage end. Sub-bass in the riser, treble speakers on acrylic just inside the skin, long cabinets on the catwalk outside (1981 article). Speaker types and the 16 subs are documented; positions are inferred. Stars are scenery.' },
   lounge: { lens: 15, label: 'Lounge', pos: [DCX + R + 2, YC + 9, LOUNGE + 1.7], at: [DCX - 6, YC - 2, DANCE - 2.5], cut: false, roof: true,
     h: 'The lounge', p: 'Under the dance floor: a dark open floor with a few heavy posts, long steel-grating ramps with ruby neon, stepped carpeted islands and cubes (1981 photos and caption). Ramp routes, column grid and layout are inferred.' },
   aerial: { lens: 30, label: 'Aerial', pos: [30, -55, 70], at: [-44, 16, 4], cut: true, roof: false,
@@ -62,7 +62,7 @@ composer.addPass(new OutputPass());
 
 const south = [], roofs = [];
 const ROOF = /aud_roof|fly_roof|aud_ceiling|ceiling_dome|truss_|front_roof|lobby_passage_roof/;
-const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=2');
+const gltf = await new GLTFLoader().loadAsync('saint-model.glb?v=3');
 gltf.scene.traverse(o => {
   if (!o.isMesh) return;
   const m = o.material;
