@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Saint, 1980: renders</title>
+<style>
+html,body{margin:0;height:100%;background:#0b0b0c;color:#ddd;font:15px/1.4 -apple-system,Helvetica,sans-serif}
+main{height:100vh;display:flex;flex-direction:column}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}
+.stage img{display:block;max-width:100vw;max-height:calc(100vh - 64px);object-fit:contain}
+nav{display:flex;gap:6px;justify-content:center;align-items:center;padding:10px;flex-wrap:wrap}
+button{background:#1c1c1f;color:#ccc;border:1px solid #333;border-radius:4px;padding:6px 12px;font:inherit;cursor:pointer}
+button[aria-current=true]{background:#e8e8e8;color:#111}
+p{margin:0 0 0 16px;color:#999;max-width:60ch}
+</style></head><body><main>
+<div class="stage"><img id="img" alt=""></div>
+<nav id="nav"></nav>
+</main>
+<script>
+const V=[["section","Section","A cut through the whole building: stage house left, the dome on its steel table over the lounge, the balcony, then the lobby and front block."],
+["street","Street","Second Avenue at dusk, from Terrell's 1980 elevation."],
+["dome","Dome","On the dance floor, under the dome, with the projector tower."],
+["lounge","Lounge","Under the platform, in the lounge below the dance floor."],
+["aerial","Aerial","The block from above, roof off."]];
+const nav=document.getElementById('nav'),img=document.getElementById('img');let i=0;
+const cap=document.createElement('p');
+V.forEach((v,k)=>{const b=document.createElement('button');b.textContent=v[1];b.onclick=()=>show(k);nav.append(b)});
+nav.append(cap);
+function show(k){i=(k+V.length)%V.length;img.src='saint-'+V[i][0]+'.png';img.alt=V[i][1];cap.textContent=V[i][2];
+[...nav.querySelectorAll('button')].forEach((b,n)=>b.setAttribute('aria-current',n===i))}
+img.parentNode.onclick=()=>show(i+1);
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+show(0);
+</script></body></html>
