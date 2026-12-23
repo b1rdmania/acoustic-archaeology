@@ -350,3 +350,4 @@ All 82 remaining photos in Tim Smith's Flickr set are now saved in the private r
 - **A plan sheet:** "Saint Plan 006" (3347114766).
 
 **Placed, not measured:** the saucer's size, the number of light banks, the monitor and gobo positions, and all light intensities.
+- **Render rule (23 Dec):** no white or neutral light inside the building. Every source is gelled red, amber, magenta, blue, yellow or violet, as in the photos. Haze fills the auditorium so beams show. The dome's own glow is kept low, so that the lamps light it. Gel colours and intensities are an impression, not evidence.

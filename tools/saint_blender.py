@@ -174,7 +174,7 @@ M = dict(
     black=principled("saint_black_paint", (0.025, 0.025, 0.03), 0.7),
     gold=principled("gilt", (0.75, 0.55, 0.25), 0.35, 1.0),
     steel=principled("steel", (0.06, 0.06, 0.07), 0.45, 0.9),
-    alu=principled("dome_perforated_aluminium", (0.80, 0.82, 0.86), 0.35, 1.0, alpha=0.32, emit=(1.0, 0.14, 0.02), emit_strength=2.2),   # lit red-orange, as in most photos
+    alu=principled("dome_perforated_aluminium", (0.80, 0.82, 0.86), 0.35, 1.0, alpha=0.32, emit=(1.0, 0.10, 0.02), emit_strength=0.5),   # lit red-orange, as in most photos
     strut=principled("dome_frame", (0.12, 0.12, 0.13), 0.4, 0.8),
     dance=parquet("dance_floor_black_parquet"),
     grille=principled("speaker_grille", (0.015, 0.015, 0.018), 0.95),
@@ -191,7 +191,11 @@ M = dict(
     window_dark=principled("neighbour_window", (0.03, 0.035, 0.04), 0.1, 0.3),
     seat=principled("balcony_risers", (0.12, 0.08, 0.07), 0.8),
     star=principled("star", (1, 1, 1), 0.5, emit=(1.0, 0.95, 0.85), emit_strength=25.0),
-    lamp=principled("lamp", (1, 1, 1), 0.5, emit=(1.0, 0.75, 0.45), emit_strength=40.0),
+    lamp=principled("lamp", (1, 1, 1), 0.5, emit=(1.0, 0.45, 0.08), emit_strength=6.0),
+    lamp_red=principled("lamp_red", (1, 0.2, 0.2), 0.5, emit=(1.0, 0.04, 0.02), emit_strength=6.0),
+    lamp_magenta=principled("lamp_magenta", (1, 0.2, 0.6), 0.5, emit=(1.0, 0.05, 0.45), emit_strength=6.0),
+    lamp_blue=principled("lamp_blue", (0.3, 0.4, 1), 0.5, emit=(0.12, 0.25, 1.0), emit_strength=6.0),
+    lamp_yellow=principled("lamp_yellow", (1, 0.8, 0.3), 0.5, emit=(1.0, 0.68, 0.1), emit_strength=6.0),
     neon_red=principled("red_line", (1, 0.1, 0.1), 0.5, emit=(1.0, 0.08, 0.1), emit_strength=8.0),
     coffin=principled("coffin_cabinet", (0.03, 0.03, 0.035), 0.6),
     sidewalk=noisy("sidewalk", (0.38, 0.37, 0.35), 0.85, 4.0, 0.1),
@@ -214,7 +218,7 @@ M = dict(
     screen_blue=principled("monitor_blue", (0.4, 0.5, 0.9), 0.3, emit=(0.45, 0.6, 1.0), emit_strength=4.0),
     gobo_pink=principled("gobo_pink", (0.9, 0.3, 0.6), 0.5, emit=(1.0, 0.25, 0.65), emit_strength=3.0),
     gobo_blue=principled("gobo_blue", (0.3, 0.5, 0.9), 0.5, emit=(0.35, 0.55, 1.0), emit_strength=3.0),
-    cove=principled("dome_cove_pink", (1, 0.4, 0.6), 0.5, emit=(1.0, 0.32, 0.55), emit_strength=10.0),
+    cove=principled("dome_cove_pink", (1, 0.4, 0.6), 0.5, emit=(1.0, 0.12, 0.45), emit_strength=4.0),
     mast_case=principled("mast_case_acrylic", (0.6, 0.6, 0.7), 0.1, alpha=0.3),
     lounge_concrete=principled("lounge_concrete_polished", (0.12, 0.115, 0.11), 0.18, 0.0),
 )
@@ -775,7 +779,7 @@ for rr, zr, nfix, tag in ((RS, RING2, 72, "rim"), (RS * 0.78, RING1 + (RING2 - R
         a = 2 * math.pi * (k + 0.5) / nfix
         bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.14, radius2=0.10, depth=0.36)
         bmesh.ops.translate(bm, verts=bm.verts, vec=(DCX + rr * math.cos(a), YC + rr * math.sin(a), zr + 0.26))
-        obj_from_bm(f"fixture_{tag}_{k}", bm, M["lamp"] if k % 2 == 0 else M["steel"], "saint")
+        obj_from_bm(f"fixture_{tag}_{k}", bm, (M["lamp_red"], M["lamp"], M["lamp_magenta"], M["lamp_blue"], M["lamp_red"], M["lamp_yellow"])[(k // 2) % 6] if k % 2 == 0 else M["steel"], "saint")
 for dx, dy in ((-1, -1), (-1, 1), (1, -1), (1, 1)):
     box(f"mast_post_{dx}{dy}", DCX + dx * 0.32 - 0.04, DCX + dx * 0.32 + 0.04, YC + dy * 0.32 - 0.04, YC + dy * 0.32 + 0.04, RING1, PROJ, M["steel"], "saint")
 box("star_projector_frame", DCX - f(2.4), DCX + f(2.4), YC - 0.35, YC + 0.35, PROJ - 0.4, PROJ + 0.4, M["steel"], "saint")
@@ -901,37 +905,46 @@ def light(name, kind, loc, energy, color=(1, 1, 1), size=1.0, rot=None, c="light
     o = bpy.data.objects.new(name, ld); o.location = loc
     if rot: o.rotation_euler = rot
     coll(c).objects.link(o); return o
-light("dome_glow", 'POINT', (DCX, YC + 2, DANCE + 9), 9000, (1.0, 0.18, 0.04), 2.0)   # the red-orange wash of most photos
+light("dome_glow", 'POINT', (DCX, YC + 2, DANCE + 9), 6000, (1.0, 0.10, 0.02), 2.0)   # the deep red wash of most photos
 light("dome_floor", 'POINT', (DCX, YC + 3, DANCE + 2.5), 1800, (1.0, 0.25, 0.08), 1.0)
+GELS = dict(red=(1.0, 0.04, 0.02), amber=(1.0, 0.38, 0.04), magenta=(1.0, 0.04, 0.42), blue=(0.10, 0.22, 1.0),
+            yellow=(1.0, 0.66, 0.08), violet=(0.45, 0.08, 1.0))     # theatre gels; colours read off the photos (I)
 def aim(o, target):
     o.rotation_euler = Vector((0, 0, -1)).rotation_difference((Vector(target) - o.location).normalized()).to_euler()
 for k in range(8):                                   # each rim light bank throws a beam up across the dome
     a = 2 * math.pi * (k + 0.5) / 8; rr = R - f(2.5)
-    sp = light(f"bank_beam_{k}", 'SPOT', (DCX + rr * math.cos(a), YC + rr * math.sin(a), DANCE + f(15)), 9000, (1.0, 0.42, 0.12))
-    sp.data.spot_size = math.radians(22); sp.data.spot_blend = 0.4
+    sp = light(f"bank_beam_{k}", 'SPOT', (DCX + rr * math.cos(a), YC + rr * math.sin(a), DANCE + f(15)), 30000, GELS[("red", "amber", "magenta", "amber")[k % 4]])
+    sp.data.spot_size = math.radians(12); sp.data.spot_blend = 0.25
     aim(sp, (DCX - 0.3 * rr * math.cos(a), YC - 0.3 * rr * math.sin(a), DANCE + R * 0.85))
-for k in range(6):                                   # saucer lamps throwing up into the dome
-    a = 2 * math.pi * k / 6 + 0.3
-    sp = light(f"saucer_beam_{k}", 'SPOT', (DCX + RS * math.cos(a), YC + RS * math.sin(a), RING2 + 0.5), 4000, (1.0, 0.8, 0.55))
-    sp.data.spot_size = math.radians(16); sp.data.spot_blend = 0.3
+for k in range(12):                                  # saucer lamps throwing coloured beams up into the dome
+    a = 2 * math.pi * k / 12 + 0.3
+    sp = light(f"saucer_beam_{k}", 'SPOT', (DCX + RS * math.cos(a), YC + RS * math.sin(a), RING2 + 0.5), 20000, GELS[("blue", "magenta", "yellow", "red", "violet", "amber")[k % 6]])
+    sp.data.spot_size = math.radians(8); sp.data.spot_blend = 0.2
     aim(sp, (DCX + 1.8 * RS * math.cos(a), YC + 1.8 * RS * math.sin(a), DANCE + R * 0.75))
-light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 700, (1.0, 0.5, 0.25), 2.0)
+light("lounge_light", 'POINT', (DCX, YC + 6, LOUNGE + 4), 500, (1.0, 0.12, 0.05), 2.0)
 light("curtain_wash", 'AREA', (X_P - f(12), YC + 3, f(22)), 2500, (1.0, 0.45, 0.6), 6.0, rot=(0, math.radians(-90), 0))
 for k, (px, py) in enumerate([(DCX + 4, YC + 4), (DCX - 3, YC - 4), (DCX + 9, YC - 2), (DCX - 9, YC + 2), (DCX + 14, YC + 6), (DCX - 2, YC + 9), (DCX + 6, YC - 9)]):
-    sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 2200, (1.0, 0.92, 0.8))
+    sp = light(f"pin_spot_{k}", 'SPOT', (px, py, DANCE - 1.0), 2200, GELS[("magenta", "amber", "blue", "red", "amber", "violet", "magenta")[k]])
     sp.data.spot_size = math.radians(14); sp.data.spot_blend = 0.3
-light("bar_light", 'POINT', (X_P - f(14), YC + 4, f(D["stage_floor"]) + 4), 3000, (1.0, 0.45, 0.3), 2.0)
+light("bar_light", 'POINT', (X_P - f(14), YC + 4, f(D["stage_floor"]) + 4), 3000, (1.0, 0.25, 0.08), 2.0)
 light("under_deck", 'POINT', (DCX - 6, YC + 8, DANCE - 3), 2500, (1.0, 0.3, 0.5), 1.0)
-light("house_light", 'POINT', ((X_E + X_P) / 2, YC + 6, CORN - 4), 14000, (1.0, 0.85, 0.65), 4.0)
-light("balcony_light", 'POINT', (X_E - 6, YC + 6, f(48)), 2500, (1.0, 0.8, 0.6), 2.0)
-light("pros_light", 'POINT', (X_P + 4, YC + 4, f(30)), 2500, (1.0, 0.7, 0.4), 2.0)
-light("lobby_light", 'POINT', ((X_E + FD) / 2, (LY0 + LY1) / 2 + 1, 3), 1500, (1.0, 0.75, 0.5), 1.5)
+light("house_light", 'POINT', ((X_E + X_P) / 2, YC + 6, CORN - 4), 3500, (1.0, 0.08, 0.04), 4.0)   # no white house light: a dim red spill
+light("balcony_light", 'POINT', (X_E - 6, YC + 6, f(48)), 1000, (0.6, 0.05, 0.5), 2.0)
+light("pros_light", 'POINT', (X_P + 4, YC + 4, f(30)), 1200, (1.0, 0.3, 0.05), 2.0)
+light("lobby_light", 'POINT', ((X_E + FD) / 2, (LY0 + LY1) / 2 + 1, 3), 900, (1.0, 0.55, 0.25), 1.5)
 light("front_lobby_light", 'POINT', (FD / 2, (LY0 + LY1) / 2, 3), 1200, (1.0, 0.75, 0.5), 1.5)
 light("entry_wash", 'AREA', (3.0, (LY0 + LY1) / 2, 0.4), 250, (0.75, 0.6, 1.0), 6.0, rot=(math.radians(-60), 0, math.radians(90)))
 for k, y in enumerate((-2, 9, 22, 34)):
     for xx in (3.6,):
         box(f"lamp_pole_{k}", xx - 0.06, xx + 0.06, y - 0.06, y + 0.06, 0, 5.8, M["steel"], "site")
         light(f"street_lamp_{k}", 'POINT', (xx - 0.4, y, 5.6), 900, (1.0, 0.72, 0.42), 0.3)
+hz = bpy.data.materials.new("haze"); hz.use_nodes = True; nt = hz.node_tree
+for n in list(nt.nodes):
+    if n.type != 'OUTPUT_MATERIAL': nt.nodes.remove(n)
+pv = nt.nodes.new("ShaderNodeVolumePrincipled"); pv.inputs["Density"].default_value = 0.04; pv.inputs["Anisotropy"].default_value = 0.35
+nt.links.new(pv.outputs["Volume"], nt.nodes["Material Output"].inputs["Volume"])
+box("haze_N", X_P, X_E, YC, Y1, LOUNGE, f(D["cornice"]), hz, "lights")
+box("haze_S", X_P, X_E, Y0, YC, LOUNGE, f(D["cornice"]), hz, "lights", south=True)
 moon = light("sky_sun", 'SUN', (0, 0, 50), 0.35, (0.7, 0.78, 1.0), rot=(math.radians(50), math.radians(-25), math.radians(-60)))
 moon.data.angle = math.radians(3)
 
@@ -978,7 +991,7 @@ VIEWDEF = {
     "lounge": dict(loc=(DCX + R + 9, YC + 1.0, LOUNGE + 1.7), target=(DCX - 8, YC + 1, LOUNGE + 3.2), lens=16, hide_south=False, exposure=0.4),
     "bar": dict(loc=(XS + 1.2, YC + 0.4, GM + 1.7), target=(X_P - f(9), YC - 0.5, f(D["stage_floor"]) + 1.2), lens=16, hide_south=False, exposure=0.5),
     # the lit still for the web walk-in: same camera as its "Under the dome" stop, vertical 24 mm sensor
-    "lit": dict(loc=(DCX + 6, YC - 3, DANCE + 1.7), target=(DCX - R + 2, YC, DANCE + 4), lens=15, hide_south=False, exposure=-1.8, vsensor=True),
+    "lit": dict(loc=(DCX + 6, YC - 3, DANCE + 1.7), target=(DCX - R + 2, YC, DANCE + 4), lens=15, hide_south=False, exposure=-1.2, vsensor=True),
     "aerial": dict(loc=(30, -55, 70), target=(-44, 16, 4), lens=30, hide_south=True, exposure=0.4),
 }
 for o in SOUTH + ACROSS_6TH: o["south"] = 1          # carried into the glTF as extras, for the web section toggle

@@ -12,7 +12,7 @@ OUT = os.path.join(ROOT, "viewer", "saint-model.glb")
 
 # drop the far ground: the viewer draws its own
 for o in list(bpy.data.objects):
-    if o.name.startswith(("street_asphalt", "ground_", "earth")) or o.type in ('LIGHT', 'CAMERA'):
+    if o.name.startswith(("street_asphalt", "ground_", "earth", "haze_")) or o.type in ('LIGHT', 'CAMERA'):
         bpy.data.objects.remove(o, do_unlink=True)
 
 # curves to meshes
